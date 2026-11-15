@@ -355,6 +355,7 @@ arrow1_scene = ExtResource("2_8yrtc")
 arrow2_scene = ExtResource("3_te8of")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1243385341]
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_uh45c")
 animation = &"walk"
 frame_progress = 0.117101744

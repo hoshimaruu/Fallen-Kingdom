@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://nt0485puds4m" path="res://UI/main_menu.gd" id="1_ysves"]
 [ext_resource type="Texture2D" uid="uid://d1axpeqpfji4r" path="res://Assets/UI/Placeholders/Screenshot 2026-06-14 184257.png" id="2_44kub"]
 [ext_resource type="Texture2D" uid="uid://godqqt0kjv5v" path="res://Assets/UI/Placeholders/Stage1.png" id="3_nukk0"]
-[ext_resource type="Script" uid="uid://30q6wxjokj8v" path="res://Scripts/UI/button_dim.gd" id="4_mi4od"]
+[ext_resource type="Script" path="res://Scripts/UI/button_dim.gd" id="4_mi4od"]
 [ext_resource type="PackedScene" uid="uid://c84iq01xwsqmw" path="res://Scenes/UI/Fade.tscn" id="5_cdexa"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbv8a"]

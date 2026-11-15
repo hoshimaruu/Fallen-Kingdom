@@ -1,9 +1,12 @@
 extends Area2D
 
-@export var speed: float = 325.0
-@export var damage: int = 25
+@export var speed: float = 450
+@export var damage: int = 40
 @export var max_distance: float = 600.0
 @export var size_multiplier: float = 2.0
+#Piercing
+@export var pierce: bool = true
+@export var max_pierce_hits: int = 0
 
 # --- Wind / afterimage trail ---
 @export var wind_effect: bool = true

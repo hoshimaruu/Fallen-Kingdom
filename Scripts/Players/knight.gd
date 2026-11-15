@@ -20,7 +20,7 @@ signal died(character)
 @export var attack1_reach: float = 70.0
 @export var attack1_height: float = 70.0
 @export var attack1_behind: float = 10.0
-@export var attack2_damage: int = 15
+@export var attack2_damage: int = 30
 
 # --- Knight slash (attack2 projectile) ---
 @export var slash_scene: PackedScene
