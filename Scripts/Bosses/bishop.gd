@@ -50,7 +50,7 @@ signal skeletons_summoned(count: int)
 # --- Teleport (replaces the melee slash) ---
 # A player closer than this makes him teleport away.
 @export var teleport_trigger_distance: float = 80.0
-@export var teleport_cooldown: float = 8
+@export var teleport_cooldown: float = 4.0
 # If no safe spot was found, try again after this many seconds.
 @export var teleport_retry_time: float = 0.8
 # How far from his current spot he can land.
@@ -384,12 +384,11 @@ func _physics_process(delta: float) -> void:
 
 	# 5) Move: close in, hold position, or back away.
 	if distance > cast_range * 0.85:
-		velocity = global_position.direction_to(target.global_position) * move_speed
-		move_and_slide()
+		move_toward_position(target.global_position, move_speed)
 		_play_if_not(walk_animation if _has_animation(walk_animation) else idle_animation)
 	elif distance < keep_distance:
-		velocity = target.global_position.direction_to(global_position) * move_speed * retreat_speed_multiplier
-		move_and_slide()
+		var away: Vector2 = target.global_position.direction_to(global_position)
+		move_toward_position(global_position + away * 100.0, move_speed * retreat_speed_multiplier)
 		_play_if_not(walk_animation if _has_animation(walk_animation) else idle_animation)
 	else:
 		_play_if_not(idle_animation)
