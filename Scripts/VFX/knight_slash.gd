@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var speed: float = 450.0
-@export var damage: int = 15
+@export var damage: int = 25
 @export var max_distance: float = 350.0
 
 # --- Piercing ---

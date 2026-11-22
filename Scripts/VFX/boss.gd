@@ -16,8 +16,57 @@ extends Enemy
 # Death with no death animation: a copy of his last frame fades out.
 @export var death_fade_time: float = 1.0
 
+# --- Enrage ---
+# Below this share of his health the boss goes into a rage: every cooldown is
+# shortened, and a red tint, a pulsing aura and a banner show it.
+@export_group("Enrage")
+@export var enrage_enabled: bool = true
+@export_range(0.01, 1.0) var enrage_health_ratio: float = 0.1
+# 0.5 = every cooldown is cut in half.
+@export_range(0.1, 1.0) var enrage_cooldown_multiplier: float = 0.5
+@export var enrage_tint: Color = Color(1.0, 0.55, 0.55, 1.0)
+@export var enrage_text: String = "ENRAGED!"
+@export var enrage_aura_color: Color = Color(1.0, 0.15, 0.1, 0.5)
+@export var enrage_aura_radius: float = 34.0
+# Where the aura sits (feet) and where the banner starts (above the head).
+@export var enrage_aura_offset: Vector2 = Vector2(0.0, 10.0)
+@export var enrage_text_offset: Vector2 = Vector2(-45.0, -90.0)
+@export_group("")
+
+signal enraged
+
 # Gap between actions (slash and fire), counted down by the boss.
 var attack_cd_left: float = 0.0
+
+var is_enraged: bool = false
+var _enrage_aura = null   # untyped: may be freed
+var _pre_enrage_modulate: Color = Color.WHITE
+
+
+class EnrageAura extends Node2D:
+	var radius: float = 34.0
+	var color: Color = Color(1.0, 0.15, 0.1, 0.5)
+	var _time: float = 0.0
+
+	func _process(delta: float) -> void:
+		_time += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var pulse: float = 0.5 + 0.5 * sin(_time * 6.0)
+
+		# A pulsing red oval on the ground.
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.45))
+		draw_circle(Vector2.ZERO, radius * (0.85 + 0.15 * pulse), Color(color.r, color.g, color.b, color.a * 0.5))
+		draw_arc(Vector2.ZERO, radius * (0.9 + 0.2 * pulse), 0.0, TAU, 40, Color(color.r, color.g, color.b, 0.9), 2.5)
+
+		# Embers rising off him.
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+		for i in 6:
+			var phase: float = fmod(_time * 0.9 + float(i) * 0.17, 1.0)
+			var pos := Vector2((float(i) - 2.5) * 9.0, -phase * 44.0)
+			draw_circle(pos, 1.5 + 2.0 * (1.0 - phase), Color(1.0, 0.5 - 0.3 * phase, 0.1, 0.9 * (1.0 - phase)))
 
 
 # =========================================================
@@ -34,8 +83,84 @@ func _on_interrupted() -> void:
 	pass
 
 
+# Runs once when the rage starts. Override to shorten the boss's own timers.
+func _on_enrage() -> void:
+	pass
+
+
+# 1.0 normally, enrage_cooldown_multiplier (0.5) while enraged.
+func _enrage_cd_scale() -> float:
+	return enrage_cooldown_multiplier if is_enraged else 1.0
+
+
+# Called by Enemy after every hit that did not kill him.
+func _on_damaged(_amount: int) -> void:
+	if enrage_enabled and not is_enraged and health <= int(max_health * enrage_health_ratio):
+		_enter_enrage()
+
+
+func _enter_enrage() -> void:
+	if is_enraged or dead:
+		return
+
+	is_enraged = true
+
+	# Red tint. base_modulate is what the hit flash fades back to.
+	_pre_enrage_modulate = base_modulate
+	base_modulate = enrage_tint
+	_refresh_color()
+
+	attack_cd_left *= enrage_cooldown_multiplier
+
+	var aura := EnrageAura.new()
+	aura.radius = enrage_aura_radius
+	aura.color = enrage_aura_color
+	aura.position = enrage_aura_offset
+	aura.z_index = -1
+	add_child(aura)
+	_enrage_aura = aura
+
+	_show_enrage_text()
+
+	_log("ENRAGED | cooldowns x%.2f" % enrage_cooldown_multiplier)
+	enraged.emit()
+	_on_enrage()
+
+
+# A red banner that rises above the boss and fades.
+func _show_enrage_text() -> void:
+	if enrage_text.is_empty():
+		return
+
+	var label := Label.new()
+	label.text = enrage_text
+	label.add_theme_color_override("font_color", Color(1.0, 0.2, 0.15))
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_font_size_override("font_size", 16)
+	label.position = enrage_text_offset
+	label.z_index = 100
+	add_child(label)
+
+	var rise: Tween = label.create_tween()
+	rise.set_parallel(true)
+	rise.tween_property(label, "position:y", label.position.y - 30.0, 1.6)
+	rise.tween_property(label, "modulate:a", 0.0, 0.8).set_delay(0.8)
+	rise.chain().tween_callback(label.queue_free)
+
+
 func _on_death() -> void:
 	animated_sprite.speed_scale = 1.0
+
+	if is_instance_valid(_enrage_aura):
+		_enrage_aura.queue_free()
+
+	_enrage_aura = null
+
+	# The corpse goes back to its normal colour.
+	if is_enraged:
+		base_modulate = _pre_enrage_modulate
+		animated_sprite.modulate = base_modulate
 
 	if not _has_animation(death_animation):
 		_spawn_ghost(Color(1.0, 0.4, 0.4, 0.9), death_fade_time)

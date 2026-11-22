@@ -18,6 +18,22 @@ signal damaged(enemy: Enemy, amount: int)
 # 0 = chases the nearest target anywhere on the map.
 @export var aggro_range: float = 0.0
 
+# --- Pathing (so enemies do not get stuck on walls) ---
+# Steers around walls and other bodies instead of pushing into them.
+@export var avoid_obstacles: bool = true
+# How far ahead (pixels) he looks for something in the way.
+@export var avoid_probe_distance: float = 28.0
+# Once he picks a way around an obstacle he keeps it this long (stops jitter).
+@export var detour_commit_time: float = 0.45
+# If he moved less than stuck_distance in stuck_check_time seconds while trying
+# to walk, he switches the side he goes around.
+@export var stuck_check_time: float = 0.5
+@export var stuck_distance: float = 5.0
+# If the enemy scene has a NavigationAgent2D child, and your level has a
+# navigation region, he follows real paths around walls instead.
+@export var use_navigation: bool = true
+@export var nav_repath_time: float = 0.25
+
 # --- Attack ---
 @export var attack_damage: int = 10
 @export var attack2_damage: int = 20
@@ -83,6 +99,19 @@ var hurt_id: int = 0
 var base_modulate: Color = Color.WHITE
 var flash_tween: Tween
 
+# Pathing state.
+var nav_agent: NavigationAgent2D = null
+var _detour_dir: Vector2 = Vector2.ZERO
+var _detour_left: float = 0.0
+var _detour_side: float = 1.0
+# While following a wall: which hand the wall is on (+1 / -1), and for how long.
+var _follow_turn: float = 0.0
+var _follow_left: float = 0.0
+var _hit: KinematicCollision2D = KinematicCollision2D.new()
+var _stuck_timer: float = 0.0
+var _stuck_origin: Vector2 = Vector2.ZERO
+var _repath_left: float = 0.0
+
 # --- Nodes ---
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -122,6 +151,10 @@ func _ready() -> void:
 
 	health = max_health
 	base_modulate = animated_sprite.modulate
+
+	nav_agent = get_node_or_null("NavigationAgent2D") as NavigationAgent2D
+	_detour_side = 1.0 if randf() < 0.5 else -1.0
+	_stuck_origin = global_position
 	collision_shape.set_deferred("disabled", false)
 
 	for anim_name in [
@@ -237,14 +270,155 @@ func _physics_process(delta: float) -> void:
 	var distance: float = global_position.distance_to(target.global_position)
 
 	if distance > attack_range:
-		velocity = global_position.direction_to(target.global_position) * move_speed
-		move_and_slide()
+		move_toward_position(target.global_position, move_speed)
 		_play_if_not(walk_animation if _has_animation(walk_animation) else idle_animation)
 	else:
 		_play_if_not(idle_animation)
 
 		if can_attack:
 			start_attack(target)
+
+
+# =========================================================
+# MOVEMENT WITH WALL AVOIDANCE
+# =========================================================
+
+# Walks toward a world position and goes around walls on the way. Use this in
+# any enemy or boss instead of setting velocity and calling move_and_slide().
+func move_toward_position(target_pos: Vector2, speed: float) -> void:
+	var desired: Vector2 = global_position.direction_to(target_pos)
+
+	# Real pathfinding when a navigation agent and a navigation map exist.
+	var path_direction: Vector2 = _navigation_direction(target_pos)
+
+	if path_direction != Vector2.ZERO:
+		desired = path_direction
+
+	var direction: Vector2 = _steer(desired, global_position.distance_to(target_pos))
+
+	velocity = direction * speed
+	move_and_slide()
+
+	_update_stuck()
+
+
+func _navigation_direction(target_pos: Vector2) -> Vector2:
+	if not use_navigation or nav_agent == null:
+		return Vector2.ZERO
+
+	var map: RID = nav_agent.get_navigation_map()
+
+	if not map.is_valid() or NavigationServer2D.map_get_iteration_id(map) == 0:
+		return Vector2.ZERO
+
+	_repath_left -= get_physics_process_delta_time()
+
+	if _repath_left <= 0.0:
+		_repath_left = nav_repath_time
+		nav_agent.target_position = target_pos
+
+	if nav_agent.is_navigation_finished():
+		return Vector2.ZERO
+
+	var next_point: Vector2 = nav_agent.get_next_path_position()
+
+	if next_point.distance_to(global_position) < 2.0:
+		return Vector2.ZERO
+
+	return global_position.direction_to(next_point)
+
+
+# True if moving this way would hit something within the probe distance.
+func _blocked(direction: Vector2) -> bool:
+	return test_move(global_transform, direction * avoid_probe_distance)
+
+
+# Keeps the wanted direction when it is clear. When a wall is in the way he
+# follows the wall (always keeping it on the same side, so he does not swing
+# back and forth) until the way to the goal is clear again.
+func _steer(desired: Vector2, distance_to_goal: float) -> Vector2:
+	if not avoid_obstacles or desired == Vector2.ZERO:
+		return desired
+
+	var delta: float = get_physics_process_delta_time()
+
+	_detour_left = maxf(_detour_left - delta, 0.0)
+	_follow_left = maxf(_follow_left - delta, 0.0)
+
+	if _follow_left <= 0.0:
+		_follow_turn = 0.0
+
+	# Right next to the goal, the target's own body would count as an obstacle.
+	if distance_to_goal <= maxf(attack_range, 40.0):
+		_detour_left = 0.0
+		_follow_turn = 0.0
+		return desired
+
+	# Keep following the current detour for a moment so he does not jitter.
+	if _detour_left > 0.0 and not _blocked(_detour_dir):
+		return _detour_dir
+
+	# The way to the goal is clear. The wall-following side is remembered for a
+	# moment (_follow_left), so if the wall is still there he keeps the same way.
+	if not test_move(global_transform, desired * avoid_probe_distance, _hit):
+		_detour_left = 0.0
+		return desired
+
+	var normal: Vector2 = _hit.get_normal()
+
+	# First contact: pick the direction along the wall that goes toward the goal.
+	if _follow_turn == 0.0:
+		var along: float = normal.rotated(PI * 0.5).dot(desired)
+
+		if absf(along) > 0.15:
+			_follow_turn = 1.0 if along > 0.0 else -1.0
+		else:
+			_follow_turn = _detour_side
+
+	_follow_left = 1.0
+
+	# Slide along the wall, leaning very slightly away from it. If that way is shut
+	# too (a corner), try the other hand.
+	for attempt in 2:
+		var slide: Vector2 = (normal.rotated(PI * 0.5 * _follow_turn) + normal * 0.1).normalized()
+
+		if not _blocked(slide):
+			_detour_dir = slide
+			_detour_left = detour_commit_time
+			return slide
+
+		_follow_turn = -_follow_turn
+
+	# Boxed in: try 30, 60 ... 180 degrees to either side.
+	for step in range(1, 7):
+		var angle: float = deg_to_rad(30.0 * float(step))
+
+		for side in [_detour_side, -_detour_side]:
+			var candidate: Vector2 = desired.rotated(angle * side)
+
+			if not _blocked(candidate):
+				_detour_dir = candidate
+				_detour_left = detour_commit_time
+				return candidate
+
+	return desired
+
+
+# If he walked but barely moved, he is stuck: go around the other side.
+func _update_stuck() -> void:
+	_stuck_timer += get_physics_process_delta_time()
+
+	if _stuck_timer < stuck_check_time:
+		return
+
+	_stuck_timer = 0.0
+
+	if global_position.distance_to(_stuck_origin) < stuck_distance:
+		_detour_side = -_detour_side
+		_follow_turn = -_follow_turn
+		_detour_left = 0.0
+
+	_stuck_origin = global_position
 
 
 # =========================================================
