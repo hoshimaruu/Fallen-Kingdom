@@ -1,0 +1,25 @@
+row,animation,direction,frames,loop,fps
+0,salute,down,4,once (hold f2-3),6
+1,salute,up,4,once (hold f2-3),6
+2,salute,right,4,once (hold f2-3),6
+3,salute,left,4,once (hold f2-3),6
+4,kneel,down,4,once (hold f2),5
+5,kneel,up,4,once (hold f2),5
+6,kneel,right,4,once (hold f2),5
+7,kneel,left,4,once (hold f2),5
+8,horn,down,4,loop f1-3,6
+9,horn,up,4,loop f1-3,6
+10,horn,right,4,loop f1-3,6
+11,horn,left,4,loop f1-3,6
+12,banner,down,4,loop,7
+13,banner,up,4,loop,7
+14,banner,right,4,loop,7
+15,banner,left,4,loop,7
+16,guard,down,4,loop,4
+17,guard,up,4,loop,4
+18,guard,right,4,loop,4
+19,guard,left,4,loop,4
+20,knight,down,4,once,6
+21,knight,up,4,once,6
+22,knight,right,4,once,6
+23,knight,left,4,once,6

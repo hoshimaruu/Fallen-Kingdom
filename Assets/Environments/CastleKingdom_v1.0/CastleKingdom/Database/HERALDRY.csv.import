@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://y6a58haqbrug"
+
+[deps]
+
+files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.name.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.size.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.layer.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.file.translation"]
+
+source_file="res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.csv"
+dest_files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.name.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.size.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.layer.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/HERALDRY.file.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

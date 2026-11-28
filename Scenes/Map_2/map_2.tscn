@@ -15,7 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://bqqcnp1fquhx3" path="res://Assets/Environments/free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/decorative_cracks_floor.png" id="11_03kom"]
 [ext_resource type="Texture2D" uid="uid://rffyoor04pel" path="res://Assets/Environments/free-2d-top-down-pixel-dungeon-asset-pack/PNG/Objects.png" id="11_obgot"]
 [ext_resource type="Texture2D" uid="uid://cij527rfv3u80" path="res://Assets/Environments/free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/Objects.png" id="12_2vxhc"]
-[ext_resource type="Script" uid="uid://fnvgvcjn166v" path="res://Scenes/Map_1/hallway_system.gd" id="13_6eovv"]
 [ext_resource type="Texture2D" uid="uid://c1c3j8bw07gxp" path="res://Assets/FL_Houses_Demo_v1.0/Exterrior/ready_to_use_houses.png" id="13_n8ef3"]
 [ext_resource type="Texture2D" uid="uid://dsc48qf3vou3" path="res://Assets/FL_Houses_Demo_v1.0/Exterrior/floor_and_deoratives.png" id="14_obgot"]
 [ext_resource type="PackedScene" uid="uid://dmnptam052ha4" path="res://Scenes/Players/Knight/knight.tscn" id="14_upefx"]
@@ -12695,25 +12694,13 @@ sources/1 = SubResource("TileSetAtlasSource_6mta7")
 sources/4 = SubResource("TileSetAtlasSource_b5ww4")
 sources/2 = SubResource("TileSetAtlasSource_rtoka")
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_6nuni"]
-a = Vector2(111, 124)
-b = Vector2(106, -203)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_b5ww4"]
-a = Vector2(0, -183)
-b = Vector2(5, 162)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_xrivr"]
-a = Vector2(-57, -103)
-b = Vector2(-59, 75)
-
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_qju70"]
 a = Vector2(-1647.3334, 36.666668)
-b = Vector2(1310.6667, 30.666668)
+b = Vector2(1670, 28.666668)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_tywht"]
 a = Vector2(-1630, 437.33334)
-b = Vector2(1292.6667, 415.33334)
+b = Vector2(1653.3334, 418.6667)
 
 [node name="Map_2" type="Node2D" unique_id=580774848]
 metadata/_edit_horizontal_guides_ = [45.0]
@@ -12722,7 +12709,7 @@ metadata/_edit_horizontal_guides_ = [45.0]
 scroll_scale = Vector2(0.05, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1245374868]
-position = Vector2(2.5002613, -220)
+position = Vector2(3.0000002, -209)
 scale = Vector2(1.5625813, 0.87291676)
 texture = ExtResource("1_b8n0c")
 
@@ -12756,44 +12743,6 @@ scale = Vector2(1.5, 1.5)
 tile_map_data = PackedByteArray("AADg/xYAAgAPAAYAAADg/wsABAADAAgAAADg/wwABAAPAAoAABDg/w0ABAAPAAsAABDg/w4ABAADAAgAAADg/w8ABAADAAgAAADg/xAABAADAAkAAAC//wkAAgAHAAQAAAC//wwABAAOAAoAAAC//w0ABAAOAAsAAADA/wwABAAPAAoAAADA/w0ABAAPAAsAAADA/xAABAABAAkAAADB/xAABAACAAkAAADC/xAABAACAAkAAADD/xAABAACAAkAAADE/xAABAACAAkAAADF/xAABAACAAkAAADG/xAABAACAAkAAADH/xAABAACAAkAAADI/xAABAACAAkAAADJ/xAABAACAAkAAADK/xAABAACAAkAAADL/xAABAACAAkAAADM/xAABAACAAkAAADN/xAABAACAAkAAADO/xAABAACAAkAAADP/xAABAACAAkAAADQ/xAABAACAAkAAADR/xAABAACAAkAAADS/xAABAACAAkAAADT/xAABAACAAkAAADU/xAABAACAAkAAADV/xAABAACAAkAAADW/xAABAACAAkAAADX/xAABAACAAkAAADY/xAABAACAAkAAADZ/xAABAACAAkAAADa/xAABAACAAkAAADb/xAABAACAAkAAADc/xAABAACAAkAAADd/xAABAACAAkAAADe/xAABAACAAkAAADf/wkABAACAAcAAADf/xAABAACAAkAAADg/wkABAADAAcAAADg/woABAADAAgAAADh/wwABAAOAAoAABDh/w0ABAAOAAsAABA=")
 tile_set = SubResource("TileSet_xlls5")
 
-[node name="HallwaySystem" type="Node2D" parent="." unique_id=2097087437 node_paths=PackedStringArray("hidden_hallway", "entry_point", "exit_trigger", "return_point", "entrance_trigger", "entrance_blocker")]
-visible = false
-script = ExtResource("13_6eovv")
-hidden_hallway = NodePath("../Hallway")
-entry_point = NodePath("EntryPoint")
-exit_trigger = NodePath("ExitTrigger")
-return_point = NodePath("ReturnPoint")
-entrance_trigger = NodePath("EntranceTrigger")
-entrance_blocker = NodePath("EntranceBlocker/CollisionShape2D")
-
-[node name="EntranceTrigger" type="Area2D" parent="HallwaySystem" unique_id=2111916017]
-position = Vector2(-1620, 394)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HallwaySystem/EntranceTrigger" unique_id=1069423500]
-position = Vector2(-33, 8)
-shape = SubResource("SegmentShape2D_6nuni")
-
-[node name="EntranceBlocker" type="StaticBody2D" parent="HallwaySystem" unique_id=267591815]
-position = Vector2(-1632, 360)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HallwaySystem/EntranceBlocker" unique_id=1897155854]
-position = Vector2(27, 2)
-shape = SubResource("SegmentShape2D_b5ww4")
-
-[node name="EntryPoint" type="Marker2D" parent="HallwaySystem" unique_id=1852972722]
-position = Vector2(-1617, 1671)
-
-[node name="ExitTrigger" type="Area2D" parent="HallwaySystem" unique_id=976780943]
-position = Vector2(-808, 1675)
-priority = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HallwaySystem/ExitTrigger" unique_id=1083839979]
-position = Vector2(20, 4)
-shape = SubResource("SegmentShape2D_xrivr")
-
-[node name="ReturnPoint" type="Marker2D" parent="HallwaySystem" unique_id=2108269438]
-position = Vector2(-809, 351)
-
 [node name="Hallway2" type="Node2D" parent="." unique_id=2142097009]
 position = Vector2(2280, 20)
 
@@ -12806,45 +12755,6 @@ tile_set = SubResource("TileSet_xrivr")
 scale = Vector2(1.5, 1.5)
 tile_map_data = PackedByteArray("AADg/xYAAgAPAAYAAADg/wsABAADAAgAAADg/wwABAAPAAoAABDg/w0ABAAPAAsAABDg/w4ABAADAAgAAADg/w8ABAADAAgAAADg/xAABAADAAkAAAC//wkAAgAHAAQAAAC//wwABAAOAAoAAAC//w0ABAAOAAsAAADA/wwABAAPAAoAAADA/w0ABAAPAAsAAADA/xAABAABAAkAAADB/xAABAACAAkAAADC/xAABAACAAkAAADD/xAABAACAAkAAADE/xAABAACAAkAAADF/xAABAACAAkAAADG/xAABAACAAkAAADH/xAABAACAAkAAADI/xAABAACAAkAAADJ/xAABAACAAkAAADK/xAABAACAAkAAADL/xAABAACAAkAAADM/xAABAACAAkAAADN/xAABAACAAkAAADO/xAABAACAAkAAADP/xAABAACAAkAAADQ/xAABAACAAkAAADR/xAABAACAAkAAADS/xAABAACAAkAAADT/xAABAACAAkAAADU/xAABAACAAkAAADV/xAABAACAAkAAADW/xAABAACAAkAAADX/xAABAACAAkAAADY/xAABAACAAkAAADZ/xAABAACAAkAAADa/xAABAACAAkAAADb/xAABAACAAkAAADc/xAABAACAAkAAADd/xAABAACAAkAAADe/xAABAACAAkAAADf/wkABAACAAcAAADf/xAABAACAAkAAADg/wkABAADAAcAAADg/woABAADAAgAAADh/wwABAAOAAoAABDh/w0ABAAOAAsAABA=")
 tile_set = SubResource("TileSet_xlls5")
-
-[node name="HallwaySystem2" type="Node2D" parent="." unique_id=916279814 node_paths=PackedStringArray("hidden_hallway", "entry_point", "exit_trigger", "return_point", "entrance_trigger", "entrance_blocker")]
-visible = false
-position = Vector2(2336, -62)
-script = ExtResource("13_6eovv")
-hidden_hallway = NodePath("")
-entry_point = NodePath("EntryPoint")
-exit_trigger = NodePath("ExitTrigger")
-return_point = NodePath("ReturnPoint")
-entrance_trigger = NodePath("EntranceTrigger")
-entrance_blocker = NodePath("EntranceBlocker/CollisionShape2D")
-
-[node name="EntranceTrigger" type="Area2D" parent="HallwaySystem2" unique_id=615905339]
-position = Vector2(-2242, 461)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HallwaySystem2/EntranceTrigger" unique_id=2111567126]
-position = Vector2(-33, 8)
-shape = SubResource("SegmentShape2D_6nuni")
-
-[node name="EntranceBlocker" type="StaticBody2D" parent="HallwaySystem2" unique_id=1330156166]
-position = Vector2(-2211, 468)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HallwaySystem2/EntranceBlocker" unique_id=963476940]
-position = Vector2(27, 2)
-shape = SubResource("SegmentShape2D_b5ww4")
-
-[node name="EntryPoint" type="Marker2D" parent="HallwaySystem2" unique_id=928324170]
-position = Vector2(-1573, 1703)
-
-[node name="ExitTrigger" type="Area2D" parent="HallwaySystem2" unique_id=1827879331]
-position = Vector2(-760, 1699)
-priority = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HallwaySystem2/ExitTrigger" unique_id=105677460]
-position = Vector2(20, 4)
-shape = SubResource("SegmentShape2D_xrivr")
-
-[node name="ReturnPoint" type="Marker2D" parent="HallwaySystem2" unique_id=182277500]
-position = Vector2(-1507, 432)
 
 [node name="Player1" type="Node2D" parent="." unique_id=303674601]
 position = Vector2(-269, 219)
@@ -12882,6 +12792,7 @@ position = Vector2(1442, 105)
 [node name="Hidden_boundary" type="StaticBody2D" parent="." unique_id=886141807]
 
 [node name="Boundary_top" type="CollisionShape2D" parent="Hidden_boundary" unique_id=1289289384]
+position = Vector2(0, 247)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("SegmentShape2D_qju70")
 debug_color = Color(0.608981, 0.53992033, 7.70092e-07, 0.41960785)
