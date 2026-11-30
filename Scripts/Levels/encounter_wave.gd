@@ -22,6 +22,10 @@ extends Resource
 
 
 # The full list of scenes to spawn, with the repeat applied.
+# =========================================================
+# BUILD WAVE
+# =========================================================
+
 func build_list() -> Array:
 	var result: Array = []
 
@@ -32,6 +36,10 @@ func build_list() -> Array:
 
 	return result
 
+
+# =========================================================
+# RESOURCE INITIALIZATION
+# =========================================================
 
 func _init() -> void:
 	# Each copy of a room gets its own wave, so editing one room never changes another.

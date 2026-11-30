@@ -51,6 +51,10 @@ var _tween: Tween = null
 var _gliding: bool = false
 
 
+# =========================================================
+# EDITOR OUTLINE
+# =========================================================
+
 func _draw() -> void:
 	if not Engine.is_editor_hint() and not show_outline_in_game:
 		return
@@ -63,6 +67,10 @@ func _draw() -> void:
 		draw_string(ThemeDB.fallback_font, rect.position + Vector2(6.0, 16.0), "Camera: " + name, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, outline_color)
 
 
+# =========================================================
+# READY
+# =========================================================
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
@@ -71,6 +79,10 @@ func _ready() -> void:
 	_active = null
 	_has_any_zone = false
 
+
+# =========================================================
+# ZONE UPDATE
+# =========================================================
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -94,6 +106,10 @@ func _physics_process(delta: float) -> void:
 			cam.global_position = cam.global_position.lerp(_follow_target(middle, cam), weight)
 
 
+# =========================================================
+# ZONE SELECTION
+# =========================================================
+
 func _contains(point: Vector2) -> bool:
 	return Rect2(-zone_size * 0.5, zone_size).has_point(to_local(point))
 
@@ -109,6 +125,10 @@ func _is_best_zone(middle: Vector2) -> bool:
 
 	return true
 
+
+# =========================================================
+# CAMERA TRANSITION
+# =========================================================
 
 func _activate() -> void:
 	var cam: Camera2D = _get_camera()
@@ -143,6 +163,10 @@ func _activate() -> void:
 	_tween.chain().tween_callback(func(): _gliding = false)
 
 
+# =========================================================
+# CAMERA ZOOM AND FOLLOW
+# =========================================================
+
 func _target_zoom(cam: Camera2D) -> float:
 	if fit_zone_to_screen:
 		var screen: Vector2 = _screen_size()
@@ -173,6 +197,10 @@ func _follow_target(middle: Vector2, cam: Camera2D, zoom_value: float = -1.0) ->
 
 	return to_global(result)
 
+
+# =========================================================
+# CAMERA AND PLAYER LOOKUP
+# =========================================================
 
 func _get_camera() -> Camera2D:
 	if camera != null and is_instance_valid(camera):

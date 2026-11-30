@@ -32,6 +32,10 @@ var _characters: Dictionary = {}   # player id -> character
 var _cooldowns: Dictionary = {}    # player id -> seconds left
 
 
+# =========================================================
+# READY
+# =========================================================
+
 func _ready() -> void:
 	for scene in [knight_scene, archer_scene, mage_scene, healer_scene]:
 		if scene != null:
@@ -50,6 +54,10 @@ func _ready() -> void:
 
 	_find_characters()
 
+
+# =========================================================
+# PLAYER REGISTRATION
+# =========================================================
 
 func _find_characters() -> void:
 	_characters.clear()
@@ -75,6 +83,10 @@ func _find_characters() -> void:
 	print("[SWITCHER] players: %s" % [_characters.keys()])
 
 
+# =========================================================
+# INPUT AND COOLDOWNS
+# =========================================================
+
 func _physics_process(delta: float) -> void:
 	for human_id in _characters.keys():
 		_cooldowns[human_id] = maxf(float(_cooldowns.get(human_id, 0.0)) - delta, 0.0)
@@ -89,6 +101,10 @@ func _physics_process(delta: float) -> void:
 
 
 # Replaces the player's character with the next free class.
+# =========================================================
+# CHARACTER SWITCHING
+# =========================================================
+
 func switch_character(human_id: int) -> bool:
 	if float(_cooldowns.get(human_id, 0.0)) > 0.0:
 		print("[SWITCHER] Player%d is on cooldown" % human_id)
@@ -142,6 +158,10 @@ func switch_character(human_id: int) -> bool:
 
 	return true
 
+
+# =========================================================
+# CHARACTER HELPERS
+# =========================================================
 
 func _remove_character(old) -> void:
 	# Summons belong to the character and go away with it.

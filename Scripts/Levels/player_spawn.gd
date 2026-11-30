@@ -22,6 +22,10 @@ extends Node2D
 @export var show_in_game: bool = false
 
 
+# =========================================================
+# EDITOR MARKER
+# =========================================================
+
 func _draw() -> void:
 	if not Engine.is_editor_hint() and not show_in_game:
 		return
@@ -34,6 +38,10 @@ func _draw() -> void:
 		if Engine.is_editor_hint():
 			draw_string(ThemeDB.fallback_font, at + Vector2(-4.0, 4.0), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, marker_color)
 
+
+# =========================================================
+# READY
+# =========================================================
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -58,6 +66,10 @@ func _ready() -> void:
 
 var _last_count: int = 0
 
+
+# =========================================================
+# PLAYER PLACEMENT
+# =========================================================
 
 func place_players() -> void:
 	var found: Array = []
@@ -89,6 +101,10 @@ func place_players() -> void:
 	else:
 		print("[SPAWN] %d player(s) placed at %s" % [found.size(), str(global_position)])
 
+
+# =========================================================
+# PLAYER ID
+# =========================================================
 
 func _id_of(node: Node) -> int:
 	var value = node.get("player_id")
