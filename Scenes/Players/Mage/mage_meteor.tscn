@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/VFX/mage_meteor.gd" id="1_bvha7"]
+[ext_resource type="Texture2D" path="res://Assets/Bosses/Queen/Queen_Burning_Ground.png" id="2_i1yul"]
+[ext_resource type="Texture2D" path="res://Assets/Bosses/Queen/Queen_Meteor_Impact.png" id="3_pjng6"]
+[ext_resource type="Texture2D" path="res://Assets/Bosses/Queen/Queen_Meteor_Projectile.png" id="4_4itfh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_devv0"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbe1m"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_niji0"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vg1c5"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6t28"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okoin"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cade7"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn246"]
+atlas = ExtResource("2_i1yul")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3v6k"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkkue"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vhx0"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkogv"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3afm"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajbg7"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2ao6"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ear3k"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(700, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0oceq"]
+atlas = ExtResource("3_pjng6")
+region = Rect2(800, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l412b"]
+atlas = ExtResource("4_4itfh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gpug"]
+atlas = ExtResource("4_4itfh")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_db30r"]
+atlas = ExtResource("4_4itfh")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmnu6"]
+atlas = ExtResource("4_4itfh")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ydd"]
+atlas = ExtResource("4_4itfh")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4f4q"]
+atlas = ExtResource("4_4itfh")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_78ml3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_devv0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbe1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_niji0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vg1c5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6t28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okoin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cade7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wn246")
+}],
+"loop": 1,
+"name": &"ground",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3v6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkkue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vhx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkogv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3afm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajbg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2ao6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ear3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0oceq")
+}],
+"loop": 0,
+"name": &"impact",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l412b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gpug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_db30r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmnu6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ydd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4f4q")
+}],
+"loop": 1,
+"name": &"meteor",
+"speed": 10.0
+}]
+
+[node name="MageMeteor" type="Node2D" unique_id=1382101606]
+script = ExtResource("1_bvha7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1110324151]
+sprite_frames = SubResource("SpriteFrames_78ml3")
+animation = &"meteor"
