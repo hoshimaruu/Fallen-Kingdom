@@ -1,0 +1,559 @@
+ .../Characters/.DS_Store                           |  Bin [31m8196[m -> [32m0[m bytes
+ .../__MACOSX/._COUPON.pdf                          |  Bin [31m175[m -> [32m0[m bytes
+ .../__MACOSX/._COUPON.png                          |  Bin [31m175[m -> [32m0[m bytes
+ .../__MACOSX/._Characters                          |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/._Font.txt                            |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/._Free Assets Craftpix!.url           |  Bin [31m175[m -> [32m0[m bytes
+ .../__MACOSX/._Licens.txt                          |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/._Tiled                               |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/._Tileset                             |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/._UI                                  |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._.DS_Store                |  Bin [31m120[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_1              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_2              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_3              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_4              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_5              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_6              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_7              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_8              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Character_9              |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Charge_1.png             |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Charge_2.png             |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._Knife.png                |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/._PSD                      |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/Character_1/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_1/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_1/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_1/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_1/._Cast.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/Character_1/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/Character_1/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/Character_1/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_1/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_1/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_1/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_1/._Shield.png.import     |   36 [31m-[m
+ .../__MACOSX/Characters/Character_1/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_1/._Walk.png.import       |   36 [31m-[m
+ .../Characters/Character_1/._Walk_Attack.png       |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_1/._Walk_Attack.png.import           |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Cast.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Cast.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Dead.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Idle.png.import       |   36 [31m-[m
+ .../Characters/Character_2/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_2/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Shield.png.import     |   36 [31m-[m
+ .../Characters/Character_2/._Walk+Attack.png       |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_2/._Walk+Attack.png.import           |   36 [31m-[m
+ .../__MACOSX/Characters/Character_2/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_2/._Walk.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Attack.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Attack.png.import     |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Cast.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Cast.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Charge.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Charge.png.import     |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Dead.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Idle.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Recharge.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Recharge.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Shot.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Shot.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_3/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_3/._Walk.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_4/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_4/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_4/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_4/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_4/._Cast.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_4/._Cast.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_4/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Characters/Character_4/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_4/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_4/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_4/._Idle.png.import       |   36 [31m-[m
+ .../Characters/Character_4/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_4/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_4/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_4/._Shield.png.import     |   36 [31m-[m
+ .../Characters/Character_4/._Walk+Attack.png       |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_4/._Walk+Attack.png.import           |   36 [31m-[m
+ .../__MACOSX/Characters/Character_4/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_4/._Walk.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Cast.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Cast.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Dead.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Idle.png.import       |   36 [31m-[m
+ .../Characters/Character_5/._Run+Attack.png        |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Run+Attack.png.import |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Run.png      |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_5/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_5/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_5/._Shield.png.import     |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Cast.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Cast.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Dead.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Idle.png.import       |   36 [31m-[m
+ .../Characters/Character_6/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_6/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Shield.png.import     |   36 [31m-[m
+ .../Characters/Character_6/._Walk+Attack.png       |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_6/._Walk+Attack.png.import           |   36 [31m-[m
+ .../__MACOSX/Characters/Character_6/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_6/._Walk.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Cast.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Cast.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Dead.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Idle.png.import       |   36 [31m-[m
+ .../Characters/Character_7/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_7/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Shield.png.import     |   36 [31m-[m
+ .../__MACOSX/Characters/Character_7/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_7/._Walk.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_8/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_8/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_8/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_8/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_8/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_8/._Dead.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_8/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_8/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_8/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_8/._Idle.png.import       |   36 [31m-[m
+ .../Characters/Character_8/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_8/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_8/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_8/._Shield.png.import     |   36 [31m-[m
+ .../Characters/Character_8/._Walk+Attack.png       |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_8/._Walk+Attack.png.import           |   36 [31m-[m
+ .../__MACOSX/Characters/Character_8/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_8/._Walk.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_9/._Attack_1.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_9/._Attack_1.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_9/._Attack_2.png |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_9/._Attack_2.png.import   |   36 [31m-[m
+ .../__MACOSX/Characters/Character_9/._Dead.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_9/._Dead.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_9/._Hart.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_9/._Hart.png.import       |   36 [31m-[m
+ .../__MACOSX/Characters/Character_9/._Idle.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_9/._Idle.png.import       |   36 [31m-[m
+ .../Characters/Character_9/._Shield+Attack.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_9/._Shield+Attack.png.import         |   36 [31m-[m
+ .../__MACOSX/Characters/Character_9/._Shield.png   |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_9/._Shield.png.import     |   36 [31m-[m
+ .../Characters/Character_9/._Walk+Attack.png       |  Bin [31m211[m -> [32m0[m bytes
+ .../Character_9/._Walk+Attack.png.import           |   36 [31m-[m
+ .../__MACOSX/Characters/Character_9/._Walk.png     |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/Character_9/._Walk.png.import       |   36 [31m-[m
+ .../Characters/PSD/._Character_1_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_2_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_3_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_4_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_5_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_6_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_7_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_8_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../Characters/PSD/._Character_9_Spritelist.psd    |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._Chest.tsx                     |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._Fire.tsx                      |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._Gate.tsx                      |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._Meat.tsx                      |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._Tiled_map.png                 |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._Tiled_map.png.import          |   36 [31m-[m
+ .../__MACOSX/Tiled/._Tiled_map.tmx                 |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._Torch.tsx                     |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._tiled.tsx                     |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tiled/._tiled_Gate.tsx                |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Chest.png                   |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Chest.png.import            |   36 [31m-[m
+ .../__MACOSX/Tileset/._Fire.png                    |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Fire.png.import             |   36 [31m-[m
+ .../__MACOSX/Tileset/._Gate.png                    |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Gate.png.import             |   36 [31m-[m
+ .../__MACOSX/Tileset/._Meat.png                    |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Meat.png.import             |   36 [31m-[m
+ .../__MACOSX/Tileset/._Tiled.psd                   |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Tiled_Map.png               |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Tiled_Map.png.import        |   36 [31m-[m
+ .../__MACOSX/Tileset/._Torch.png                   |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/Tileset/._Torch.png.import            |   36 [31m-[m
+ .../__MACOSX/UI/._PSD.psd                          |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/UI/._UI.png                           |  Bin [31m211[m -> [32m0[m bytes
+ .../__MACOSX/UI/._UI.png.import                    |   36 [31m-[m
+ .../Map_2/Architecture/battlement_wall.png         |  Bin [31m0[m -> [32m415[m bytes
+ .../Map_2/Architecture/battlement_wall.png.import  |   40 [32m+[m
+ .../Map_2/Architecture/bishop_monument.png         |  Bin [31m0[m -> [32m1142[m bytes
+ .../Map_2/Architecture/bishop_monument.png.import  |   40 [32m+[m
+ .../Map_2/Architecture/command_tent.png            |  Bin [31m0[m -> [32m518[m bytes
+ .../Map_2/Architecture/command_tent.png.import     |   40 [32m+[m
+ .../Environments/Map_2/Architecture/gate_doors.png |  Bin [31m0[m -> [32m318[m bytes
+ .../Map_2/Architecture/gate_doors.png.import       |   40 [32m+[m
+ .../Environments/Map_2/Architecture/gatehouse.png  |  Bin [31m0[m -> [32m1066[m bytes
+ .../Map_2/Architecture/gatehouse.png.import        |   40 [32m+[m
+ .../Map_2/Architecture/guard_tower.png             |  Bin [31m0[m -> [32m1027[m bytes
+ .../Map_2/Architecture/guard_tower.png.import      |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_01.png   |  Bin [31m0[m -> [32m20201[m bytes
+ .../Map_2/Architecture/house_01.png.import         |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_02.png   |  Bin [31m0[m -> [32m13670[m bytes
+ .../Map_2/Architecture/house_02.png.import         |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_03.png   |  Bin [31m0[m -> [32m21558[m bytes
+ .../Map_2/Architecture/house_03.png.import         |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_04.png   |  Bin [31m0[m -> [32m20780[m bytes
+ .../Map_2/Architecture/house_04.png.import         |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_05.png   |  Bin [31m0[m -> [32m33315[m bytes
+ .../Map_2/Architecture/house_05.png.import         |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_06.png   |  Bin [31m0[m -> [32m15627[m bytes
+ .../Map_2/Architecture/house_06.png.import         |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_07.png   |  Bin [31m0[m -> [32m15692[m bytes
+ .../Map_2/Architecture/house_07.png.import         |   40 [32m+[m
+ .../Environments/Map_2/Architecture/house_08.png   |  Bin [31m0[m -> [32m13141[m bytes
+ .../Map_2/Architecture/house_08.png.import         |   40 [32m+[m
+ .../Map_2/Architecture/market_stall_1.png          |  Bin [31m0[m -> [32m658[m bytes
+ .../Map_2/Architecture/market_stall_1.png.import   |   40 [32m+[m
+ .../Map_2/Architecture/market_stall_2.png          |  Bin [31m0[m -> [32m663[m bytes
+ .../Map_2/Architecture/market_stall_2.png.import   |   40 [32m+[m
+ .../Map_2/Architecture/market_stall_3.png          |  Bin [31m0[m -> [32m657[m bytes
+ .../Map_2/Architecture/market_stall_3.png.import   |   40 [32m+[m
+ .../Map_2/Architecture/round_tower.png             |  Bin [31m0[m -> [32m1083[m bytes
+ .../Map_2/Architecture/round_tower.png.import      |   40 [32m+[m
+ .../Environments/Map_2/Architecture/side_wall.png  |  Bin [31m0[m -> [32m173[m bytes
+ .../Map_2/Architecture/side_wall.png.import        |   40 [32m+[m
+ .../Map_2/Architecture/stone_foundation.png        |  Bin [31m0[m -> [32m333[m bytes
+ .../Map_2/Architecture/stone_foundation.png.import |   40 [32m+[m
+ .../Environments/Map_2/Architecture/stone_rail.png |  Bin [31m0[m -> [32m186[m bytes
+ .../Map_2/Architecture/stone_rail.png.import       |   40 [32m+[m
+ .../Map_2/Architecture/supply_tent.png             |  Bin [31m0[m -> [32m493[m bytes
+ .../Map_2/Architecture/supply_tent.png.import      |   40 [32m+[m
+ .../Map_2/Backgrounds/distant_hills.png            |  Bin [31m0[m -> [32m2212[m bytes
+ .../Map_2/Backgrounds/distant_hills.png.import     |   40 [32m+[m
+ .../Map_2/Backgrounds/distant_town.png             |  Bin [31m0[m -> [32m3492[m bytes
+ .../Map_2/Backgrounds/distant_town.png.import      |   40 [32m+[m
+ .../Environments/Map_2/Effects/contact_shadow.png  |  Bin [31m0[m -> [32m227[m bytes
+ .../Map_2/Effects/contact_shadow.png.import        |   40 [32m+[m
+ Assets/Environments/Map_2/Lighting/amber_glow.png  |  Bin [31m0[m -> [32m612[m bytes
+ .../Lighting/amber_glow.png.import}                |   10 [32m+[m[31m-[m
+ .../Environments/Map_2/Lighting/brazier_sheet.png  |  Bin [31m0[m -> [32m922[m bytes
+ .../Map_2/Lighting/brazier_sheet.png.import        |   40 [32m+[m
+ .../Environments/Map_2/Lighting/candle_sheet.png   |  Bin [31m0[m -> [32m449[m bytes
+ .../Map_2/Lighting/candle_sheet.png.import         |   40 [32m+[m
+ Assets/Environments/Map_2/Lighting/street_lamp.png |  Bin [31m0[m -> [32m303[m bytes
+ .../Map_2/Lighting/street_lamp.png.import          |   40 [32m+[m
+ Assets/Environments/Map_2/Lighting/torch_sheet.png |  Bin [31m0[m -> [32m418[m bytes
+ .../Map_2/Lighting/torch_sheet.png.import          |   40 [32m+[m
+ Assets/Environments/Map_2/Props/banner_sheet.png   |  Bin [31m0[m -> [32m757[m bytes
+ .../Props/banner_sheet.png.import}                 |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_2/Props/barrel.png         |  Bin [31m0[m -> [32m293[m bytes
+ Assets/Environments/Map_2/Props/barrel.png.import  |   40 [32m+[m
+ Assets/Environments/Map_2/Props/barricade.png      |  Bin [31m0[m -> [32m277[m bytes
+ .../Environments/Map_2/Props/barricade.png.import  |   40 [32m+[m
+ Assets/Environments/Map_2/Props/basket.png         |  Bin [31m0[m -> [32m264[m bytes
+ Assets/Environments/Map_2/Props/basket.png.import  |   40 [32m+[m
+ Assets/Environments/Map_2/Props/bench.png          |  Bin [31m0[m -> [32m216[m bytes
+ .../Props/bench.png.import}                        |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_2/Props/bush.png           |  Bin [31m0[m -> [32m338[m bytes
+ .../Props/bush.png.import}                         |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_2/Props/crate.png          |  Bin [31m0[m -> [32m339[m bytes
+ Assets/Environments/Map_2/Props/crate.png.import   |   40 [32m+[m
+ Assets/Environments/Map_2/Props/flower_planter.png |  Bin [31m0[m -> [32m247[m bytes
+ .../Map_2/Props/flower_planter.png.import          |   40 [32m+[m
+ Assets/Environments/Map_2/Props/hedge_cluster.png  |  Bin [31m0[m -> [32m423[m bytes
+ .../Props/hedge_cluster.png.import}                |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_2/Props/laundry.png        |  Bin [31m0[m -> [32m389[m bytes
+ Assets/Environments/Map_2/Props/laundry.png.import |   40 [32m+[m
+ Assets/Environments/Map_2/Props/royal_banner.png   |  Bin [31m0[m -> [32m354[m bytes
+ .../Map_2/Props/royal_banner.png.import            |   40 [32m+[m
+ Assets/Environments/Map_2/Props/rubble.png         |  Bin [31m0[m -> [32m190[m bytes
+ Assets/Environments/Map_2/Props/rubble.png.import  |   40 [32m+[m
+ Assets/Environments/Map_2/Props/sack.png           |  Bin [31m0[m -> [32m262[m bytes
+ .../Props/sack.png.import}                         |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_2/Props/shield_rack.png    |  Bin [31m0[m -> [32m555[m bytes
+ .../Props/shield_rack.png.import}                  |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_2/Props/sun_banner.png     |  Bin [31m0[m -> [32m431[m bytes
+ .../Environments/Map_2/Props/sun_banner.png.import |   40 [32m+[m
+ Assets/Environments/Map_2/Props/topiary.png        |  Bin [31m0[m -> [32m269[m bytes
+ Assets/Environments/Map_2/Props/topiary.png.import |   40 [32m+[m
+ Assets/Environments/Map_2/Props/weapon_rack.png    |  Bin [31m0[m -> [32m348[m bytes
+ .../Map_2/Props/weapon_rack.png.import             |   40 [32m+[m
+ Assets/Environments/Map_2/Props/wood_fence.png     |  Bin [31m0[m -> [32m224[m bytes
+ .../Environments/Map_2/Props/wood_fence.png.import |   40 [32m+[m
+ .../Map_2/Tilesets/ceremonial_inlay.png            |  Bin [31m0[m -> [32m3797[m bytes
+ .../Map_2/Tilesets/ceremonial_inlay.png.import     |   40 [32m+[m
+ .../Map_2/Tilesets/twilight_stone_16.png           |  Bin [31m0[m -> [32m3311[m bytes
+ .../Map_2/Tilesets/twilight_stone_16.png.import    |   40 [32m+[m
+ .../Map_3/Architecture/advanced_arch_1.png         |  Bin [31m0[m -> [32m1854[m bytes
+ .../Map_3/Architecture/advanced_arch_1.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/advanced_arch_2.png         |  Bin [31m0[m -> [32m1158[m bytes
+ .../Map_3/Architecture/advanced_arch_2.png.import  |   40 [32m+[m
+ .../Architecture/advanced_collapsed_wall_0.png     |  Bin [31m0[m -> [32m1441[m bytes
+ .../advanced_collapsed_wall_0.png.import           |   40 [32m+[m
+ .../Architecture/advanced_collapsed_wall_1.png     |  Bin [31m0[m -> [32m1477[m bytes
+ .../advanced_collapsed_wall_1.png.import           |   40 [32m+[m
+ .../Map_3/Architecture/advanced_dais_1.png         |  Bin [31m0[m -> [32m1115[m bytes
+ .../Map_3/Architecture/advanced_dais_1.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/advanced_dais_2.png         |  Bin [31m0[m -> [32m1049[m bytes
+ .../Map_3/Architecture/advanced_dais_2.png.import  |   40 [32m+[m
+ .../Architecture/advanced_fallen_column_0.png      |  Bin [31m0[m -> [32m879[m bytes
+ .../advanced_fallen_column_0.png.import            |   40 [32m+[m
+ .../Architecture/advanced_fallen_column_1.png      |  Bin [31m0[m -> [32m842[m bytes
+ .../advanced_fallen_column_1.png.import            |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_0_0.png |  Bin [31m0[m -> [32m607[m bytes
+ .../advanced_foreground_0_0.png.import             |   40 [32m+[m
+ .../Architecture/advanced_foreground_0_0_end16.png |  Bin [31m0[m -> [32m346[m bytes
+ .../advanced_foreground_0_0_end16.png.import       |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_0_1.png |  Bin [31m0[m -> [32m657[m bytes
+ .../advanced_foreground_0_1.png.import             |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_0_2.png |  Bin [31m0[m -> [32m657[m bytes
+ .../advanced_foreground_0_2.png.import             |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_1_0.png |  Bin [31m0[m -> [32m801[m bytes
+ .../advanced_foreground_1_0.png.import             |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_1_1.png |  Bin [31m0[m -> [32m832[m bytes
+ .../advanced_foreground_1_1.png.import             |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_1_2.png |  Bin [31m0[m -> [32m856[m bytes
+ .../advanced_foreground_1_2.png.import             |   40 [32m+[m
+ .../Architecture/advanced_foreground_1_2_end48.png |  Bin [31m0[m -> [32m753[m bytes
+ .../advanced_foreground_1_2_end48.png.import       |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_2_0.png |  Bin [31m0[m -> [32m903[m bytes
+ .../advanced_foreground_2_0.png.import             |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_2_1.png |  Bin [31m0[m -> [32m848[m bytes
+ .../advanced_foreground_2_1.png.import             |   40 [32m+[m
+ .../Map_3/Architecture/advanced_foreground_2_2.png |  Bin [31m0[m -> [32m729[m bytes
+ .../advanced_foreground_2_2.png.import             |   40 [32m+[m
+ .../Architecture/advanced_foreground_2_2_end16.png |  Bin [31m0[m -> [32m230[m bytes
+ .../advanced_foreground_2_2_end16.png.import       |   40 [32m+[m
+ .../Map_3/Architecture/advanced_statue_remnant.png |  Bin [31m0[m -> [32m597[m bytes
+ .../advanced_statue_remnant.png.import             |   40 [32m+[m
+ .../Map_3/Architecture/advanced_support_1_0.png    |  Bin [31m0[m -> [32m895[m bytes
+ .../Architecture/advanced_support_1_0.png.import   |   40 [32m+[m
+ .../Map_3/Architecture/advanced_support_1_1.png    |  Bin [31m0[m -> [32m910[m bytes
+ .../Architecture/advanced_support_1_1.png.import   |   40 [32m+[m
+ .../Map_3/Architecture/advanced_support_1_2.png    |  Bin [31m0[m -> [32m905[m bytes
+ .../Architecture/advanced_support_1_2.png.import   |   40 [32m+[m
+ .../Architecture/advanced_support_1_2_end48.png    |  Bin [31m0[m -> [32m752[m bytes
+ .../advanced_support_1_2_end48.png.import          |   40 [32m+[m
+ .../Map_3/Architecture/advanced_support_2_0.png    |  Bin [31m0[m -> [32m922[m bytes
+ .../Architecture/advanced_support_2_0.png.import   |   40 [32m+[m
+ .../Map_3/Architecture/advanced_support_2_1.png    |  Bin [31m0[m -> [32m900[m bytes
+ .../Architecture/advanced_support_2_1.png.import   |   40 [32m+[m
+ .../Map_3/Architecture/advanced_support_2_2.png    |  Bin [31m0[m -> [32m968[m bytes
+ .../Architecture/advanced_support_2_2.png.import   |   40 [32m+[m
+ .../Architecture/advanced_support_2_2_end16.png    |  Bin [31m0[m -> [32m315[m bytes
+ .../advanced_support_2_2_end16.png.import          |   40 [32m+[m
+ .../Map_3/Architecture/advanced_throne_1.png       |  Bin [31m0[m -> [32m1150[m bytes
+ .../Architecture/advanced_throne_1.png.import      |   40 [32m+[m
+ .../Map_3/Architecture/advanced_throne_2.png       |  Bin [31m0[m -> [32m1286[m bytes
+ .../Architecture/advanced_throne_2.png.import      |   40 [32m+[m
+ .../Map_3/Architecture/advanced_tower_0.png        |  Bin [31m0[m -> [32m2062[m bytes
+ .../Map_3/Architecture/advanced_tower_0.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_tower_1.png        |  Bin [31m0[m -> [32m1808[m bytes
+ .../Map_3/Architecture/advanced_tower_1.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_tower_2.png        |  Bin [31m0[m -> [32m1360[m bytes
+ .../Map_3/Architecture/advanced_tower_2.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_00.png        |  Bin [31m0[m -> [32m3088[m bytes
+ .../Map_3/Architecture/advanced_wall_00.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_01.png        |  Bin [31m0[m -> [32m3409[m bytes
+ .../Map_3/Architecture/advanced_wall_01.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_02.png        |  Bin [31m0[m -> [32m3091[m bytes
+ .../Map_3/Architecture/advanced_wall_02.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_02_end16.png  |  Bin [31m0[m -> [32m896[m bytes
+ .../Architecture/advanced_wall_02_end16.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_03.png        |  Bin [31m0[m -> [32m3062[m bytes
+ .../Map_3/Architecture/advanced_wall_03.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_04.png        |  Bin [31m0[m -> [32m3341[m bytes
+ .../Map_3/Architecture/advanced_wall_04.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_05.png        |  Bin [31m0[m -> [32m2852[m bytes
+ .../Map_3/Architecture/advanced_wall_05.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_05_end64.png  |  Bin [31m0[m -> [32m2227[m bytes
+ .../Architecture/advanced_wall_05_end64.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_06.png        |  Bin [31m0[m -> [32m2885[m bytes
+ .../Map_3/Architecture/advanced_wall_06.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_07.png        |  Bin [31m0[m -> [32m1120[m bytes
+ .../Map_3/Architecture/advanced_wall_07.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_08.png        |  Bin [31m0[m -> [32m2866[m bytes
+ .../Map_3/Architecture/advanced_wall_08.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_09.png        |  Bin [31m0[m -> [32m2439[m bytes
+ .../Map_3/Architecture/advanced_wall_09.png.import |   40 [32m+[m
+ .../Map_3/Architecture/advanced_wall_10_end64.png  |  Bin [31m0[m -> [32m1982[m bytes
+ .../Architecture/advanced_wall_10_end64.png.import |   40 [32m+[m
+ .../Map_3/Architecture/broken_parapet.png          |  Bin [31m0[m -> [32m416[m bytes
+ .../Map_3/Architecture/broken_parapet.png.import   |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_column_broken.png  |  Bin [31m0[m -> [32m422[m bytes
+ .../Architecture/overhaul_column_broken.png.import |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_column_intact.png  |  Bin [31m0[m -> [32m363[m bytes
+ .../Architecture/overhaul_column_intact.png.import |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_dais_broken.png    |  Bin [31m0[m -> [32m987[m bytes
+ .../Architecture/overhaul_dais_broken.png.import   |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_dais_royal.png     |  Bin [31m0[m -> [32m565[m bytes
+ .../Architecture/overhaul_dais_royal.png.import    |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_rail_broken.png    |  Bin [31m0[m -> [32m462[m bytes
+ .../Architecture/overhaul_rail_broken.png.import   |   40 [32m+[m
+ .../Architecture/overhaul_rail_broken_end16.png    |  Bin [31m0[m -> [32m279[m bytes
+ .../overhaul_rail_broken_end16.png.import          |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_rail_intact.png    |  Bin [31m0[m -> [32m323[m bytes
+ .../Architecture/overhaul_rail_intact.png.import   |   40 [32m+[m
+ .../Architecture/overhaul_rail_intact_end16.png    |  Bin [31m0[m -> [32m224[m bytes
+ .../overhaul_rail_intact_end16.png.import          |   40 [32m+[m
+ .../Architecture/overhaul_rail_intact_end48.png    |  Bin [31m0[m -> [32m305[m bytes
+ .../overhaul_rail_intact_end48.png.import          |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_statue_broken.png  |  Bin [31m0[m -> [32m785[m bytes
+ .../Architecture/overhaul_statue_broken.png.import |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_statue_knight.png  |  Bin [31m0[m -> [32m848[m bytes
+ .../Architecture/overhaul_statue_knight.png.import |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_throne_grand.png   |  Bin [31m0[m -> [32m821[m bytes
+ .../Architecture/overhaul_throne_grand.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_throne_ruined.png  |  Bin [31m0[m -> [32m1038[m bytes
+ .../Architecture/overhaul_throne_ruined.png.import |   40 [32m+[m
+ .../Architecture/overhaul_walkway_support.png      |  Bin [31m0[m -> [32m377[m bytes
+ .../overhaul_walkway_support.png.import            |   40 [32m+[m
+ .../overhaul_walkway_support_end16.png             |  Bin [31m0[m -> [32m229[m bytes
+ .../overhaul_walkway_support_end16.png.import      |   40 [32m+[m
+ .../overhaul_walkway_support_end48.png             |  Bin [31m0[m -> [32m343[m bytes
+ .../overhaul_walkway_support_end48.png.import      |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_wall_0.png         |  Bin [31m0[m -> [32m1068[m bytes
+ .../Map_3/Architecture/overhaul_wall_0.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_wall_1.png         |  Bin [31m0[m -> [32m1454[m bytes
+ .../Map_3/Architecture/overhaul_wall_1.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_wall_1_end16.png   |  Bin [31m0[m -> [32m497[m bytes
+ .../Architecture/overhaul_wall_1_end16.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_wall_2.png         |  Bin [31m0[m -> [32m1327[m bytes
+ .../Map_3/Architecture/overhaul_wall_2.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_wall_3.png         |  Bin [31m0[m -> [32m1511[m bytes
+ .../Map_3/Architecture/overhaul_wall_3.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_wall_4.png         |  Bin [31m0[m -> [32m1723[m bytes
+ .../Map_3/Architecture/overhaul_wall_4.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_wall_5.png         |  Bin [31m0[m -> [32m1596[m bytes
+ .../Map_3/Architecture/overhaul_wall_5.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_window_broken.png  |  Bin [31m0[m -> [32m1857[m bytes
+ .../Architecture/overhaul_window_broken.png.import |   40 [32m+[m
+ .../Map_3/Architecture/overhaul_window_glass.png   |  Bin [31m0[m -> [32m1548[m bytes
+ .../Architecture/overhaul_window_glass.png.import  |   40 [32m+[m
+ .../Map_3/Architecture/pillar_chipped_16x48.png    |  Bin [31m0[m -> [32m458[m bytes
+ .../Architecture/pillar_chipped_16x48.png.import   |   40 [32m+[m
+ .../Map_3/Architecture/pillar_intact.png           |  Bin [31m0[m -> [32m240[m bytes
+ .../Map_3/Architecture/pillar_intact.png.import    |   40 [32m+[m
+ .../Environments/Map_3/Architecture/royal_dais.png |  Bin [31m0[m -> [32m363[m bytes
+ .../Map_3/Architecture/royal_dais.png.import       |   40 [32m+[m
+ .../Map_3/Architecture/throne_intact.png           |  Bin [31m0[m -> [32m462[m bytes
+ .../Map_3/Architecture/throne_intact.png.import    |   40 [32m+[m
+ .../Map_3/Architecture/throne_ruined_32x48.png     |  Bin [31m0[m -> [32m624[m bytes
+ .../Architecture/throne_ruined_32x48.png.import    |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_banner_0.png |  Bin [31m0[m -> [32m567[m bytes
+ .../Map_3/Props/advanced_banner_0.png.import       |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_banner_1.png |  Bin [31m0[m -> [32m558[m bytes
+ .../Map_3/Props/advanced_banner_1.png.import       |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_banner_2.png |  Bin [31m0[m -> [32m548[m bytes
+ .../Map_3/Props/advanced_banner_2.png.import       |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_growth.png   |  Bin [31m0[m -> [32m328[m bytes
+ .../Map_3/Props/advanced_growth.png.import         |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_rubble_0.png |  Bin [31m0[m -> [32m886[m bytes
+ .../Map_3/Props/advanced_rubble_0.png.import       |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_rubble_1.png |  Bin [31m0[m -> [32m804[m bytes
+ .../Map_3/Props/advanced_rubble_1.png.import       |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_rubble_2.png |  Bin [31m0[m -> [32m992[m bytes
+ .../Map_3/Props/advanced_rubble_2.png.import       |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_rubble_3.png |  Bin [31m0[m -> [32m965[m bytes
+ .../Map_3/Props/advanced_rubble_3.png.import       |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_rubble_4.png |  Bin [31m0[m -> [32m1116[m bytes
+ .../Map_3/Props/advanced_rubble_4.png.import       |   40 [32m+[m
+ .../Map_3/Props/advanced_sconce_extinguished.png   |  Bin [31m0[m -> [32m177[m bytes
+ .../Props/advanced_sconce_extinguished.png.import  |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_vine_0.png   |  Bin [31m0[m -> [32m736[m bytes
+ .../Map_3/Props/advanced_vine_0.png.import         |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_vine_1.png   |  Bin [31m0[m -> [32m672[m bytes
+ .../Map_3/Props/advanced_vine_1.png.import         |   40 [32m+[m
+ .../Environments/Map_3/Props/advanced_vine_2.png   |  Bin [31m0[m -> [32m761[m bytes
+ .../Map_3/Props/advanced_vine_2.png.import         |   40 [32m+[m
+ Assets/Environments/Map_3/Props/banner_intact.png  |  Bin [31m0[m -> [32m276[m bytes
+ .../Props/banner_intact.png.import}                |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_3/Props/banner_torn.png    |  Bin [31m0[m -> [32m542[m bytes
+ .../Map_3/Props/banner_torn.png.import             |   40 [32m+[m
+ Assets/Environments/Map_3/Props/brazier_royal.png  |  Bin [31m0[m -> [32m519[m bytes
+ .../Props/brazier_royal.png.import}                |   10 [32m+[m[31m-[m
+ Assets/Environments/Map_3/Props/fallen_column.png  |  Bin [31m0[m -> [32m424[m bytes
+ .../Map_3/Props/fallen_column.png.import           |   40 [32m+[m
+ .../Map_3/Props/overhaul_banner_royal.png          |  Bin [31m0[m -> [32m453[m bytes
+ .../Map_3/Props/overhaul_banner_royal.png.import   |   40 [32m+[m
+ .../Map_3/Props/overhaul_banner_torn.png           |  Bin [31m0[m -> [32m502[m bytes
+ .../Map_3/Props/overhaul_banner_torn.png.import    |   40 [32m+[m
+ .../Environments/Map_3/Props/overhaul_candles.png  |  Bin [31m0[m -> [32m240[m bytes
+ .../Map_3/Props/overhaul_candles.png.import        |   40 [32m+[m
+ .../Map_3/Props/overhaul_crown_mosaic.png          |  Bin [31m0[m -> [32m332[m bytes
+ .../Map_3/Props/overhaul_crown_mosaic.png.import   |   40 [32m+[m
+ .../Map_3/Props/overhaul_extinguished_brazier.png  |  Bin [31m0[m -> [32m418[m bytes
+ .../Props/overhaul_extinguished_brazier.png.import |   40 [32m+[m
+ .../Environments/Map_3/Props/overhaul_supplies.png |  Bin [31m0[m -> [32m528[m bytes
+ .../Map_3/Props/overhaul_supplies.png.import       |   40 [32m+[m
+ .../Map_3/Props/overhaul_wall_contact_shadow.png   |  Bin [31m0[m -> [32m124[m bytes
+ .../Props/overhaul_wall_contact_shadow.png.import  |   40 [32m+[m
+ .../Props/overhaul_wall_contact_shadow_end16.png   |  Bin [31m0[m -> [32m91[m bytes
+ .../overhaul_wall_contact_shadow_end16.png.import  |   40 [32m+[m
+ .../Map_3/Props/overhaul_wall_torch.png            |  Bin [31m0[m -> [32m275[m bytes
+ .../Map_3/Props/overhaul_wall_torch.png.import     |   40 [32m+[m
+ Assets/Environments/Map_3/Props/rubble_1.png       |  Bin [31m0[m -> [32m524[m bytes
+ .../Environments/Map_3/Props/rubble_1.png.import   |   40 [32m+[m
+ Assets/Environments/Map_3/Props/rubble_2.png       |  Bin [31m0[m -> [32m453[m bytes
+ .../Environments/Map_3/Props/rubble_2.png.import   |   40 [32m+[m
+ Assets/Environments/Map_3/Props/rubble_3.png       |  Bin [31m0[m -> [32m522[m bytes
+ .../Environments/Map_3/Props/rubble_3.png.import   |   40 [32m+[m
+ .../Tilesets/RebuiltArenaFloors/arena_1_stone.png  |  Bin [31m0[m -> [32m41021[m bytes
+ .../RebuiltArenaFloors/arena_1_stone.png.import    |   40 [32m+[m
+ .../Tilesets/RebuiltArenaFloors/arena_2_stone.png  |  Bin [31m0[m -> [32m50063[m bytes
+ .../RebuiltArenaFloors/arena_2_stone.png.import    |   40 [32m+[m
+ .../Tilesets/RebuiltArenaFloors/arena_3_stone.png  |  Bin [31m0[m -> [32m55987[m bytes
+ .../RebuiltArenaFloors/arena_3_stone.png.import    |   40 [32m+[m
+ .../RebuiltArenaFloors/connector_1_clean.png       |  Bin [31m0[m -> [32m21686[m bytes
+ .../connector_1_clean.png.import                   |   40 [32m+[m
+ .../RebuiltArenaFloors/connector_2_clean.png       |  Bin [31m0[m -> [32m24503[m bytes
+ .../connector_2_clean.png.import                   |   40 [32m+[m
+ .../RebuiltArenaFloors/hallway_1_stone.png         |  Bin [31m0[m -> [32m16659[m bytes
+ .../RebuiltArenaFloors/hallway_1_stone.png.import  |   40 [32m+[m
+ .../RebuiltArenaFloors/hallway_2_stone.png         |  Bin [31m0[m -> [32m16659[m bytes
+ .../RebuiltArenaFloors/hallway_2_stone.png.import  |   40 [32m+[m
+ .../Map_3/Tilesets/overhaul_runner_clean.png       |  Bin [31m0[m -> [32m997[m bytes
+ .../Tilesets/overhaul_runner_clean.png.import      |   40 [32m+[m
+ .../Map_3/Tilesets/overhaul_runner_torn.png        |  Bin [31m0[m -> [32m1859[m bytes
+ .../Map_3/Tilesets/overhaul_runner_torn.png.import |   40 [32m+[m
+ .../Map_3/Tilesets/royal_carpet_missing.png        |  Bin [31m0[m -> [32m127[m bytes
+ .../Map_3/Tilese
