@@ -67,7 +67,7 @@ signal cleared
 @export var start_margin: float = 24.0
 @export var wall_thickness: float = 32.0
 # Physics layer of the walls (the layer your map walls use).
-@export_flags_2d_physics var wall_layer: int = 1
+@export_flags_2d_physics var wall_layer: int = 16
 # Collision shapes that stay shut until the room is cleared (a door to the next
 # area). They are switched OFF when the room is cleared.
 @export var doors: Array[CollisionShape2D] = []
@@ -121,6 +121,8 @@ func _draw() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+
+	add_to_group("battle_rooms")
 
 	_build_walls()
 	_build_encounter()
@@ -284,6 +286,12 @@ func _on_cleared() -> void:
 
 	queue_redraw()
 	cleared.emit()
+
+
+# The room's rectangle in world coordinates (bosses use it to stay inside).
+func get_global_rect() -> Rect2:
+	var size: Vector2 = room_size * global_scale.abs()
+	return Rect2(global_position - size * 0.5, size)
 
 
 # For a HUD or boss health bar.

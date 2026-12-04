@@ -482,6 +482,7 @@ func _find_teleport_spot():
 
 	var best = null
 	var best_score: float = INF
+	var bounds: Rect2 = _allowed_bounds()
 	var start_angle: float = randf() * TAU
 	var count: int = maxi(teleport_candidates, 1)
 
@@ -490,7 +491,7 @@ func _find_teleport_spot():
 		var jump: float = randf_range(teleport_min_jump, maxf(teleport_max_jump, teleport_min_jump))
 		var spot: Vector2 = global_position + Vector2.from_angle(angle) * jump
 
-		if teleport_bounds.size != Vector2.ZERO and not teleport_bounds.has_point(spot):
+		if bounds.size != Vector2.ZERO and not bounds.has_point(spot):
 			continue
 
 		# Skip spots that overlap a wall or another body.
@@ -608,6 +609,55 @@ func _do_chant(target) -> void:
 	_end_action(id, _cd(action_cooldown))
 
 
+# Where summons and teleports may land: teleport_bounds if you set it, otherwise
+# the BattleRoom he is standing in. Size 0 = no limit.
+func _allowed_bounds() -> Rect2:
+	if teleport_bounds.size != Vector2.ZERO:
+		return teleport_bounds
+
+	for room in get_tree().get_nodes_in_group("battle_rooms"):
+		if room.has_method("get_global_rect"):
+			var rect: Rect2 = room.get_global_rect()
+
+			if rect.has_point(global_position):
+				return rect
+
+	return Rect2()
+
+
+# A summon spot at the given angle that is always inside the map: it stops
+# short of any wall in the way and is kept inside the room bounds.
+func _summon_spot(angle: float) -> Vector2:
+	var direction: Vector2 = Vector2.from_angle(angle)
+	var distance: float = skeleton_spawn_radius
+
+	# Walls (map boundary on layer 1, room walls on layer 5). Bodies of the
+	# players are ignored so a player standing there does not block the spot.
+	var exclude: Array[RID] = [get_rid()]
+
+	for player in get_tree().get_nodes_in_group("players"):
+		if player is CollisionObject2D:
+			exclude.append(player.get_rid())
+
+	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + direction * distance, 17)
+	query.exclude = exclude
+
+	var hit: Dictionary = get_world_2d().direct_space_state.intersect_ray(query)
+
+	if not hit.is_empty():
+		distance = maxf(global_position.distance_to(hit["position"]) - 14.0, 0.0)
+
+	var spot: Vector2 = global_position + direction * distance
+	var bounds: Rect2 = _allowed_bounds()
+
+	if bounds.size != Vector2.ZERO:
+		var inner: Rect2 = bounds.grow(-24.0)
+		spot.x = clampf(spot.x, inner.position.x, inner.end.x)
+		spot.y = clampf(spot.y, inner.position.y, inner.end.y)
+
+	return spot
+
+
 func _spawn_skeletons() -> void:
 	if skeleton_scene == null:
 		return
@@ -632,7 +682,7 @@ func _spawn_skeletons() -> void:
 			_scale_skeleton(skeleton, skeleton_health_multiplier, skeleton_damage_multiplier, 1.0, false, false)
 
 		get_parent().add_child(skeleton)
-		skeleton.global_position = global_position + Vector2.from_angle(angle) * skeleton_spawn_radius
+		skeleton.global_position = _summon_spot(angle)
 
 		chant_skeletons.append(skeleton)
 		spawned += 1
@@ -650,7 +700,7 @@ func _spawn_chant_effects() -> void:
 	if summon_effect_at_spawn_points:
 		for i in skeletons_per_cast:
 			var angle: float = chant_start_angle + TAU * float(i) / float(maxi(skeletons_per_cast, 1))
-			var spot: Vector2 = global_position + Vector2.from_angle(angle) * skeleton_spawn_radius
+			var spot: Vector2 = _summon_spot(angle)
 
 			_add_chant_fx(spot + summon_effect_spawn_offset)
 
