@@ -1,0 +1,578 @@
+{
+  "fps": 10,
+  "frame_duration_ms": 100,
+  "character_anchor": [
+    50,
+    57
+  ],
+  "combined": {
+    "file": "Character/King.png",
+    "size": [
+      1200,
+      700
+    ],
+    "frame_size": [
+      100,
+      100
+    ],
+    "rows": [
+      {
+        "animation": "Idle",
+        "frames": 6
+      },
+      {
+        "animation": "Walk",
+        "frames": 8
+      },
+      {
+        "animation": "WideSlash",
+        "frames": 11
+      },
+      {
+        "animation": "GroundSlam",
+        "frames": 11
+      },
+      {
+        "animation": "GodDescent",
+        "frames": 12
+      },
+      {
+        "animation": "Hurt",
+        "frames": 4
+      },
+      {
+        "animation": "Death",
+        "frames": 8
+      }
+    ]
+  },
+  "animations": {
+    "Character/King_Idle.png": {
+      "frame_size": [
+        100,
+        100
+      ],
+      "sheet_size": [
+        600,
+        100
+      ],
+      "frames": 6,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        50,
+        57
+      ]
+    },
+    "Character/King_Walk.png": {
+      "frame_size": [
+        100,
+        100
+      ],
+      "sheet_size": [
+        800,
+        100
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        50,
+        57
+      ]
+    },
+    "Character/King_WideSlash.png": {
+      "frame_size": [
+        100,
+        100
+      ],
+      "sheet_size": [
+        1100,
+        100
+      ],
+      "frames": 11,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        50,
+        57
+      ]
+    },
+    "Character/King_GroundSlam.png": {
+      "frame_size": [
+        100,
+        100
+      ],
+      "sheet_size": [
+        1100,
+        100
+      ],
+      "frames": 11,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        50,
+        57
+      ]
+    },
+    "Character/King_GodDescent.png": {
+      "frame_size": [
+        100,
+        100
+      ],
+      "sheet_size": [
+        1200,
+        100
+      ],
+      "frames": 12,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        50,
+        57
+      ]
+    },
+    "Character/King_Hurt.png": {
+      "frame_size": [
+        100,
+        100
+      ],
+      "sheet_size": [
+        400,
+        100
+      ],
+      "frames": 4,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        50,
+        57
+      ]
+    },
+    "Character/King_Death.png": {
+      "frame_size": [
+        100,
+        100
+      ],
+      "sheet_size": [
+        800,
+        100
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        50,
+        57
+      ]
+    },
+    "Effects/WideSlash/King_WideSlash_Effect.png": {
+      "frame_size": [
+        96,
+        80
+      ],
+      "sheet_size": [
+        672,
+        80
+      ],
+      "frames": 7,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        48,
+        40
+      ]
+    },
+    "Effects/WideSlash/King_Sword_Trail.png": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "sheet_size": [
+        384,
+        64
+      ],
+      "frames": 6,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        32,
+        32
+      ]
+    },
+    "Effects/WideSlash/King_Slash_Impact.png": {
+      "frame_size": [
+        48,
+        48
+      ],
+      "sheet_size": [
+        288,
+        48
+      ],
+      "frames": 6,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        24,
+        24
+      ]
+    },
+    "Effects/GroundSlam/King_GroundSlam_Impact.png": {
+      "frame_size": [
+        80,
+        80
+      ],
+      "sheet_size": [
+        640,
+        80
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        40,
+        40
+      ]
+    },
+    "Effects/GroundSlam/King_GroundSlam_Shockwave.png": {
+      "frame_size": [
+        112,
+        80
+      ],
+      "sheet_size": [
+        1008,
+        80
+      ],
+      "frames": 9,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        56,
+        40
+      ]
+    },
+    "Effects/GroundSlam/King_GroundSlam_Cracks.png": {
+      "frame_size": [
+        96,
+        64
+      ],
+      "sheet_size": [
+        576,
+        64
+      ],
+      "frames": 6,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        48,
+        32
+      ]
+    },
+    "Effects/GroundSlam/King_GroundSlam_Dust.png": {
+      "frame_size": [
+        80,
+        64
+      ],
+      "sheet_size": [
+        640,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        40,
+        32
+      ]
+    },
+    "Effects/GroundSlam/King_FallingDebris.png": {
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        192,
+        32
+      ],
+      "frames": 6,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        16,
+        16
+      ]
+    },
+    "Effects/GroundSlam/King_Debris_Impact.png": {
+      "frame_size": [
+        40,
+        40
+      ],
+      "sheet_size": [
+        200,
+        40
+      ],
+      "frames": 5,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        20,
+        20
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_Launch.png": {
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        768,
+        96
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        48,
+        48
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_AirborneAura.png": {
+      "frame_size": [
+        72,
+        72
+      ],
+      "sheet_size": [
+        576,
+        72
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        36,
+        36
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_TargetIndicator.png": {
+      "frame_size": [
+        128,
+        80
+      ],
+      "sheet_size": [
+        1024,
+        80
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        64,
+        40
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_FallingSilhouette.png": {
+      "frame_size": [
+        64,
+        80
+      ],
+      "sheet_size": [
+        384,
+        80
+      ],
+      "frames": 6,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        32,
+        40
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_Landing.png": {
+      "frame_size": [
+        128,
+        128
+      ],
+      "sheet_size": [
+        1280,
+        128
+      ],
+      "frames": 10,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_Shockwave.png": {
+      "frame_size": [
+        160,
+        100
+      ],
+      "sheet_size": [
+        1600,
+        100
+      ],
+      "frames": 10,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        80,
+        50
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_GroundCrater.png": {
+      "frame_size": [
+        128,
+        80
+      ],
+      "sheet_size": [
+        1024,
+        80
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        64,
+        40
+      ]
+    },
+    "Effects/GodDescent/King_GodDescent_Dust.png": {
+      "frame_size": [
+        112,
+        80
+      ],
+      "sheet_size": [
+        1008,
+        80
+      ],
+      "frames": 9,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        56,
+        40
+      ]
+    },
+    "Effects/Universal/King_Enraged_Aura.png": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "sheet_size": [
+        512,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        32,
+        32
+      ]
+    },
+    "Effects/Universal/King_Invulnerability_Aura.png": {
+      "frame_size": [
+        64,
+        64
+      ],
+      "sheet_size": [
+        512,
+        64
+      ],
+      "frames": 8,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": true,
+      "anchor": [
+        32,
+        32
+      ]
+    },
+    "Effects/Universal/King_Footstep_Dust.png": {
+      "frame_size": [
+        32,
+        24
+      ],
+      "sheet_size": [
+        160,
+        24
+      ],
+      "frames": 5,
+      "fps": 10,
+      "frame_duration_ms": 100,
+      "loop": false,
+      "anchor": [
+        16,
+        12
+      ]
+    }
+  },
+  "notes": [
+    "All animations are sampled at 10 FPS. Wide Slash and Ground Slam expanded from nine to eleven frames (1100 ms); Death expanded from four to eight frames (800 ms). Master grid remains 12 x 7.",
+    "Character ground pivot (50,57); no root motion; gameplay movement and airborne hold remain Godot-controlled.",
+    "God Descent frames 6 and 7 are deliberately empty.",
+    "Hurt retains a mild baked red flash; no shader or gameplay scripts supplied.",
+    "Godot runtime not tested."
+  ],
+  "attack_events": {
+    "WideSlash": {
+      "trail_start_frame_index": 4,
+      "release_frame_index": 6,
+      "time_ms": 600
+    },
+    "GroundSlam": {
+      "contact_frame_index": 7,
+      "time_ms": 700,
+      "spawn": [
+        "Impact",
+        "Shockwave",
+        "Cracks",
+        "Dust",
+        "FallingDebris"
+      ]
+    },
+    "GodDescent": {
+      "launch_frame_index": 3,
+      "launch_ms": 300,
+      "airborne_frame_indices": [
+        5,
+        6
+      ],
+      "landing_frame_index": 8,
+      "landing_ms": 800,
+      "spawn_at_landing": [
+        "Landing",
+        "Shockwave",
+        "GroundCrater",
+        "Dust"
+      ]
+    }
+  }
+}

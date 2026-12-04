@@ -23,7 +23,7 @@ signal died(character)
 
 @export var attack1_damage: int = 20
 @export var attack2_damage: int = 30
-@export var attack3_damage: int = 12
+@export var attack3_damage: int = 60
 
 @export var attack1_cooldown: float = 0.0
 @export var attack2_cooldown: float = 3.0
@@ -49,14 +49,17 @@ signal died(character)
 @export var ice_target_offset: Vector2 = Vector2.ZERO
 
 # =========================================================
-# SUMMON (attack3)
+# METEOR (attack3)
 # =========================================================
 
-@export var summon_scene: PackedScene
-@export var summon_release_frame: int = 3
-@export var summon_spawn_offset: float = 50.0
-@export var summon_lifetime: float = 12.0
-@export var max_summons: int = 1
+@export var meteor_scene: PackedScene
+@export var meteor_release_frame: int = 3
+# Lands on the nearest enemy within this range.
+@export var meteor_target_range: float = 450.0
+@export var meteor_front_only: bool = true
+# With no enemy in range it lands this far in front of the mage.
+@export var meteor_spawn_offset: float = 160.0
+@export var meteor_target_offset: Vector2 = Vector2.ZERO
 
 # =========================================================
 # HIT FLASH
@@ -97,8 +100,6 @@ var attacking: bool = false
 var current_attack: String = ""
 var projectile_fired: bool = false
 var attack_id: int = 0
-# Untyped on purpose: a typed array breaks when a summon was freed.
-var active_summons: Array = []
 
 var attack_cooldowns: Dictionary = {
 	"attack1": 0.0,
@@ -183,8 +184,8 @@ func _ready() -> void:
 	if ice_scene == null:
 		_log("WARNING: Ice Scene is NOT assigned")
 
-	if summon_scene == null:
-		_log("WARNING: Summon Scene is NOT assigned")
+	if meteor_scene == null:
+		_log("WARNING: Meteor Scene is NOT assigned")
 
 
 func _detect_player_id() -> int:
@@ -475,7 +476,7 @@ func start_attack(attack_name: String) -> void:
 	match attack_name:
 		"attack1": release_frame = fireball_release_frame
 		"attack2": release_frame = ice_release_frame
-		_: release_frame = summon_release_frame
+		_: release_frame = meteor_release_frame
 
 	var release_ok: bool = await wait_for_attack_frame(
 		release_frame,
@@ -488,7 +489,7 @@ func start_attack(attack_name: String) -> void:
 	match attack_name:
 		"attack1": fire_fireball()
 		"attack2": fire_ice()
-		"attack3": summon_familiar()
+		"attack3": cast_meteor()
 
 	await animated_sprite.animation_finished
 
@@ -684,79 +685,67 @@ func fire_ice() -> void:
 
 
 # =========================================================
-# SUMMON
+# METEOR
 # =========================================================
 
-func summon_familiar() -> void:
+func find_meteor_target() -> Node2D:
+	var facing: float = _facing()
+	var nearest: Node2D = null
+	var nearest_distance: float = meteor_target_range
+
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy) or not enemy is Node2D:
+			continue
+
+		if "dead" in enemy and enemy.dead:
+			continue
+
+		var enemy_node: Node2D = enemy as Node2D
+		var offset: Vector2 = enemy_node.global_position - global_position
+
+		if meteor_front_only and offset.x * facing < 0.0:
+			continue
+
+		var distance: float = offset.length()
+
+		if distance <= nearest_distance:
+			nearest_distance = distance
+			nearest = enemy_node
+
+	return nearest
+
+
+func cast_meteor() -> void:
 	if projectile_fired:
 		return
 
 	projectile_fired = true
 
-	if summon_scene == null:
-		_log("ERROR: SUMMON SCENE IS NOT ASSIGNED")
+	if meteor_scene == null:
+		_log("ERROR: METEOR SCENE IS NOT ASSIGNED")
 		return
 
-	_prune_summons()
-
-	# Stay under the limit: the oldest summon leaves first.
-	while active_summons.size() >= max_summons:
-		var oldest: Variant = active_summons.pop_front()
-
-		if is_instance_valid(oldest):
-			if oldest.has_method("dismiss"):
-				oldest.dismiss()
-			else:
-				oldest.queue_free()
-
 	var facing: float = _facing()
-	var summon = summon_scene.instantiate()
+	var target: Node2D = find_meteor_target()
+	var landing: Vector2
 
-	# Configure BEFORE add_child, because _ready runs when it is added.
-	if "damage" in summon:
-		summon.damage = attack3_damage
+	if target != null:
+		landing = target.global_position + meteor_target_offset
+	else:
+		landing = global_position + Vector2(facing * meteor_spawn_offset, 0.0)
 
-	if "lifetime" in summon:
-		summon.lifetime = summon_lifetime
+	var meteor = meteor_scene.instantiate()
 
-	if "summoner" in summon:
-		summon.summoner = self
+	if "damage" in meteor:
+		meteor.damage = attack3_damage
 
-	_spawn_container().add_child(summon)
+	_spawn_container().add_child(meteor)
+	meteor.global_position = landing
 
-	summon.global_position = global_position + Vector2(
-		facing * summon_spawn_offset,
-		0
-	)
+	if meteor.has_method("set_target"):
+		meteor.set_target(target)
 
-	active_summons.append(summon)
-
-	_log(
-		"SUMMONED | DAMAGE: %d | LIFETIME: %.1fs | ACTIVE: %d" %
-		[attack3_damage, summon_lifetime, active_summons.size()]
-	)
-
-
-func _prune_summons() -> void:
-	var alive: Array = []
-
-	for summon in active_summons:
-		if is_instance_valid(summon):
-			alive.append(summon)
-
-	active_summons = alive
-
-
-func _clear_summons() -> void:
-	_prune_summons()
-
-	for summon in active_summons:
-		if summon.has_method("dismiss"):
-			summon.dismiss()
-		else:
-			summon.queue_free()
-
-	active_summons.clear()
+	_log("CAST METEOR | DAMAGE: %d | POSITION: %s" % [attack3_damage, landing])
 
 
 # =========================================================
@@ -854,7 +843,6 @@ func die() -> void:
 	collision_shape.set_deferred("disabled", true)
 	_restart_animation("death")
 
-	_clear_summons()
 	_log("DIED")
 	died.emit(self)
 

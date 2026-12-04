@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bpuykan5ojypg" path="res://Scripts/Players/mage.gd" id="1_j1n4o"]
 [ext_resource type="PackedScene" uid="uid://hq5ed8ot41xi" path="res://Scenes/Players/Mage/fireball.tscn" id="2_xol05"]
 [ext_resource type="PackedScene" uid="uid://c1ggjlettm1g" path="res://Scenes/Players/Mage/ice.tscn" id="3_j1n4o"]
-[ext_resource type="PackedScene" uid="uid://xa4wurn3bi4f" path="res://Scenes/Players/Mage/mage_summon.tscn" id="4_lrcl3"]
+[ext_resource type="PackedScene" path="res://Scenes/Players/Mage/mage_meteor.tscn" id="4_lrcl3"]
 [ext_resource type="Texture2D" uid="uid://b5xhjyjb87oqi" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Wizard/Wizard/Wizard_Attack02.png" id="5_lrcl3"]
 [ext_resource type="Texture2D" uid="uid://ctqie8c4a81jk" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Wizard/Wizard/Wizard_Attack01.png" id="6_ylcdt"]
 [ext_resource type="Texture2D" uid="uid://dga1tevqsvtnr" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Wizard/Wizard/Wizard_Death.png" id="7_36alv"]
@@ -361,9 +361,7 @@ script = ExtResource("1_j1n4o")
 max_health = 100
 fireball_scene = ExtResource("2_xol05")
 ice_scene = ExtResource("3_j1n4o")
-summon_scene = ExtResource("4_lrcl3")
-summon_lifetime = 15.0
-max_summons = 5
+meteor_scene = ExtResource("4_lrcl3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1184992793]
 sprite_frames = SubResource("SpriteFrames_rpchr")
