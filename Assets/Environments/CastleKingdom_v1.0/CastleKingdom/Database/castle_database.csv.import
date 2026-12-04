@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dfljc1vj1lgxd"
+
+[deps]
+
+files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.category.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.file.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.w.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.h.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.frames.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.fps.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.loop.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.anchor.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.tileable.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.autotile.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.tag.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.note.translation"]
+
+source_file="res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.csv"
+dest_files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.category.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.file.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.w.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.h.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.frames.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.fps.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.loop.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.anchor.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.tileable.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.autotile.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.tag.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/castle_database.note.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

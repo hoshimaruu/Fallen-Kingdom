@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c83toyit1np2h"
+
+[deps]
+
+files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.animation.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.direction.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.frames.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.loop.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.fps.translation"]
+
+source_file="res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.csv"
+dest_files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.animation.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.direction.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.frames.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.loop.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/11_Pack11_Kingdom_Layers/animation_rows_kingdom.fps.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bc7lesbruclab"
+
+[deps]
+
+files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.role.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.size.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.animations.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.walk.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.action.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.portrait.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.portrait.translation"]
+
+source_file="res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.csv"
+dest_files=["res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.role.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.size.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.animations.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.walk.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.action.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.portrait.translation", "res://Assets/Environments/CastleKingdom_v1.0/CastleKingdom/Database/CHARACTERS_DATABASE.portrait.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
