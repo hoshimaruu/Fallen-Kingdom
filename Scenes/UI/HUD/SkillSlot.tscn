@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cc2ru3t14qlg8"]
+
+[ext_resource type="Script" uid="uid://dvjqqmpqflig1" path="res://Scripts/UI/HUD/skill_slot.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://bh25ip35woj70" path="res://Assets/UI/GameplayHUD/Skills/Uniform/knight_normal.png" id="2_hud"]
+[ext_resource type="Texture2D" uid="uid://dbgrgxj8dp3p3" path="res://Assets/UI/GameplayHUD/Skills/Uniform/empty_ring.png" id="3_hud"]
+[ext_resource type="Texture2D" uid="uid://cdkemuksnexfs" path="res://Assets/UI/GameplayHUD/Overlays/cooldown.png" id="4_hud"]
+[ext_resource type="Texture2D" uid="uid://dq2m1acpag1f8" path="res://Assets/UI/GameplayHUD/Frames/slot_number_blank.png" id="5_hud"]
+[ext_resource type="Texture2D" uid="uid://ck5tx1bmuunrr" path="res://Assets/UI/GameplayHUD/Frames/keycap_blank.png" id="6_hud"]
+
+[node name="SkillSlot" type="Control" unique_id=1228469841]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 86.0
+offset_bottom = 118.0
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1915025508]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 77.0
+mouse_filter = 2
+texture = ExtResource("2_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EmptyRing" type="TextureRect" parent="." unique_id=1736037747]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 77.0
+mouse_filter = 2
+texture = ExtResource("3_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cooldown" type="TextureProgressBar" parent="." unique_id=1988644304]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 69.0
+offset_bottom = 65.0
+scale = Vector2(1.1875, 1.1875)
+mouse_filter = 2
+step = 0.0
+fill_mode = 4
+texture_progress = ExtResource("4_hud")
+
+[node name="Time" type="Label" parent="." unique_id=859259654]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.0705882, 0.1058824, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Number" type="TextureRect" parent="." unique_id=573814352]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 86.0
+offset_right = 36.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("5_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NumberLabel" type="Label" parent="Number" unique_id=1276843267]
+layout_mode = 0
+offset_top = -3.0
+offset_right = 34.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.0901961, 0.0705882, 0.1058824, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.0705882, 0.1058824, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Keycap" type="TextureRect" parent="." unique_id=679305554]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = 80.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("6_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Key" type="Label" parent="Keycap" unique_id=203661510]
+layout_mode = 0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0.9490196, 0.8470588, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.0705882, 0.1058824, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 27
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1

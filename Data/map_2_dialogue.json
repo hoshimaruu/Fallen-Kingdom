@@ -1,0 +1,27 @@
+{
+  "map": 2,
+  "cutscenes": {
+    "opening": [
+      {
+        "speaker": "Aurelian",
+        "lowerbox": "knight",
+        "text": "At last, a living soul... speak; what calamity befell our kingdom, and what truth lies entombed beneath its silence?"
+      },
+      {
+        "speaker": "Elarith",
+        "lowerbox": "mage",
+        "text": "Aid her... I beg thee. She writhes in agony. I sought a grimoire whispered to dwell beyond these lands, yet upon my return, the kingdom lay hushed—as though life had never graced its halls."
+      },
+      {
+        "speaker": "Vaelis",
+        "lowerbox": "archer",
+        "text": "Thy face stirs forgotten memories... why dost I find solace in thee? We return to our homeland, where silence crowns the dead."
+      },
+      {
+        "speaker": "Sera",
+        "lowerbox": "healer",
+        "text": "Please... end this torment... I sought to help those in need beyond these walls... yet returned to find only death where our home once breathed..."
+      }
+    ]
+  }
+}

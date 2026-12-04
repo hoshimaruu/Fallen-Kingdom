@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/UI/HUD/PlayerHUD.tscn" id="1_hud"]
+[ext_resource type="Texture2D" path="res://Assets/UI/GameplayHUD/Profiles/vaelis.png" id="2_hud"]
+[ext_resource type="Texture2D" path="res://Assets/UI/GameplayHUD/Frames/p2_badge_blank.png" id="3_hud"]
+[ext_resource type="Texture2D" path="res://Assets/UI/GameplayHUD/Skills/Uniform/archer_normal.png" id="4_hud"]
+[ext_resource type="Texture2D" path="res://Assets/UI/GameplayHUD/Skills/Uniform/archer_heavy.png" id="5_hud"]
+[ext_resource type="Texture2D" path="res://Assets/UI/GameplayHUD/Skills/Uniform/archer_dash.png" id="6_hud"]
+
+[node name="PlayerHUD" instance=ExtResource("1_hud")]
+player_id = 2
+
+[node name="Portrait" parent="." index="2"]
+texture = ExtResource("2_hud")
+
+[node name="Badge" parent="." index="4"]
+texture = ExtResource("3_hud")
+
+[node name="PlayerID" parent="Badge" index="0"]
+text = "P2"
+
+[node name="CharacterName" parent="." index="5"]
+text = "Vaelis"
+
+[node name="Icon" parent="Slots/Slot1" index="0"]
+texture = ExtResource("4_hud")
+visible = true
+
+[node name="EmptyRing" parent="Slots/Slot1" index="1"]
+visible = false
+
+[node name="Key" parent="Slots/Slot1/Keycap" index="0"]
+text = ","
+
+[node name="Icon" parent="Slots/Slot2" index="0"]
+texture = ExtResource("5_hud")
+visible = true
+
+[node name="EmptyRing" parent="Slots/Slot2" index="1"]
+visible = false
+
+[node name="Key" parent="Slots/Slot2/Keycap" index="0"]
+text = "."
+
+[node name="Icon" parent="Slots/Slot3" index="0"]
+texture = ExtResource("6_hud")
+visible = true
+
+[node name="EmptyRing" parent="Slots/Slot3" index="1"]
+visible = false
+
+[node name="Key" parent="Slots/Slot3/Keycap" index="0"]
+text = "/"
+
+[editable path="Slots/Slot1"]
+
+[editable path="Slots/Slot2"]
+
+[editable path="Slots/Slot3"]

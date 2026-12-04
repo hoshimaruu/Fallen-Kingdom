@@ -391,8 +391,11 @@ frame_progress = 0.6322765
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1660289662]
 shape = SubResource("CircleShape2D_i6bpt")
 
+[node name="HealthBarAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -18)
+
 [node name="Healthbar" parent="." unique_id=754082656 instance=ExtResource("11_t63cr")]
-offset_left = -13.0
-offset_top = -18.0
-offset_right = 14.5
-offset_bottom = -15.5
+variant = 0
+character_name = "Sera"
+world_scale = 0.75
+

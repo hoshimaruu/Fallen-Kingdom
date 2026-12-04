@@ -1,0 +1,43 @@
+{
+  "map": 1,
+  "cutscenes": {
+    "opening": [
+      {
+        "speaker": "Aurelian",
+        "lowerbox": "knight",
+        "text": "Beneath the mist, our lost home sleeps, hiding secrets the past still keeps."
+      },
+      {
+        "speaker": "Vaelis",
+        "lowerbox": "archer",
+        "text": "Then let us tread where silence lies, and seek the truth behind its demise."
+      }
+    ],
+    "stage_3_before_battle": [
+      {
+        "speaker": "Kharon",
+        "lowerbox": "kharon",
+        "text": "Turn back, wanderers. These lands belong to the fallen, and the fallen do not welcome the living."
+      }
+    ],
+    "stage_3_win": [
+      {
+        "speaker": "Kharon",
+        "lowerbox": "kharon",
+        "text": "I obeyed the crown... and called it duty. Yet beneath my banner, the innocent were taken. Perhaps I was not their protector... but the hand that doomed them."
+      },
+      {
+        "speaker": "Kharon",
+        "lowerbox": "kharon",
+        "text": "Where sacred hands once stained the altar, your next fate awaits."
+      }
+    ],
+    "stage_3_lose": [
+      {
+        "speaker": "Kharon",
+        "lowerbox": "kharon",
+        "text": "Already dying? We gave our lives to the crown. Now give yours to the fallen... they have been waiting for you."
+      }
+    ]
+  }
+}

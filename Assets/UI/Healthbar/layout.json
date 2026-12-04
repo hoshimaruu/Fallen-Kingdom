@@ -1,0 +1,138 @@
+{
+  "native_layouts": {
+    "player": {
+      "canvas": [
+        112,
+        28
+      ],
+      "portrait": [
+        5,
+        4,
+        20,
+        20
+      ],
+      "fill": [
+        29,
+        15,
+        79,
+        8
+      ],
+      "name": [
+        30,
+        2,
+        79,
+        11
+      ]
+    },
+    "boss": {
+      "canvas": [
+        144,
+        36
+      ],
+      "portrait": [
+        6,
+        5,
+        26,
+        26
+      ],
+      "fill": [
+        37,
+        20,
+        102,
+        10
+      ],
+      "name": [
+        38,
+        3,
+        102,
+        14
+      ]
+    },
+    "mob": {
+      "canvas": [
+        64,
+        10
+      ],
+      "fill": [
+        3,
+        3,
+        58,
+        4
+      ]
+    }
+  },
+  "export_scale": 4,
+  "portraits": {
+    "aurelian": {
+      "source_archive": "Fallen-Kingdom-Character-Portraits(1).zip",
+      "source_path": "Fallen-Kingdom-Character-Portraits/Native_Portraits/knight_portrait.png",
+      "source_crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "native_scale": 1
+    },
+    "vaelis": {
+      "source_archive": "Fallen-Kingdom-Character-Portraits(1).zip",
+      "source_path": "Fallen-Kingdom-Character-Portraits/Native_Portraits/archer_portrait.png",
+      "source_crop": [
+        3,
+        0,
+        17,
+        14
+      ],
+      "native_scale": 1
+    },
+    "elarith": {
+      "source_archive": "Fallen-Kingdom-Character-Portraits(1).zip",
+      "source_path": "Fallen-Kingdom-Character-Portraits/Native_Portraits/mage_portrait.png",
+      "source_crop": [
+        0,
+        0,
+        14,
+        15
+      ],
+      "native_scale": 1
+    },
+    "sera": {
+      "source_archive": "Fallen-Kingdom-Character-Portraits(1).zip",
+      "source_path": "Fallen-Kingdom-Character-Portraits/Native_Portraits/healer_portrait.png",
+      "source_crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "native_scale": 1
+    },
+    "kharon": {
+      "source_archive": "Fallen-Kingdom-Kharon-Assets (2).zip",
+      "source_path": "Fallen-Kingdom-Kharon-Assets/Dialogue_Portraits/kharon_portrait_native.png",
+      "source_crop": [
+        0,
+        0,
+        15,
+        15
+      ],
+      "native_scale": 1
+    }
+  },
+  "missing_boss_portraits": [
+    "Sanctis",
+    "King",
+    "Queen"
+  ],
+  "notes": "Names are dynamic Labels; no HP or names baked into frames. Native coordinates are multiplied by four for HD textures.",
+  "team_colors": {
+    "ally": "hp_ally_fill.png",
+    "enemy": "hp_enemy_fill.png",
+    "default_by_variant": {
+      "player": "ally",
+      "mob": "enemy",
+      "boss": "enemy"
+    },
+    "rule": "Choose fill by actual team allegiance, not class or variant. hp_fill.png uses the default per variant. Healing feedback may use a temporary flash."
+  }
+}

@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://k8wdqxvqlw3a" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Orc/Orc/Orc_Idle.png" id="6_q4toe"]
 [ext_resource type="Texture2D" uid="uid://d1kq1nhk5hjbg" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Orc/Orc/Orc_Walk.png" id="7_cv1h1"]
 
+[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_o5hv7"]
 atlas = ExtResource("2_ny6sd")
 region = Rect2(0, 0, 100, 100)
@@ -297,3 +299,12 @@ frame_progress = 0.58720565
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1568117936]
 shape = SubResource("CircleShape2D_ny6sd")
+
+[node name="HealthBarAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -25)
+
+[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
+variant = 1
+character_name = ""
+world_scale = 0.65
+

@@ -28,8 +28,18 @@ enum Mode { FIXED, FOLLOW }
 @export var camera: Camera2D
 # true = zoom so the whole zone fits the screen (Fixed mode).
 @export var fit_zone_to_screen: bool = false
-# Used when Fit Zone To Screen is off.
-@export var zoom: float = 1.0
+# Manual zoom, or the maximum zoom for HUD-safe fixed arena framing.
+@export_range(0.05, 3.0, 0.001, "or_greater") var zoom: float = 1.0
+# Per-zone camera offset in world units; positive Y moves the camera down.
+@export var camera_position_offset: Vector2 = Vector2.ZERO
+@export_group("HUD-safe framing")
+@export var hud_safe_framing: bool = false
+# Actual combat room size, independent of the zone's trigger size.
+@export var framing_room_size: Vector2 = Vector2.ZERO
+@export var entity_padding: Vector2 = Vector2(24.0, 24.0)
+# Reference screen margins (left, top, right, bottom) at 1152 x 648.
+@export var safe_margins: Vector4 = Vector4(36.0, 84.0, 36.0, 116.0)
+@export_group("Camera transition")
 # Seconds the camera takes to glide into this zone. 0 = instant cut.
 @export var transition_time: float = 0.6
 @export var transition: Tween.TransitionType = Tween.TRANS_SINE
@@ -49,6 +59,7 @@ static var _has_any_zone: bool = false
 
 var _tween: Tween = null
 var _gliding: bool = false
+var _last_screen_size: Vector2 = Vector2.ZERO
 
 
 # =========================================================
@@ -96,6 +107,10 @@ func _physics_process(delta: float) -> void:
 	var inside: bool = _contains(middle)
 
 	if inside and _is_best_zone(middle) and _active != self:
+		_activate()
+
+	# Recalculate a fixed frame when the logical viewport changes.
+	if _active == self and _last_screen_size != _screen_size():
 		_activate()
 
 	if _active == self and mode == Mode.FOLLOW and not _gliding:
@@ -147,8 +162,9 @@ func _activate() -> void:
 	_active = self
 
 	var target_zoom: Vector2 = Vector2.ONE * _target_zoom(cam)
+	_last_screen_size = _screen_size()
 	var middle = _players_middle()
-	var target_pos: Vector2 = global_position if mode == Mode.FIXED else _follow_target(middle, cam, target_zoom.x)
+	var target_pos: Vector2 = _fixed_target(target_zoom.x) if mode == Mode.FIXED else _follow_target(middle, cam, target_zoom.x)
 
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
@@ -172,11 +188,15 @@ func _activate() -> void:
 # CAMERA ZOOM AND FOLLOW
 # =========================================================
 
-func _target_zoom(cam: Camera2D) -> float:
+func _target_zoom(_cam: Camera2D) -> float:
 	if fit_zone_to_screen:
 		var screen: Vector2 = _screen_size()
+		if hud_safe_framing:
+			var usable: Vector2 = _safe_rect().size
+			var room: Vector2 = _framing_size()
+			# Zoom is an Inspector-controlled ceiling, not an ignored setting.
+			return maxf(0.01, minf(zoom, minf(usable.x / room.x, usable.y / room.y)))
 		return maxf(minf(screen.x / zone_size.x, screen.y / zone_size.y), 0.01)
-
 	return maxf(zoom, 0.01)
 
 
@@ -184,19 +204,48 @@ func _screen_size() -> Vector2:
 	return get_viewport().get_visible_rect().size
 
 
-# Follow the players, but keep the view inside the zone.
+func _safe_rect() -> Rect2:
+	var screen: Vector2 = _screen_size()
+	var ratio: float = minf(screen.x / 1152.0, screen.y / 648.0)
+	var start: Vector2 = Vector2(safe_margins.x, safe_margins.y) * ratio
+	var end: Vector2 = screen - Vector2(safe_margins.z, safe_margins.w) * ratio
+	return Rect2(start, Vector2(maxf(1.0, end.x - start.x), maxf(1.0, end.y - start.y)))
+
+
+func _framing_size() -> Vector2:
+	var room: Vector2 = framing_room_size if framing_room_size.x > 0.0 and framing_room_size.y > 0.0 else zone_size
+	return room + entity_padding * 2.0
+
+
+func _safe_center_offset(z: float) -> Vector2:
+	if not hud_safe_framing:
+		return Vector2.ZERO
+	return (_screen_size() * 0.5 - _safe_rect().get_center()) / z
+
+
+func _fixed_target(z: float) -> Vector2:
+	var offset: Vector2 = camera_position_offset
+	if hud_safe_framing and fit_zone_to_screen:
+		# Keep the entire padded arena inside the HUD-safe rectangle, even
+		# when the designer nudges the camera in the Inspector.
+		var slack: Vector2 = (_safe_rect().size / z - _framing_size()) * 0.5
+		slack = Vector2(maxf(0.0, slack.x), maxf(0.0, slack.y))
+		offset = offset.clamp(-slack, slack)
+	return global_position + _safe_center_offset(z) + offset
+
+
+# Follow the players, but keep the view inside the existing travel zone.
 func _follow_target(middle: Vector2, cam: Camera2D, zoom_value: float = -1.0) -> Vector2:
 	var z: float = zoom_value if zoom_value > 0.0 else cam.zoom.x
 	var half_view: Vector2 = _screen_size() / z * 0.5
 	var half_zone: Vector2 = zone_size * 0.5
-	var local: Vector2 = to_local(middle)
+	var local: Vector2 = to_local(middle + _safe_center_offset(z) + camera_position_offset)
 	var result := Vector2.ZERO
 
 	for axis in 2:
 		var room: float = half_zone[axis] - half_view[axis]
-
 		if room <= 0.0:
-			result[axis] = 0.0   # the zone is smaller than the screen: stay centred
+			result[axis] = 0.0
 		else:
 			result[axis] = clampf(local[axis], -room, room)
 

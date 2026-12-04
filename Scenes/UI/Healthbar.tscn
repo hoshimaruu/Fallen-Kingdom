@@ -1,60 +1,118 @@
 [gd_scene format=3 uid="uid://diwkf2knayiu1"]
 
-[ext_resource type="Script" uid="uid://dfvwxdm2abxgb" path="res://Scripts/UI/healthbar.gd" id="1_vhc1e"]
+[ext_resource type="Script" path="res://Scripts/UI/healthbar.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Healthbar/Bars/player/hp_background.png" id="bg"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Healthbar/Bars/player/hp_damage_fill.png" id="damage"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Healthbar/Bars/player/hp_ally_fill.png" id="fill"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Healthbar/Bars/player/hp_heal_fill.png" id="heal"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Healthbar/Frames/Overlay/aurelian_frame.png" id="frame"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cp0df"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_root"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5eque"]
-bg_color = Color(0, 1.2366742, 0.75101215, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yrev1"]
-bg_color = Color(0.1656563, 0.16565642, 0.16565639, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-expand_margin_left = 1.0
-expand_margin_top = 1.0
-expand_margin_right = 1.0
-expand_margin_bottom = 1.0
-shadow_color = Color(0, 0, 0, 0.27450982)
+[sub_resource type="Animation" id="Animation_critical"]
+resource_name = "critical"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.45, 0.9), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 0.45, 0.45, 1), Color(1, 1, 1, 1)]}
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3ejpt"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_health"]
+_data = {&"RESET": SubResource("Animation_reset"), &"critical": SubResource("Animation_critical")}
 
 [node name="Healthbar" type="ProgressBar" unique_id=754082656]
-z_index = 1
-offset_right = 148.0
-offset_bottom = 5.0
-theme_override_styles/background = SubResource("StyleBoxFlat_cp0df")
-theme_override_styles/fill = SubResource("StyleBoxFlat_5eque")
-value = 70.0
+visible = false
+z_index = 50
+mouse_filter = 2
+texture_filter = 1
+offset_right = 112.0
+offset_bottom = 28.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_root")
+theme_override_styles/fill = SubResource("StyleBoxEmpty_root")
 show_percentage = false
-script = ExtResource("1_vhc1e")
+value = 0.0
+script = ExtResource("1_script")
 
-[node name="Damagebar" type="ProgressBar" parent="." unique_id=49424334]
-show_behind_parent = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_yrev1")
-theme_override_styles/fill = SubResource("StyleBoxEmpty_3ejpt")
-value = 90.0
-show_percentage = false
+[node name="HPBackground" type="TextureRect" parent="."]
+offset_left = 29.0
+offset_top = 15.0
+offset_right = 108.0
+offset_bottom = 23.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
 
-[node name="Timer" type="Timer" parent="." unique_id=1401695908]
-wait_time = 0.3
-one_shot = true
+[node name="DamageBar" type="TextureProgressBar" parent="."]
+offset_left = 29.0
+offset_top = 15.0
+offset_right = 108.0
+offset_bottom = 23.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("damage")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="HPFill" type="TextureProgressBar" parent="."]
+offset_left = 29.0
+offset_top = 15.0
+offset_right = 108.0
+offset_bottom = 23.0
+mouse_filter = 2
+value = 0.0
+texture_progress = ExtResource("fill")
+
+[node name="HealingFlash" type="TextureProgressBar" parent="."]
+offset_left = 29.0
+offset_top = 15.0
+offset_right = 108.0
+offset_bottom = 23.0
+mouse_filter = 2
+visible = false
+value = 0.0
+texture_progress = ExtResource("heal")
+
+[node name="Frame" type="TextureRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 112.0
+offset_bottom = 28.0
+mouse_filter = 2
+texture = ExtResource("frame")
+expand_mode = 1
+
+[node name="Portrait" type="TextureRect" parent="."]
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 25.0
+offset_bottom = 24.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharacterName" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 2.0
+offset_right = 109.0
+offset_bottom = 13.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.9, 0.76, 1)
+theme_override_font_sizes/font_size = 8
+text = ""
+vertical_alignment = 1
+clip_text = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("AnimationLibrary_health")}

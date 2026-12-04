@@ -18,19 +18,19 @@
 [ext_resource type="Texture2D" uid="uid://djjun0ombsnbt" path="res://Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tileset/Tiled_Map.png" id="13_imfnq"]
 [ext_resource type="Script" uid="uid://daj8xe556jm6l" path="res://Scripts/Levels/player_spawn.gd" id="17_8p6wh"]
 [ext_resource type="Script" uid="uid://chwsqj7jqptsn" path="res://Scripts/Levels/battle_room.gd" id="20_imfnq"]
-
-[ext_resource type="Script" path="res://Scripts/Levels/encounter_wave.gd" id="21_wave"]
-[ext_resource type="PackedScene" path="res://Scenes/Enemies/orc.tscn" id="22_orc"]
-[ext_resource type="PackedScene" path="res://Scenes/Players/Archer/archer.tscn" id="23_archer"]
-[ext_resource type="PackedScene" path="res://Scenes/Players/Mage/mage.tscn" id="24_mage"]
-[ext_resource type="PackedScene" path="res://Scenes/Players/Healer/healer.tscn" id="25_healer"]
-[ext_resource type="Script" path="res://Scripts/VFX/character_switcher.gd" id="26_switcher"]
-[ext_resource type="Script" path="res://Scripts/Systems/camera_zone.gd" id="27_camera"]
-
-[ext_resource type="PackedScene" path="res://Scenes/Enemies/slime.tscn" id="28_slime"]
-[ext_resource type="PackedScene" path="res://Scenes/Bosses/general.tscn" id="29_general"]
-
-[ext_resource type="Script" path="res://Scripts/Levels/stage_functions.gd" id="fk_stage"]
+[ext_resource type="Script" uid="uid://u4mmjepqf63q" path="res://Scripts/Levels/encounter_wave.gd" id="21_wave"]
+[ext_resource type="PackedScene" uid="uid://bdy40qav1uh8h" path="res://Scenes/Enemies/orc.tscn" id="22_orc"]
+[ext_resource type="PackedScene" uid="uid://c8xh8ccq5nddj" path="res://Scenes/Players/Archer/archer.tscn" id="23_archer"]
+[ext_resource type="PackedScene" uid="uid://b2m3k3f73sfa8" path="res://Scenes/Players/Mage/mage.tscn" id="24_mage"]
+[ext_resource type="PackedScene" uid="uid://bkpsu021qa7ys" path="res://Scenes/Players/Healer/healer.tscn" id="25_healer"]
+[ext_resource type="Script" uid="uid://yn22n1mauvcl" path="res://Scripts/VFX/character_switcher.gd" id="26_switcher"]
+[ext_resource type="Script" uid="uid://05p0xhfkhxh4" path="res://Scripts/Systems/camera_zone.gd" id="27_camera"]
+[ext_resource type="PackedScene" uid="uid://dpogqj67h2fyw" path="res://Scenes/Enemies/slime.tscn" id="28_slime"]
+[ext_resource type="PackedScene" uid="uid://dm8ffpwqushy" path="res://Scenes/Bosses/general.tscn" id="29_general"]
+[ext_resource type="Script" uid="uid://b3ov0h1yubyry" path="res://Scripts/Levels/Map_1/dialogue_boss_room.gd" id="fk_dialogue_boss_room"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/DialogueUI.tscn" id="fk_dialogue_ui"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/GameplayHUD.tscn" id="fk_skill_keys"]
+[ext_resource type="Script" uid="uid://b43wmhf8nh5kr" path="res://Scripts/Levels/Map_1/dialogue_stage.gd" id="fk_stage"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_isvj2"]
 texture = ExtResource("2_4vdij")
@@ -7582,8 +7582,6 @@ b = Vector2(1439.3334, 451.3333)
 script = ExtResource("21_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("22_orc")])
 repeat = 3
-stagger_time = 0.3
-next_wave_when_alive_at_most = 0
 title = "Wave 1"
 
 [sub_resource type="Resource" id="Resource_area2_wave1"]
@@ -7591,8 +7589,6 @@ resource_local_to_scene = true
 script = ExtResource("21_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("22_orc"), ExtResource("28_slime")])
 repeat = 2
-stagger_time = 0.3
-next_wave_when_alive_at_most = 0
 title = "Wave 1"
 
 [sub_resource type="Resource" id="Resource_area2_wave2"]
@@ -7600,21 +7596,27 @@ resource_local_to_scene = true
 script = ExtResource("21_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("22_orc")])
 repeat = 3
-stagger_time = 0.3
-next_wave_when_alive_at_most = 0
 title = "Wave 2"
 
 [sub_resource type="Resource" id="Resource_area3_boss"]
 resource_local_to_scene = true
 script = ExtResource("21_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("29_general")])
-repeat = 1
 stagger_time = 0.0
-next_wave_when_alive_at_most = 0
 title = "The General"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stage1_gate"]
 size = Vector2(32, 540)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_top"]
+atlas = ExtResource("1_fkf0j")
+region = Rect2(0, 0, 3843, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_bottom"]
+atlas = ExtResource("1_fkf0j")
+region = Rect2(0, 719, 3843, 1)
+filter_clip = true
 
 [node name="Stage_1" type="Node2D" unique_id=580774848]
 position = Vector2(557, 217)
@@ -7630,6 +7632,22 @@ scroll_offset = Vector2(-719, 413)
 position = Vector2(56, -414)
 scale = Vector2(1.7222873, 0.87291676)
 texture = ExtResource("1_fkf0j")
+
+[node name="CameraSkyOverscanTop" type="Sprite2D" parent="Assets/Parallax2D/Sprite2D"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(-1921.5, -2408)
+scale = Vector2(1, 2049)
+texture = SubResource("AtlasTexture_cam_sky_top")
+centered = false
+
+[node name="CameraSkyOverscanBottom" type="Sprite2D" parent="Assets/Parallax2D/Sprite2D"]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(-1921.5, 359)
+scale = Vector2(1, 2049)
+texture = SubResource("AtlasTexture_cam_sky_bottom")
+centered = false
 
 [node name="Starting_Hallway" parent="Assets" unique_id=132990105 instance=ExtResource("6_4vdij")]
 position = Vector2(-1900, 133)
@@ -7695,207 +7713,165 @@ debug_color = Color(0.608981, 0.53992033, 7.70092e-07, 0.41960785)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("SegmentShape2D_wi6ju")
 
+[node name="DialogueUI" parent="." unique_id=232746450 instance=ExtResource("fk_dialogue_ui")]
+
 [node name="Functions" type="Node2D" parent="." unique_id=1357961674 node_paths=PackedStringArray("character_switcher", "final_room")]
+z_index = 1
 script = ExtResource("fk_stage")
 character_switcher = NodePath("CharacterSwitcher")
 final_room = NodePath("Room3")
 next_level_path = "res://Scenes/Map_2/map_2.tscn"
-z_index = 1
 
 [node name="Camera2D" type="Camera2D" parent="Functions" unique_id=1094526581]
 position = Vector2(-3763, 469)
-enabled = true
-zoom = Vector2(1.25, 1.25)
-position_smoothing_enabled = false
+zoom = Vector2(1.0625, 1.0625)
 
 [node name="PlayerSpawn" type="Node2D" parent="Functions" unique_id=705098704]
 position = Vector2(-3779, 469)
 script = ExtResource("17_8p6wh")
-spacing = Vector2(32, 0)
-place_on_ready = true
-wait_frames = 2
-show_in_game = false
 
 [node name="Player1" type="Node2D" parent="Functions" unique_id=305788750]
 position = Vector2(-3779, 469)
 
 [node name="Knight" parent="Functions/Player1" unique_id=1381069752 instance=ExtResource("6_pt6lt")]
 
-[node name="Player2" type="Node2D" parent="Functions"]
+[node name="Player2" type="Node2D" parent="Functions" unique_id=1061818986]
 position = Vector2(-3747, 469)
 
-[node name="Archer" parent="Functions/Player2" instance=ExtResource("23_archer")]
+[node name="Archer" parent="Functions/Player2" unique_id=1033542468 instance=ExtResource("23_archer")]
 
-[node name="CharacterSwitcher" type="Node" parent="Functions"]
+[node name="CharacterSwitcher" type="Node" parent="Functions" unique_id=433244189]
 script = ExtResource("26_switcher")
+story_map = 1
 knight_scene = ExtResource("6_pt6lt")
 archer_scene = ExtResource("23_archer")
 mage_scene = ExtResource("24_mage")
 healer_scene = ExtResource("25_healer")
-max_players = 2
-switch_cooldown = 0.4
-keep_health_percent = true
 
-[node name="Room1" type="Node2D" parent="Functions" node_paths=PackedStringArray("doors", "door_visuals") unique_id=1241739263]
+[node name="Room1" type="Node2D" parent="Functions" unique_id=1241739263 node_paths=PackedStringArray("doors", "door_visuals")]
 position = Vector2(-2688, 465)
-scale = Vector2(1, 1)
 script = ExtResource("20_imfnq")
 room_size = Vector2(840, 540)
 waves = Array[ExtResource("21_wave")]([SubResource("Resource_area1_wave")])
-start_on_ready = false
-start_delay = 1.0
-telegraph_time = 0.7
-min_distance_from_players = 120.0
-spawn_margin = 48.0
-random_spawn_spots = 10
-lock_room = true
-require_all_players = true
-start_margin = 24.0
-wall_thickness = 32.0
 wall_layer = 17
 doors = [NodePath("../GateToArea2/CollisionShape2D")]
 door_visuals = [NodePath("../GateToArea2/GateVisual")]
 show_outline_in_game = true
 
-[node name="CameraZone1" type="Node2D" parent="Functions" node_paths=PackedStringArray("camera") unique_id=646208792]
+[node name="CameraZone1" type="Node2D" parent="Functions" unique_id=646208792 node_paths=PackedStringArray("camera")]
 position = Vector2(-3060, 441)
-scale = Vector2(1, 1)
 script = ExtResource("27_camera")
 zone_size = Vector2(1800, 900)
 mode = 1
 camera = NodePath("../Camera2D")
-fit_zone_to_screen = false
-zoom = 1.25
-transition_time = 0.6
-follow_speed = 8.0
-snap_on_first_zone = true
-priority = 0
+zoom = 1.0625
+hud_safe_framing = true
+camera_position_offset = Vector2(0, 0)
 
-[node name="Room2" type="Node2D" parent="Functions" node_paths=PackedStringArray("doors", "door_visuals")]
+[node name="Room2" type="Node2D" parent="Functions" unique_id=365062627 node_paths=PackedStringArray("doors", "door_visuals")]
 position = Vector2(-600, 430)
 script = ExtResource("20_imfnq")
 room_size = Vector2(840, 400)
 waves = Array[ExtResource("21_wave")]([SubResource("Resource_area2_wave1"), SubResource("Resource_area2_wave2")])
-start_on_ready = false
-start_delay = 1.0
-between_waves_delay = 1.5
-telegraph_time = 0.7
-min_distance_from_players = 120.0
 spawn_margin = 64.0
 random_spawn_spots = 14
-lock_room = true
-require_all_players = true
-start_margin = 24.0
-wall_thickness = 32.0
 wall_layer = 17
 doors = [NodePath("../GateToArea3/CollisionShape2D")]
 door_visuals = [NodePath("../GateToArea3/GateVisual")]
-show_outline_in_editor = true
 show_outline_in_game = true
 
-[node name="CameraZone2" type="Node2D" parent="Functions" node_paths=PackedStringArray("camera")]
+[node name="CameraZone2" type="Node2D" parent="Functions" unique_id=1013328495 node_paths=PackedStringArray("camera")]
 position = Vector2(-592.5, 441)
 script = ExtResource("27_camera")
 zone_size = Vector2(3135, 900)
 mode = 1
 camera = NodePath("../Camera2D")
-fit_zone_to_screen = false
-zoom = 1.25
-transition_time = 0.6
-follow_speed = 8.0
-snap_on_first_zone = true
-priority = 0
-show_outline_in_game = false
+zoom = 1.0625
+hud_safe_framing = true
+camera_position_offset = Vector2(0, 0)
 
-[node name="Room3" type="Node2D" parent="Functions"]
+[node name="Room3" type="Node2D" parent="Functions" unique_id=1686027971]
 position = Vector2(1551, 425)
-script = ExtResource("20_imfnq")
+script = ExtResource("fk_dialogue_boss_room")
 room_size = Vector2(1088, 420)
 waves = Array[ExtResource("21_wave")]([SubResource("Resource_area3_boss")])
-start_on_ready = false
 start_delay = 1.5
-between_waves_delay = 1.5
 telegraph_time = 1.0
-min_distance_from_players = 120.0
 spawn_margin = 100.0
 random_spawn_spots = 12
-lock_room = true
-require_all_players = true
-start_margin = 24.0
-wall_thickness = 32.0
 wall_layer = 17
-show_outline_in_editor = true
 show_outline_in_game = true
 
-[node name="CameraZone3" type="Node2D" parent="Functions" node_paths=PackedStringArray("camera")]
+[node name="CameraZone3" type="Node2D" parent="Functions" unique_id=591529182 node_paths=PackedStringArray("camera")]
 position = Vector2(1551, 425)
 script = ExtResource("27_camera")
 zone_size = Vector2(1152, 540)
-mode = 0
 camera = NodePath("../Camera2D")
 fit_zone_to_screen = true
-zoom = 1.25
-transition_time = 0.6
-follow_speed = 8.0
-snap_on_first_zone = true
-priority = 0
-show_outline_in_game = false
+zoom = 0.85
+hud_safe_framing = true
+camera_position_offset = Vector2(0, 0)
+framing_room_size = Vector2(1088, 420)
 
-[node name="GateToArea2" type="StaticBody2D" parent="Functions"]
+[node name="GateToArea2" type="StaticBody2D" parent="Functions" unique_id=616033430]
 position = Vector2(-2180, 423)
 collision_layer = 17
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Functions/GateToArea2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Functions/GateToArea2" unique_id=893086584]
 shape = SubResource("RectangleShape2D_stage1_gate")
 
-[node name="GateVisual" type="Polygon2D" parent="Functions/GateToArea2"]
+[node name="GateVisual" type="Polygon2D" parent="Functions/GateToArea2" unique_id=345576757]
+color = Color(0.3, 0.2, 0.13, 0.95)
 polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
-color = Color(0.30, 0.20, 0.13, 0.95)
 
-[node name="IronRail" type="Line2D" parent="Functions/GateToArea2/GateVisual"]
+[node name="IronRail" type="Line2D" parent="Functions/GateToArea2/GateVisual" unique_id=257386567]
 points = PackedVector2Array(0, -270, 0, 270)
 width = 4.0
-default_color = Color(0.74, 0.63, 0.40, 1)
+default_color = Color(0.74, 0.63, 0.4, 1)
 
-[node name="GateToArea3" type="StaticBody2D" parent="Functions"]
+[node name="GateToArea3" type="StaticBody2D" parent="Functions" unique_id=601237485]
 position = Vector2(-90, 423)
 collision_layer = 17
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Functions/GateToArea3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Functions/GateToArea3" unique_id=1509935414]
 shape = SubResource("RectangleShape2D_stage1_gate")
 
-[node name="GateVisual" type="Polygon2D" parent="Functions/GateToArea3"]
+[node name="GateVisual" type="Polygon2D" parent="Functions/GateToArea3" unique_id=329964748]
+color = Color(0.3, 0.2, 0.13, 0.95)
 polygon = PackedVector2Array(-12, -270, 12, -270, 12, 270, -12, 270)
-color = Color(0.30, 0.20, 0.13, 0.95)
 
-[node name="IronRail" type="Line2D" parent="Functions/GateToArea3/GateVisual"]
+[node name="IronRail" type="Line2D" parent="Functions/GateToArea3/GateVisual" unique_id=1754221144]
 points = PackedVector2Array(0, -270, 0, 270)
 width = 4.0
-default_color = Color(0.74, 0.63, 0.40, 1)
+default_color = Color(0.74, 0.63, 0.4, 1)
 
-[node name="ArenaCamera1" type="Node2D" parent="Functions" node_paths=PackedStringArray("camera")]
+[node name="ArenaCamera1" type="Node2D" parent="Functions" unique_id=1214539339 node_paths=PackedStringArray("camera")]
 position = Vector2(-2688, 465)
 script = ExtResource("27_camera")
 zone_size = Vector2(904, 604)
-mode = 0
 camera = NodePath("../Camera2D")
 fit_zone_to_screen = true
-transition_time = 0.6
 priority = 10
-show_outline_in_game = false
+zoom = 0.911921
+hud_safe_framing = true
+camera_position_offset = Vector2(0, 0)
+framing_room_size = Vector2(840, 540)
 
-[node name="ArenaCamera2" type="Node2D" parent="Functions" node_paths=PackedStringArray("camera")]
+[node name="ArenaCamera2" type="Node2D" parent="Functions" unique_id=1758052889 node_paths=PackedStringArray("camera")]
 position = Vector2(-600, 430)
 script = ExtResource("27_camera")
 zone_size = Vector2(904, 464)
-mode = 0
 camera = NodePath("../Camera2D")
 fit_zone_to_screen = true
-transition_time = 0.6
 priority = 10
-show_outline_in_game = false
+zoom = 1.083186
+hud_safe_framing = true
+camera_position_offset = Vector2(0, 0)
+framing_room_size = Vector2(840, 400)
+
+[node name="GameplayHUD" parent="." unique_id=1668243847 instance=ExtResource("fk_skill_keys")]
 
 [editable path="Assets/Starting_Hallway"]
 [editable path="Assets/Hallway"]

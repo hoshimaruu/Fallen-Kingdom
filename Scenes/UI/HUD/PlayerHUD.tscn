@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://dgn22kiroxurk"]
+
+[ext_resource type="Script" uid="uid://ch5ltsarr7nqs" path="res://Scripts/UI/HUD/player_hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://m2a76iv7oj3j" path="res://Assets/UI/GameplayHUD/Frames/player_panel_3_slots.png" id="2_hud"]
+[ext_resource type="Texture2D" uid="uid://qfwssg27u0pd" path="res://Assets/UI/GameplayHUD/Frames/profile_background.png" id="3_hud"]
+[ext_resource type="Texture2D" uid="uid://oysm2ym2odek" path="res://Assets/UI/GameplayHUD/Profiles/aurelian.png" id="4_hud"]
+[ext_resource type="Texture2D" uid="uid://beaofmi2imfdo" path="res://Assets/UI/GameplayHUD/Frames/profile_frame.png" id="5_hud"]
+[ext_resource type="Texture2D" uid="uid://cc3q5nt4npxpi" path="res://Assets/UI/GameplayHUD/Frames/p1_badge_blank.png" id="6_hud"]
+[ext_resource type="Texture2D" uid="uid://b5hen04gjhllq" path="res://Assets/UI/GameplayHUD/Bars/hp_background.png" id="7_hud"]
+[ext_resource type="Texture2D" uid="uid://dit5k6lwtk7ue" path="res://Assets/UI/GameplayHUD/Bars/hp_ally_fill.png" id="8_hud"]
+[ext_resource type="Texture2D" uid="uid://c2ughl040xo8r" path="res://Assets/UI/GameplayHUD/Bars/hp_frame.png" id="9_hud"]
+[ext_resource type="PackedScene" uid="uid://cc2ru3t14qlg8" path="res://Scenes/UI/HUD/SkillSlot.tscn" id="10_hud"]
+[ext_resource type="Texture2D" uid="uid://dk103y72had0" path="res://Assets/UI/GameplayHUD/Skills/Uniform/knight_slash.png" id="11_hud"]
+[ext_resource type="Texture2D" uid="uid://vp44k4p5xgwn" path="res://Assets/UI/GameplayHUD/Skills/Uniform/knight_block.png" id="12_block"]
+
+[node name="PlayerHUD" type="Control" unique_id=1777775238]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 580.0
+offset_bottom = 130.0
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Panel" type="NinePatchRect" parent="." unique_id=266074725]
+layout_mode = 0
+offset_right = 580.0
+offset_bottom = 130.0
+texture = ExtResource("2_hud")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="ProfileBackground" type="TextureRect" parent="." unique_id=1538440994]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = 110.0
+offset_bottom = 114.0
+mouse_filter = 2
+texture = ExtResource("3_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=1214918491]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 25.0
+offset_right = 101.0
+offset_bottom = 105.0
+mouse_filter = 2
+texture = ExtResource("4_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ProfileFrame" type="TextureRect" parent="." unique_id=1408111000]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 16.0
+offset_right = 110.0
+offset_bottom = 114.0
+mouse_filter = 2
+texture = ExtResource("5_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Badge" type="TextureRect" parent="." unique_id=518703963]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 82.0
+offset_right = 170.0
+offset_bottom = 120.0
+mouse_filter = 2
+texture = ExtResource("6_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerID" type="Label" parent="Badge" unique_id=870865781]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.9490196, 0.8470588, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.0705882, 0.1058824, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "P1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterName" type="Label" parent="." unique_id=627101745]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 10.0
+offset_right = 310.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.9490196, 0.8470588, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.0705882, 0.1058824, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 32
+text = "Aurelian"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPBackground" type="TextureRect" parent="." unique_id=817354426]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 49.0
+offset_right = 290.0
+offset_bottom = 77.0
+mouse_filter = 2
+texture = ExtResource("7_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HPFill" type="TextureProgressBar" parent="." unique_id=1792118363]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 59.0
+offset_right = 280.0
+offset_bottom = 67.0
+mouse_filter = 2
+step = 0.0
+value = 100.0
+texture_progress = ExtResource("8_hud")
+
+[node name="HPFrame" type="TextureRect" parent="." unique_id=645148930]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 49.0
+offset_right = 290.0
+offset_bottom = 77.0
+mouse_filter = 2
+texture = ExtResource("9_hud")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SwitchHint" type="Label" parent="." unique_id=1157280315]
+visible = false
+layout_mode = 0
+offset_left = 174.0
+offset_top = 84.0
+offset_right = 306.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(1, 0.9490196, 0.8470588, 1)
+theme_override_colors/font_outline_color = Color(0.0901961, 0.0705882, 0.1058824, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "R SWITCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slots" type="Control" parent="." unique_id=1654927509]
+anchors_preset = 0
+offset_right = 580.0
+offset_bottom = 130.0
+mouse_filter = 2
+
+[node name="Slot1" parent="Slots" unique_id=308197395 instance=ExtResource("10_hud")]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 6.0
+offset_right = 396.0
+offset_bottom = 124.0
+
+[node name="Slot2" parent="Slots" unique_id=1960177035 instance=ExtResource("10_hud")]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 6.0
+offset_right = 484.0
+offset_bottom = 124.0
+
+[node name="Icon" parent="Slots/Slot2" index="0" unique_id=1915025508]
+texture = ExtResource("11_hud")
+
+[node name="NumberLabel" parent="Slots/Slot2/Number" parent_id_path=PackedInt32Array(1960177035, 573814352) index="0" unique_id=1276843267]
+text = "2"
+
+[node name="Key" parent="Slots/Slot2/Keycap" parent_id_path=PackedInt32Array(1960177035, 679305554) index="0" unique_id=203661510]
+text = "G"
+
+[node name="Slot3" parent="Slots" unique_id=1944963777 instance=ExtResource("10_hud")]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 6.0
+offset_right = 572.0
+offset_bottom = 124.0
+
+[node name="Icon" parent="Slots/Slot3" index="0" unique_id=1915025508]
+texture = ExtResource("12_block")
+
+[node name="NumberLabel" parent="Slots/Slot3/Number" parent_id_path=PackedInt32Array(1944963777, 573814352) index="0" unique_id=1276843267]
+text = "3"
+
+[node name="Key" parent="Slots/Slot3/Keycap" parent_id_path=PackedInt32Array(1944963777, 679305554) index="0" unique_id=203661510]
+text = "H"
+
+[node name="Slot4" parent="Slots" unique_id=72789156 instance=ExtResource("10_hud")]
+visible = false
+layout_mode = 0
+offset_left = 574.0
+offset_top = 6.0
+offset_right = 660.0
+offset_bottom = 124.0
+
+[editable path="Slots/Slot2"]
+[editable path="Slots/Slot3"]

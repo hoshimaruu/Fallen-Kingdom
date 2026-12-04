@@ -12,6 +12,14 @@ extends Node
 # "Player2" (that is how the character knows which controls to use).
 
 signal character_switched(human_id: int, old_character, new_character)
+signal story_availability_changed
+
+const StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
+
+# Zero preserves legacy behavior in unrelated test scenes.
+@export_enum("Unrestricted", "Map 1", "Map 2", "Map 3") var story_map: int = 0
+var _story_cutscene_locked: bool = false
+var _wait_for_release: Dictionary = {}
 
 @export_group("Character scenes")
 @export var knight_scene: PackedScene
@@ -30,6 +38,9 @@ signal character_switched(human_id: int, old_character, new_character)
 var _scenes: Array[PackedScene] = []
 var _characters: Dictionary = {}   # player id -> character
 var _cooldowns: Dictionary = {}    # player id -> seconds left
+# Per-class snapshots for the current map. The switcher still owns instances,
+# input, recruitment, ownership and the existing switch cooldown.
+var _class_states: Dictionary = {}
 
 
 # =========================================================
@@ -37,6 +48,15 @@ var _cooldowns: Dictionary = {}    # player id -> seconds left
 # =========================================================
 
 func _ready() -> void:
+	if story_map == 1:
+		# Every normal new game enters Map 1. Stage retries in the supplied
+		# project are in-place respawns, not a return to the first map.
+		StoryRecruitment.begin_new_game(get_tree().root)
+	elif story_map == 2:
+		# Closed until the recruitment controller resolves the opening.
+		_story_cutscene_locked = true
+	story_availability_changed.emit()
+
 	for scene in [knight_scene, archer_scene, mage_scene, healer_scene]:
 		if scene != null:
 			_scenes.append(scene)
@@ -87,13 +107,50 @@ func _find_characters() -> void:
 # INPUT AND COOLDOWNS
 # =========================================================
 
+func can_story_switch() -> bool:
+	if _story_cutscene_locked or story_map == 1:
+		return false
+	if story_map == 0:
+		return true
+	return StoryRecruitment.switching_unlocked(get_tree().root)
+
+
+func set_story_cutscene_locked(locked: bool) -> void:
+	_story_cutscene_locked = locked
+	if not locked:
+		# A switch key held through the cutscene must be released first.
+		for human_id in range(1, max_players + 1):
+			_wait_for_release[human_id] = Input.is_action_pressed("p%d_switch" % human_id)
+	story_availability_changed.emit()
+
+
+func _scene_available(scene: PackedScene) -> bool:
+	if story_map == 0:
+		return true
+	if scene == knight_scene or scene == archer_scene:
+		return true
+	if story_map == 1:
+		return false
+	if scene == mage_scene:
+		return StoryRecruitment.is_character_unlocked(get_tree().root, "mage")
+	if scene == healer_scene:
+		return StoryRecruitment.is_character_unlocked(get_tree().root, "healer")
+	return false
+
+
 func _physics_process(delta: float) -> void:
 	for human_id in _characters.keys():
 		_cooldowns[human_id] = maxf(float(_cooldowns.get(human_id, 0.0)) - delta, 0.0)
 
 		var action := "p%d_switch" % human_id
 
-		if InputMap.has_action(action) and Input.is_action_just_pressed(action):
+		if not InputMap.has_action(action):
+			continue
+		if _wait_for_release.get(human_id, false):
+			if not Input.is_action_pressed(action):
+				_wait_for_release.erase(human_id)
+			continue
+		if can_story_switch() and Input.is_action_just_pressed(action):
 			print("[SWITCHER] %s pressed" % action)
 
 			if not switch_character(human_id):
@@ -106,6 +163,11 @@ func _physics_process(delta: float) -> void:
 # =========================================================
 
 func switch_character(human_id: int) -> bool:
+	# Guard the public method too, not only keyboard input.
+	if not can_story_switch() or (story_map != 0 and not is_physics_processing()):
+		return false
+	if human_id < 1 or human_id > max_players or _wait_for_release.get(human_id, false):
+		return false
 	if float(_cooldowns.get(human_id, 0.0)) > 0.0:
 		print("[SWITCHER] Player%d is on cooldown" % human_id)
 		return false
@@ -116,9 +178,14 @@ func switch_character(human_id: int) -> bool:
 		print("[SWITCHER] Player%d has no character" % human_id)
 		return false
 
+	# The original switcher did not check death and could replace a knocked
+	# out player at one HP. Do not bypass the existing respawn sequence.
+	if story_map != 0 and (old.get("dead") == true or old.get("controlled") == false):
+		return false
+
 	var next_scene: PackedScene = _pick_next_scene(old, human_id)
 
-	if next_scene == null:
+	if next_scene == null or not _scene_available(next_scene):
 		print("[SWITCHER] no free scene (assigned: %d, current scene file: '%s')" % [_scenes.size(), old.scene_file_path])
 		return false
 
@@ -130,6 +197,9 @@ func switch_character(human_id: int) -> bool:
 	if keep_health_percent and old.get("max_health") != null and int(old.get("max_health")) > 0:
 		health_ratio = float(old.get("health")) / float(old.get("max_health"))
 
+	# Do not discard a recruited class's HP or ability cooldowns when replacing it.
+	if story_map in [2, 3]:
+		_save_class_state(old)
 	var new_character = next_scene.instantiate()
 
 	# Remove the old one first so the new one can take its node name.
@@ -143,12 +213,18 @@ func switch_character(human_id: int) -> bool:
 	if new_character.has_method("set_controller"):
 		new_character.set_controller(human_id)
 
-	if keep_health_percent and new_character.get("max_health") != null:
+	if story_map in [2, 3] and _class_states.has(next_scene.resource_path):
+		_restore_class_state(new_character, _class_states[next_scene.resource_path])
+	elif keep_health_percent and new_character.get("max_health") != null:
+		# First activation retains the original health-transfer rule.
 		var max_hp: int = int(new_character.get("max_health"))
 		new_character.set("health", maxi(1, roundi(max_hp * health_ratio)))
 
-		if new_character.has_method("_update_healthbar"):
-			new_character._update_healthbar()
+	if new_character.has_method("_update_healthbar"):
+		new_character._update_healthbar()
+	var bar := new_character.get_node_or_null("Healthbar") as Node
+	if bar != null and bar.has_method("sync_immediate"):
+		bar.call("sync_immediate")
 
 	_characters[human_id] = new_character
 	_cooldowns[human_id] = switch_cooldown
@@ -162,6 +238,28 @@ func switch_character(human_id: int) -> bool:
 # =========================================================
 # CHARACTER HELPERS
 # =========================================================
+
+# Snapshot the fields that actually exist on the current four class scripts.
+# Inactive ability cooldowns retain their remaining time rather than resetting.
+func _save_class_state(character: Node) -> void:
+	var snapshot: Dictionary = {}
+	for key in ["health", "max_health", "cooldowns", "attack_cooldowns", "paladin_cooldown_remaining"]:
+		var data: Variant = character.get(key)
+		if data != null:
+			snapshot[key] = data.duplicate(true) if data is Dictionary else data
+	_class_states[character.scene_file_path] = snapshot
+
+
+func _restore_class_state(character: Node, snapshot: Dictionary) -> void:
+	if snapshot.has("max_health"):
+		character.set("max_health", snapshot["max_health"])
+	if snapshot.has("health"):
+		character.set("health", clampi(int(snapshot["health"]), 0, int(character.get("max_health"))))
+	for key in ["cooldowns", "attack_cooldowns", "paladin_cooldown_remaining"]:
+		if snapshot.has(key):
+			var data: Variant = snapshot[key]
+			character.set(key, data.duplicate(true) if data is Dictionary else data)
+
 
 func _remove_character(old) -> void:
 	# Summons belong to the character and go away with it.
@@ -189,7 +287,7 @@ func _pick_next_scene(current, human_id: int) -> PackedScene:
 	for offset in range(1, _scenes.size() + 1):
 		var index: int = (start + offset) % _scenes.size()
 
-		if index == start or taken.has(index):
+		if index == start or taken.has(index) or not _scene_available(_scenes[index]):
 			continue
 
 		return _scenes[index]

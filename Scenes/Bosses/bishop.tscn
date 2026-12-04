@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://0omdy1cykp55" path="res://Assets/Bosses/Bishop/idle bishop.png" id="8_v8ub3"]
 [ext_resource type="Texture2D" uid="uid://cat8qi0ckiqd" path="res://Assets/Bosses/Bishop/run bishop.png" id="10_62o1c"]
 
+[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjf4a"]
 atlas = ExtResource("3_c85i8")
 region = Rect2(0, 0, 100, 100)
@@ -593,3 +595,12 @@ animation = &"attack2"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1728309821]
 position = Vector2(-1, -7)
 shape = SubResource("RectangleShape2D_8upip")
+
+[node name="HealthBarAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -49)
+
+[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
+variant = 2
+character_name = "Sanctis"
+world_scale = 1.0
+

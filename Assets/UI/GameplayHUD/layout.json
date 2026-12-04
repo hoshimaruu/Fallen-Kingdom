@@ -1,0 +1,66 @@
+{
+  "reference_viewport": [
+    1672,
+    941
+  ],
+  "player_panel_3_slots": [
+    580,
+    90
+  ],
+  "player_panel_4_slots": [
+    666,
+    90
+  ],
+  "profile_frame": [
+    98,
+    98
+  ],
+  "profile_position_in_panel": [
+    0,
+    -8
+  ],
+  "portrait_display": [
+    80,
+    80
+  ],
+  "hp_frame_position": [
+    112,
+    34
+  ],
+  "hp_frame_size": [
+    158,
+    28
+  ],
+  "hp_fill_inset": [
+    10,
+    10
+  ],
+  "hp_fill_size": [
+    138,
+    8
+  ],
+  "skill_first_position": [
+    276,
+    -8
+  ],
+  "skill_display_size": [
+    86,
+    86
+  ],
+  "skill_slot_spacing": 86,
+  "keycap_size": [
+    38,
+    34
+  ],
+  "stage_plaque_source_size": [
+    557,
+    98
+  ],
+  "settings_size": [
+    98,
+    99
+  ],
+  "hud_bottom_margin": 24,
+  "panel_gap": 18,
+  "note": "Suggested assembly coordinates in asset pixels. Scale entire HUD down as needed. Use dynamic labels and current HP, cooldown and input actions. Four slots available for Mage; do not invent keybindings."
+}

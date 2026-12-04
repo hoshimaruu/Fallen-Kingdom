@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://cwxkem60qk8cw" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Slime/Slime/Slime_Idle.png" id="6_wkjhq"]
 [ext_resource type="Texture2D" uid="uid://2pme1d7ysgjl" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Slime/Slime/Slime_Walk.png" id="7_cp62l"]
 
+[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_hphkj"]
 atlas = ExtResource("2_16kjp")
 region = Rect2(0, 0, 100, 100)
@@ -327,3 +329,12 @@ frame_progress = 0.5317247
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527279056]
 position = Vector2(0.5, 1.5)
 shape = SubResource("CircleShape2D_2x0db")
+
+[node name="HealthBarAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -9)
+
+[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
+variant = 1
+character_name = ""
+world_scale = 0.65
+

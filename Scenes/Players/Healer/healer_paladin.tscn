@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://dp2fqkflxcfe3" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Knight Templar/Knight Templar with shadows/Knight Templar_Idle.png" id="7_g3jgy"]
 [ext_resource type="Texture2D" uid="uid://datfog3yiqltw" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Knight Templar/Knight Templar with shadows/Knight Templar_Walk01.png" id="8_ovfrt"]
 
+[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_d8ccq"]
 atlas = ExtResource("1_qsodw")
 region = Rect2(0, 0, 100, 100)
@@ -426,3 +428,12 @@ sprite_frames = SubResource("SpriteFrames_6u4mn")
 animation = &"attack1"
 frame = 6
 frame_progress = 1.0
+
+[node name="HealthBarAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -36)
+
+[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
+variant = 1
+character_name = ""
+world_scale = 0.65
+

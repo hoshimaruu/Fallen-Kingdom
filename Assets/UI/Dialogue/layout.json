@@ -1,0 +1,40 @@
+{
+  "canvas_px": [
+    1820,
+    560
+  ],
+  "portrait_rect_px": [
+    174,
+    176,
+    222,
+    268
+  ],
+  "name_label_rect_px": [
+    434,
+    112,
+    324,
+    76
+  ],
+  "dialogue_label_rect_px": [
+    438,
+    214,
+    1100,
+    190
+  ],
+  "skip_position_px": [
+    1350,
+    24
+  ],
+  "skip_texture_px": [
+    380,
+    160
+  ],
+  "names": {
+    "knight": "Aurelian",
+    "archer": "Vaelis",
+    "mage": "Elarith",
+    "healer": "Sera",
+    "kharon": "Kharon"
+  },
+  "notes": "All five composites have blank nameplates for runtime Minecraft-style labels. Shared decorative crown banners retained, no added class emblem. SKIP is separate. No Next asset."
+}

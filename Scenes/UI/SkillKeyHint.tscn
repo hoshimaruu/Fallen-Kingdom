@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/skill_key_hint.gd" id="1_keys"]
+
+[node name="SkillKeyHint" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+script = ExtResource("1_keys")
+
+[node name="Screen" type="Control" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Screen"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 42.0
+offset_right = 648.0
+offset_bottom = 42.0
+mouse_filter = 2
+
+[node name="Player1" type="VBoxContainer" parent="Screen/Row"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Gap" type="Control" parent="Screen/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Player2" type="VBoxContainer" parent="Screen/Row"]
+layout_mode = 2
+mouse_filter = 2

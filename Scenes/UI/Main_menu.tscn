@@ -1,51 +1,38 @@
 [gd_scene format=3 uid="uid://o6os317elb0n"]
 
 [ext_resource type="Script" uid="uid://nt0485puds4m" path="res://UI/main_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Backgrounds/sky.png" id="sky"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Backgrounds/moon.png" id="moon"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Backgrounds/forest.png" id="forest"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Environment/castle_arch.png" id="arch"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Environment/royal_banner.png" id="banner"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Effects/fog.png" id="fog"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Environment/tree_left.png" id="left"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Environment/tree_right.png" id="right"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Environment/platform.png" id="platform"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Title/wordmark.png" id="logo"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Title/divider.png" id="divider"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Buttons/play.png" id="play"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Buttons/leaderboard.png" id="leaderboard"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Effects/ember.png" id="ember"]
-
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Team_Name/popup_panel_with_heading.png" id="team_0"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Team_Name/textbox_skin.png" id="team_1"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Team_Name/play_button_normal.png" id="team_2"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Team_Name/play_button_hover.png" id="team_3"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Team_Name/play_button_pressed.png" id="team_4"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Main_Menu/Team_Name/play_button_disabled.png" id="team_5"]
+[ext_resource type="Texture2D" uid="uid://bekqv5l5pdlq6" path="res://Assets/UI/Main_Menu/Environment/castle_arch.png" id="arch"]
+[ext_resource type="Texture2D" uid="uid://bgffw6x1qgbdu" path="res://Assets/UI/Main_Menu/Environment/royal_banner.png" id="banner"]
+[ext_resource type="Texture2D" uid="uid://bi3bxqqxqk0dt" path="res://Assets/UI/Main_Menu/Title/divider.png" id="divider"]
+[ext_resource type="Texture2D" uid="uid://bsi6hhevp4888" path="res://Assets/UI/Main_Menu/Effects/ember.png" id="ember"]
+[ext_resource type="Texture2D" uid="uid://cf7wgm2bjchjc" path="res://Assets/UI/Main_Menu/Effects/fog.png" id="fog"]
+[ext_resource type="Texture2D" uid="uid://1woc76fwy664" path="res://Assets/UI/Main_Menu/Backgrounds/forest.png" id="forest"]
+[ext_resource type="Texture2D" uid="uid://cdrjdpwqgrd1d" path="res://Assets/UI/Main_Menu/Buttons/leaderboard.png" id="leaderboard"]
+[ext_resource type="Texture2D" uid="uid://b7jqhxfi1fohe" path="res://Assets/UI/Main_Menu/Environment/tree_left.png" id="left"]
+[ext_resource type="Texture2D" uid="uid://dh7aeplfolfsd" path="res://Assets/UI/Main_Menu/Title/wordmark.png" id="logo"]
+[ext_resource type="Texture2D" uid="uid://bkyccjcuop6ff" path="res://Assets/UI/Main_Menu/Backgrounds/moon.png" id="moon"]
+[ext_resource type="Texture2D" uid="uid://cxrul4c6logtt" path="res://Assets/UI/Main_Menu/Environment/platform.png" id="platform"]
+[ext_resource type="Texture2D" uid="uid://derjqv5kwc8v" path="res://Assets/UI/Main_Menu/Buttons/play.png" id="play"]
+[ext_resource type="Texture2D" uid="uid://dw1jjxteewi76" path="res://Assets/UI/Main_Menu/Environment/tree_right.png" id="right"]
+[ext_resource type="Texture2D" uid="uid://dr5v63jxc52ef" path="res://Assets/UI/Main_Menu/Backgrounds/sky.png" id="sky"]
+[ext_resource type="Texture2D" uid="uid://bntoe3hi4cnjb" path="res://Assets/UI/Main_Menu/Team_Name/popup_panel_with_heading.png" id="team_0"]
+[ext_resource type="Texture2D" uid="uid://cigpwbyip0lof" path="res://Assets/UI/Main_Menu/Team_Name/textbox_skin.png" id="team_1"]
+[ext_resource type="Texture2D" uid="uid://syorwatedowq" path="res://Assets/UI/Main_Menu/Team_Name/play_button_normal.png" id="team_2"]
+[ext_resource type="Texture2D" uid="uid://bwho62d7s216q" path="res://Assets/UI/Main_Menu/Team_Name/play_button_hover.png" id="team_3"]
+[ext_resource type="Texture2D" uid="uid://b3xb7y2mwv6k3" path="res://Assets/UI/Main_Menu/Team_Name/play_button_pressed.png" id="team_4"]
+[ext_resource type="Texture2D" uid="uid://r7ht67gmy4t6" path="res://Assets/UI/Main_Menu/Team_Name/play_button_disabled.png" id="team_5"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_embers"]
 emission_shape = 3
 emission_box_extents = Vector3(800, 95, 0)
 direction = Vector3(0, -1, 0)
 spread = 35.0
-gravity = Vector3(0, -2, 0)
 initial_velocity_min = 8.0
 initial_velocity_max = 20.0
+gravity = Vector3(0, -2, 0)
 scale_min = 0.7
 scale_max = 1.6
 color = Color(1, 0.85, 0.62, 0.65)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
-bg_color = Color(0.105, 0.075, 0.17, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.77, 0.54, 0.25, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
 
 [sub_resource type="Animation" id="Animation_reset"]
 resource_name = "RESET"
@@ -57,88 +44,147 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("MenuUI:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("IntroBlack:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 0)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("EnvironmentLayout/Environment:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1, 1)]}
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("EnvironmentLayout/Environment:rotation_degrees")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
-tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("MenuUI/TitleMotion:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
-tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0, 0)]}
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
 tracks/5/path = NodePath("MenuUI/TitleMotion:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
-tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
 tracks/6/path = NodePath("MenuUI/ButtonContainer/PlaySlot/PlayButton:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
-tracks/6/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0, 0)]}
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
 tracks/7/path = NodePath("MenuUI/ButtonContainer/PlaySlot/PlayButton:modulate")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
-tracks/7/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
 tracks/8/path = NodePath("MenuUI/ButtonContainer/LeaderboardSlot/LeaderboardButton:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
-tracks/8/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0, 0)]}
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
 tracks/9/path = NodePath("MenuUI/ButtonContainer/LeaderboardSlot/LeaderboardButton:modulate")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
-tracks/9/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
 tracks/10/path = NodePath(".:intro_parallax_influence")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
-tracks/10/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [1.0]}
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
 
 [sub_resource type="Animation" id="Animation_intro"]
 resource_name = "intro"
-length = 1.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath("MenuUI:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 1), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_menu_intro"]
 resource_name = "menu_intro"
@@ -150,70 +196,120 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("IntroBlack:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.65),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("EnvironmentLayout/Environment:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/keys = {"times": PackedFloat32Array(0, 1.5), "transitions": PackedFloat32Array(0.2, 1), "update": 0, "values": [Vector2(1.35, 1.35), Vector2(1, 1)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.2, 1),
+"update": 0,
+"values": [Vector2(1.35, 1.35), Vector2(1, 1)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("EnvironmentLayout/Environment:rotation_degrees")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
-tracks/2/keys = {"times": PackedFloat32Array(0, 1.5), "transitions": PackedFloat32Array(0.2, 1), "update": 0, "values": [-7.0, 0.0]}
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.2, 1),
+"update": 0,
+"values": [-7.0, 0.0]
+}
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/path = NodePath("MenuUI/TitleMotion:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
-tracks/3/keys = {"times": PackedFloat32Array(0, 0.35, 1.2), "transitions": PackedFloat32Array(1, 0.333333333, 1), "update": 0, "values": [Vector2(0, -100), Vector2(0, -100), Vector2(0, 0)]}
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.2),
+"transitions": PackedFloat32Array(1, 0.33333334, 1),
+"update": 0,
+"values": [Vector2(0, -100), Vector2(0, -100), Vector2(0, 0)]
+}
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/path = NodePath("MenuUI/TitleMotion:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
-tracks/4/keys = {"times": PackedFloat32Array(0, 0.35, 1.2), "transitions": PackedFloat32Array(1, 0.333333333, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.35, 1.2),
+"transitions": PackedFloat32Array(1, 0.33333334, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
 tracks/5/path = NodePath("MenuUI/ButtonContainer/PlaySlot/PlayButton:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
-tracks/5/keys = {"times": PackedFloat32Array(0, 0.85, 1.5), "transitions": PackedFloat32Array(1, 0.333333333, 1), "update": 0, "values": [Vector2(0, 80), Vector2(0, 80), Vector2(0, 0)]}
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.5),
+"transitions": PackedFloat32Array(1, 0.33333334, 1),
+"update": 0,
+"values": [Vector2(0, 80), Vector2(0, 80), Vector2(0, 0)]
+}
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
 tracks/6/path = NodePath("MenuUI/ButtonContainer/PlaySlot/PlayButton:modulate")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
-tracks/6/keys = {"times": PackedFloat32Array(0, 0.85, 1.5), "transitions": PackedFloat32Array(1, 0.333333333, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.5),
+"transitions": PackedFloat32Array(1, 0.33333334, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
 tracks/7/path = NodePath("MenuUI/ButtonContainer/LeaderboardSlot/LeaderboardButton:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
-tracks/7/keys = {"times": PackedFloat32Array(0, 1.05, 1.7), "transitions": PackedFloat32Array(1, 0.333333333, 1), "update": 0, "values": [Vector2(0, 80), Vector2(0, 80), Vector2(0, 0)]}
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.05, 1.7),
+"transitions": PackedFloat32Array(1, 0.33333334, 1),
+"update": 0,
+"values": [Vector2(0, 80), Vector2(0, 80), Vector2(0, 0)]
+}
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
 tracks/8/path = NodePath("MenuUI/ButtonContainer/LeaderboardSlot/LeaderboardButton:modulate")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
-tracks/8/keys = {"times": PackedFloat32Array(0, 1.05, 1.7), "transitions": PackedFloat32Array(1, 0.333333333, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.05, 1.7),
+"transitions": PackedFloat32Array(1, 0.33333334, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
 tracks/9/path = NodePath(".:intro_parallax_influence")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
-tracks/9/keys = {"times": PackedFloat32Array(0, 1.7, 2.2), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.0, 0.0, 1.0]}
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.7, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
 
 [sub_resource type="Animation" id="Animation_menu_return"]
 resource_name = "menu_return"
@@ -225,17 +321,44 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("IntroBlack:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.45), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath(".:intro_parallax_influence")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.45), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 1.0]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_menu"]
-_data = {&"RESET": SubResource("Animation_reset"), &"intro": SubResource("Animation_intro"), &"menu_intro": SubResource("Animation_menu_intro"), &"menu_return": SubResource("Animation_menu_return")}
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"intro": SubResource("Animation_intro"),
+&"menu_intro": SubResource("Animation_menu_intro"),
+&"menu_return": SubResource("Animation_menu_return")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal"]
+bg_color = Color(0.105, 0.075, 0.17, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.77, 0.54, 0.25, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_team_input"]
 content_margin_left = 12.0
@@ -250,8 +373,8 @@ border_width_bottom = 2
 border_color = Color(0.52, 0.3, 0.12, 0.7)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
-corner_radius_bottom_left = 5
 corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="Animation" id="Animation_team_reset"]
 resource_name = "RESET"
@@ -263,47 +386,36 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("Center/PopupAnimationRoot:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
-tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1, 1)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("Center/PopupAnimationRoot:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
-tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Shade:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
-tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
-
-[sub_resource type="Animation" id="Animation_team_open"]
-resource_name = "popup_open"
-length = 0.35
-step = 0.01
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Center/PopupAnimationRoot:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = false
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.35), "transitions": PackedFloat32Array(0.333333, 1), "update": 0, "values": [Vector2(0.75, 0.75), Vector2(1, 1)]}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Center/PopupAnimationRoot:modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = false
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.35), "transitions": PackedFloat32Array(0.333333, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Shade:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = false
-tracks/2/keys = {"times": PackedFloat32Array(0, 0.25), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_team_close"]
 resource_name = "popup_close"
@@ -315,52 +427,113 @@ tracks/0/enabled = true
 tracks/0/path = NodePath("Center/PopupAnimationRoot:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = false
-tracks/0/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat32Array(3, 1), "update": 0, "values": [Vector2(1, 1), Vector2(0.85, 0.85)]}
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(3, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.85, 0.85)]
+}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/path = NodePath("Center/PopupAnimationRoot:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = false
-tracks/1/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat32Array(3, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(3, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/path = NodePath("Shade:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = false
-tracks/2/keys = {"times": PackedFloat32Array(0, 0.2), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_team_open"]
+resource_name = "popup_open"
+length = 0.35
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/PopupAnimationRoot:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(0.333333, 1),
+"update": 0,
+"values": [Vector2(0.75, 0.75), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Center/PopupAnimationRoot:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35),
+"transitions": PackedFloat32Array(0.333333, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shade:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_team"]
-_data = {&"RESET": SubResource("Animation_team_reset"), &"popup_open": SubResource("Animation_team_open"), &"popup_close": SubResource("Animation_team_close")}
+_data = {
+&"RESET": SubResource("Animation_team_reset"),
+&"popup_close": SubResource("Animation_team_close"),
+&"popup_open": SubResource("Animation_team_open")
+}
 
 [node name="Main_menu" type="Control" unique_id=1146348445]
+texture_filter = 1
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-clip_contents = true
 mouse_filter = 2
-texture_filter = 1
 script = ExtResource("1_script")
 
-
-[node name="EnvironmentLayout" type="Control" parent="."]
-layout_mode = 0
+[node name="EnvironmentLayout" type="Control" parent="." unique_id=1447488745]
+anchors_preset = 0
+offset_top = -0.36624146
 offset_right = 1671.0
-offset_bottom = 941.0
+offset_bottom = 940.6338
+scale = Vector2(0.6894075, 0.6894075)
 mouse_filter = 2
 
-[node name="Environment" type="Control" parent="EnvironmentLayout"]
-layout_mode = 0
+[node name="Environment" type="Control" parent="EnvironmentLayout" unique_id=2066343252]
+anchors_preset = 0
 offset_right = 1671.0
 offset_bottom = 941.0
-mouse_filter = 2
 pivot_offset = Vector2(835.5, 470.5)
+mouse_filter = 2
 
-[node name="SkyLayer" type="TextureRect" parent="EnvironmentLayout/Environment"]
+[node name="SkyLayer" type="TextureRect" parent="EnvironmentLayout/Environment" unique_id=1523032303]
 layout_mode = 0
 offset_left = -48.0
 offset_top = -48.0
@@ -369,9 +542,8 @@ offset_bottom = 989.0
 mouse_filter = 2
 texture = ExtResource("sky")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="MoonLayer" type="TextureRect" parent="EnvironmentLayout/Environment"]
+[node name="MoonLayer" type="TextureRect" parent="EnvironmentLayout/Environment" unique_id=863987933]
 layout_mode = 0
 offset_left = 1256.0
 offset_top = 53.0
@@ -380,9 +552,8 @@ offset_bottom = 234.0
 mouse_filter = 2
 texture = ExtResource("moon")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="ForestLayer" type="TextureRect" parent="EnvironmentLayout/Environment"]
+[node name="ForestLayer" type="TextureRect" parent="EnvironmentLayout/Environment" unique_id=848100282]
 layout_mode = 0
 offset_left = -48.0
 offset_top = -48.0
@@ -391,16 +562,15 @@ offset_bottom = 989.0
 mouse_filter = 2
 texture = ExtResource("forest")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="CastleLayer" type="Control" parent="EnvironmentLayout/Environment"]
+[node name="CastleLayer" type="Control" parent="EnvironmentLayout/Environment" unique_id=1524025458]
 visible = false
-layout_mode = 0
+anchors_preset = 0
 offset_right = 1671.0
 offset_bottom = 941.0
 mouse_filter = 2
 
-[node name="CastleArch" type="TextureRect" parent="EnvironmentLayout/Environment/CastleLayer"]
+[node name="CastleArch" type="TextureRect" parent="EnvironmentLayout/Environment/CastleLayer" unique_id=327967513]
 layout_mode = 0
 offset_left = 626.0
 offset_top = 12.0
@@ -409,21 +579,20 @@ offset_bottom = 239.0
 mouse_filter = 2
 texture = ExtResource("arch")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="RoyalBanner" type="TextureRect" parent="EnvironmentLayout/Environment/CastleLayer"]
+[node name="RoyalBanner" type="TextureRect" parent="EnvironmentLayout/Environment/CastleLayer" unique_id=933517210]
 layout_mode = 0
 offset_left = 795.0
 offset_top = 58.0
 offset_right = 877.0
 offset_bottom = 178.0
+pivot_offset = Vector2(41, 0)
 mouse_filter = 2
 texture = ExtResource("banner")
 expand_mode = 1
-stretch_mode = 0
-pivot_offset = Vector2(41, 0)
 
-[node name="FogLayer" type="TextureRect" parent="EnvironmentLayout/Environment"]
+[node name="FogLayer" type="TextureRect" parent="EnvironmentLayout/Environment" unique_id=750063075]
+modulate = Color(1, 1, 1, 0.5)
 layout_mode = 0
 offset_left = -48.0
 offset_top = -48.0
@@ -432,16 +601,14 @@ offset_bottom = 989.0
 mouse_filter = 2
 texture = ExtResource("fog")
 expand_mode = 1
-stretch_mode = 0
-modulate = Color(1, 1, 1, 0.5)
 
-[node name="ForegroundTrees" type="Control" parent="EnvironmentLayout/Environment"]
-layout_mode = 0
+[node name="ForegroundTrees" type="Control" parent="EnvironmentLayout/Environment" unique_id=2060787516]
+anchors_preset = 0
 offset_right = 1671.0
 offset_bottom = 941.0
 mouse_filter = 2
 
-[node name="LeftTree" type="TextureRect" parent="EnvironmentLayout/Environment/ForegroundTrees"]
+[node name="LeftTree" type="TextureRect" parent="EnvironmentLayout/Environment/ForegroundTrees" unique_id=398173209]
 layout_mode = 0
 offset_left = -48.0
 offset_top = -48.0
@@ -450,9 +617,8 @@ offset_bottom = 351.0
 mouse_filter = 2
 texture = ExtResource("left")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="RightTree" type="TextureRect" parent="EnvironmentLayout/Environment/ForegroundTrees"]
+[node name="RightTree" type="TextureRect" parent="EnvironmentLayout/Environment/ForegroundTrees" unique_id=2077166916]
 layout_mode = 0
 offset_left = 1400.0
 offset_top = -48.0
@@ -461,9 +627,8 @@ offset_bottom = 280.0
 mouse_filter = 2
 texture = ExtResource("right")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="StonePlatform" type="TextureRect" parent="EnvironmentLayout/Environment"]
+[node name="StonePlatform" type="TextureRect" parent="EnvironmentLayout/Environment" unique_id=1256757820]
 layout_mode = 0
 offset_left = -48.0
 offset_top = 769.0
@@ -472,22 +637,23 @@ offset_bottom = 989.0
 mouse_filter = 2
 texture = ExtResource("platform")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="MenuUI" type="Control" parent="."]
+[node name="MenuUI" type="Control" parent="." unique_id=1778336627]
 z_index = 2
-layout_mode = 0
+anchors_preset = 0
+offset_left = 0.6503906
+offset_right = 1671.6504
+offset_bottom = 941.0
+scale = Vector2(0.6886291, 0.6886291)
+mouse_filter = 2
+
+[node name="TitleMotion" type="Control" parent="MenuUI" unique_id=1235066432]
+anchors_preset = 0
 offset_right = 1671.0
 offset_bottom = 941.0
 mouse_filter = 2
 
-[node name="TitleMotion" type="Control" parent="MenuUI"]
-layout_mode = 0
-offset_right = 1671.0
-offset_bottom = 941.0
-mouse_filter = 2
-
-[node name="GameLogo" type="TextureRect" parent="MenuUI/TitleMotion"]
+[node name="GameLogo" type="TextureRect" parent="MenuUI/TitleMotion" unique_id=1821416169]
 layout_mode = 0
 offset_left = 376.0
 offset_top = 183.0
@@ -496,9 +662,8 @@ offset_bottom = 368.0
 mouse_filter = 2
 texture = ExtResource("logo")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="GoldenDivider" type="TextureRect" parent="MenuUI/TitleMotion"]
+[node name="GoldenDivider" type="TextureRect" parent="MenuUI/TitleMotion" unique_id=1870266058]
 layout_mode = 0
 offset_left = 476.0
 offset_top = 331.0
@@ -507,9 +672,8 @@ offset_bottom = 387.0
 mouse_filter = 2
 texture = ExtResource("divider")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="ButtonContainer" type="VBoxContainer" parent="MenuUI"]
+[node name="ButtonContainer" type="VBoxContainer" parent="MenuUI" unique_id=1159178279]
 layout_mode = 0
 offset_left = 598.0
 offset_top = 464.0
@@ -518,12 +682,12 @@ offset_bottom = 700.0
 mouse_filter = 2
 theme_override_constants/separation = 29
 
-[node name="PlaySlot" type="Control" parent="MenuUI/ButtonContainer"]
+[node name="PlaySlot" type="Control" parent="MenuUI/ButtonContainer" unique_id=301458685]
 custom_minimum_size = Vector2(476, 104)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="PlayButton" type="TextureButton" parent="MenuUI/ButtonContainer/PlaySlot"]
+[node name="PlayButton" type="TextureButton" parent="MenuUI/ButtonContainer/PlaySlot" unique_id=1670607108]
 custom_minimum_size = Vector2(476, 104)
 layout_mode = 1
 anchors_preset = 15
@@ -536,17 +700,17 @@ focus_neighbor_bottom = NodePath("../../LeaderboardSlot/LeaderboardButton")
 focus_next = NodePath("../../LeaderboardSlot/LeaderboardButton")
 focus_previous = NodePath("../../LeaderboardSlot/LeaderboardButton")
 mouse_default_cursor_shape = 2
+accessibility_name = "Play"
 texture_normal = ExtResource("play")
 ignore_texture_size = true
 stretch_mode = 0
-accessibility_name = "Play"
 
-[node name="LeaderboardSlot" type="Control" parent="MenuUI/ButtonContainer"]
+[node name="LeaderboardSlot" type="Control" parent="MenuUI/ButtonContainer" unique_id=427271491]
 custom_minimum_size = Vector2(476, 103)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="LeaderboardButton" type="TextureButton" parent="MenuUI/ButtonContainer/LeaderboardSlot"]
+[node name="LeaderboardButton" type="TextureButton" parent="MenuUI/ButtonContainer/LeaderboardSlot" unique_id=1937934419]
 custom_minimum_size = Vector2(476, 103)
 layout_mode = 1
 anchors_preset = 15
@@ -559,30 +723,32 @@ focus_neighbor_bottom = NodePath("../../PlaySlot/PlayButton")
 focus_next = NodePath("../../PlaySlot/PlayButton")
 focus_previous = NodePath("../../PlaySlot/PlayButton")
 mouse_default_cursor_shape = 2
+accessibility_name = "Leaderboard"
 texture_normal = ExtResource("leaderboard")
 ignore_texture_size = true
 stretch_mode = 0
-accessibility_name = "Leaderboard"
 
-[node name="AmbientParticles" type="GPUParticles2D" parent="."]
+[node name="AmbientParticles" type="GPUParticles2D" parent="." unique_id=1252525918]
 z_index = 1
-position = Vector2(835.5, 700)
+position = Vector2(576, 482.21902)
+scale = Vector2(0.6894075, 0.6894075)
 emitting = false
 amount = 32
+texture = ExtResource("ember")
 lifetime = 7.0
 preprocess = 5.0
-texture = ExtResource("ember")
-process_material = SubResource("ParticleProcessMaterial_embers")
 visibility_rect = Rect2(-900, -600, 1800, 900)
+process_material = SubResource("ParticleProcessMaterial_embers")
 
-[node name="AmbientParticlesCPU" type="CPUParticles2D" parent="."]
+[node name="AmbientParticlesCPU" type="CPUParticles2D" parent="." unique_id=1055379783]
 z_index = 1
-position = Vector2(835.5, 700)
+position = Vector2(576, 482.21902)
+scale = Vector2(0.6894075, 0.6894075)
 emitting = false
 amount = 32
+texture = ExtResource("ember")
 lifetime = 7.0
 preprocess = 5.0
-texture = ExtResource("ember")
 emission_shape = 3
 emission_rect_extents = Vector2(800, 95)
 direction = Vector2(0, -1)
@@ -594,34 +760,35 @@ scale_amount_min = 0.7
 scale_amount_max = 1.6
 color = Color(1, 0.85, 0.62, 0.65)
 
-[node name="Audio" type="Node" parent="."]
+[node name="Audio" type="Node" parent="." unique_id=1831727261]
 
-
-[node name="Music" type="AudioStreamPlayer" parent="Audio"]
+[node name="Music" type="AudioStreamPlayer" parent="Audio" unique_id=11280975]
 volume_db = -12.0
 
-[node name="Hover" type="AudioStreamPlayer" parent="Audio"]
+[node name="Hover" type="AudioStreamPlayer" parent="Audio" unique_id=286485582]
 volume_db = -6.0
 
-[node name="Click" type="AudioStreamPlayer" parent="Audio"]
+[node name="Click" type="AudioStreamPlayer" parent="Audio" unique_id=696815753]
 volume_db = -6.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {&"": SubResource("AnimationLibrary_menu")}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1866308004]
+libraries/ = SubResource("AnimationLibrary_menu")
 
-[node name="OptionsButton" type="Button" parent="."]
+[node name="OptionsButton" type="Button" parent="." unique_id=2064015020]
 visible = false
 z_index = 3
 layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -124.0
 offset_top = 12.0
 offset_right = -12.0
 offset_bottom = 48.0
+grow_horizontal = 0
 text = "Options"
 
-[node name="Modal" type="Control" parent="."]
+[node name="Modal" type="Control" parent="." unique_id=1724233376]
 visible = false
 z_index = 5
 layout_mode = 1
@@ -630,58 +797,62 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 
-[node name="Shade" type="ColorRect" parent="Modal"]
+[node name="Shade" type="ColorRect" parent="Modal" unique_id=405935056]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0.02, 0.015, 0.04, 0.72)
 
-[node name="Center" type="CenterContainer" parent="Modal"]
+[node name="Center" type="CenterContainer" parent="Modal" unique_id=1161673676]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="Options" type="PanelContainer" parent="Modal/Center"]
+[node name="Options" type="PanelContainer" parent="Modal/Center" unique_id=244528683]
 custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal")
 
-[node name="Margin" type="MarginContainer" parent="Modal/Center/Options"]
+[node name="Margin" type="MarginContainer" parent="Modal/Center/Options" unique_id=525666078]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="Content" type="VBoxContainer" parent="Modal/Center/Options/Margin"]
+[node name="Content" type="VBoxContainer" parent="Modal/Center/Options/Margin" unique_id=1984004691]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Label" type="Label" parent="Modal/Center/Options/Margin/Content"]
+[node name="Label" type="Label" parent="Modal/Center/Options/Margin/Content" unique_id=1221730870]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.83, 0.56, 1)
 theme_override_font_sizes/font_size = 28
 text = "Options"
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="Modal/Center/Options/Margin/Content"]
+[node name="Message" type="Label" parent="Modal/Center/Options/Margin/Content" unique_id=622716504]
 layout_mode = 2
 text = "No settings are configured yet."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Button" type="Button" parent="Modal/Center/Options/Margin/Content"]
+[node name="Button" type="Button" parent="Modal/Center/Options/Margin/Content" unique_id=1868581783]
 custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 text = "Back"
 
-[node name="IntroBlack" type="ColorRect" parent="."]
+[node name="IntroBlack" type="ColorRect" parent="." unique_id=370800923]
+modulate = Color(1, 1, 1, 0)
 z_index = 100
 layout_mode = 1
 anchors_preset = 15
@@ -691,57 +862,51 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-modulate = Color(1, 1, 1, 0)
 
-[node name="TeamNameModal" type="Control" parent="."]
+[node name="TeamNameModal" type="Control" parent="." unique_id=1271708076]
 visible = false
 z_index = 8
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
-texture_filter = 1
 
-[node name="Shade" type="ColorRect" parent="TeamNameModal"]
+[node name="Shade" type="ColorRect" parent="TeamNameModal" unique_id=8761179]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-mouse_filter = 0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.025, 0.012, 0.055, 0.55)
 
-[node name="Center" type="Control" parent="TeamNameModal"]
-layout_mode = 0
-offset_left = 312.5
-offset_top = 167.5
-offset_right = 1358.5
-offset_bottom = 773.5
+[node name="Center" type="Control" parent="TeamNameModal" unique_id=707253341]
+anchors_preset = 0
+offset_left = 215.84698
+offset_top = 115.34538
+offset_right = 1261.8469
+offset_bottom = 721.3454
+scale = Vector2(0.6886291, 0.6886291)
 mouse_filter = 2
 
-[node name="PopupAnimationRoot" type="Control" parent="TeamNameModal/Center"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
+[node name="PopupAnimationRoot" type="Control" parent="TeamNameModal/Center" unique_id=555430004]
+anchors_preset = 0
 offset_right = 1046.0
 offset_bottom = 606.0
-mouse_filter = 0
 pivot_offset = Vector2(523, 303)
 
-[node name="PanelBackground" type="TextureRect" parent="TeamNameModal/Center/PopupAnimationRoot"]
+[node name="PanelBackground" type="TextureRect" parent="TeamNameModal/Center/PopupAnimationRoot" unique_id=335638957]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
 offset_right = 1046.0
 offset_bottom = 606.0
 mouse_filter = 2
 texture = ExtResource("team_0")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="TextboxBackground" type="TextureRect" parent="TeamNameModal/Center/PopupAnimationRoot"]
+[node name="TextboxBackground" type="TextureRect" parent="TeamNameModal/Center/PopupAnimationRoot" unique_id=812096428]
 layout_mode = 0
 offset_left = 118.0
 offset_top = 248.0
@@ -750,19 +915,24 @@ offset_bottom = 364.0
 mouse_filter = 2
 texture = ExtResource("team_1")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="TeamNameInput" type="LineEdit" parent="TeamNameModal/Center/PopupAnimationRoot"]
+[node name="TeamNameInput" type="LineEdit" parent="TeamNameModal/Center/PopupAnimationRoot" unique_id=555501611]
 layout_mode = 0
 offset_left = 147.0
 offset_top = 265.0
 offset_right = 902.0
 offset_bottom = 347.0
+focus_neighbor_left = NodePath("../ConfirmPlayButton")
+focus_neighbor_top = NodePath("../ConfirmPlayButton")
+focus_neighbor_right = NodePath("../ConfirmPlayButton")
+focus_neighbor_bottom = NodePath("../ConfirmPlayButton")
+focus_next = NodePath("../ConfirmPlayButton")
+focus_previous = NodePath("../ConfirmPlayButton")
 theme_override_colors/font_color = Color(0.22, 0.12, 0.19, 1)
-theme_override_colors/font_placeholder_color = Color(0.36, 0.24, 0.30, 0.82)
 theme_override_colors/font_selected_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/selection_color = Color(0.34, 0.2, 0.4, 0.85)
+theme_override_colors/font_placeholder_color = Color(0.36, 0.24, 0.3, 0.82)
 theme_override_colors/caret_color = Color(0.22, 0.12, 0.19, 1)
+theme_override_colors/selection_color = Color(0.34, 0.2, 0.4, 0.85)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxEmpty_team_input")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_team_input")
@@ -770,67 +940,57 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_team_focus")
 placeholder_text = "Enter team name..."
 alignment = 1
 max_length = 20
-caret_blink = true
 editable = false
-focus_neighbor_left = NodePath("../ConfirmPlayButton")
-focus_neighbor_right = NodePath("../ConfirmPlayButton")
-focus_neighbor_top = NodePath("../ConfirmPlayButton")
-focus_neighbor_bottom = NodePath("../ConfirmPlayButton")
-focus_next = NodePath("../ConfirmPlayButton")
-focus_previous = NodePath("../ConfirmPlayButton")
+caret_blink = true
 
-[node name="ConfirmPlayButton" type="TextureButton" parent="TeamNameModal/Center/PopupAnimationRoot"]
+[node name="ConfirmPlayButton" type="TextureButton" parent="TeamNameModal/Center/PopupAnimationRoot" unique_id=53106916]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 242.0
 offset_top = 394.0
 offset_right = 807.0
 offset_bottom = 537.0
-disabled = true
-ignore_texture_size = true
-stretch_mode = 0
-texture_normal = ExtResource("team_2")
-texture_hover = ExtResource("team_3")
-texture_pressed = ExtResource("team_4")
-texture_disabled = ExtResource("team_5")
-self_modulate = Color(1, 1, 1, 0)
 focus_neighbor_left = NodePath("../TeamNameInput")
-focus_neighbor_right = NodePath("../TeamNameInput")
 focus_neighbor_top = NodePath("../TeamNameInput")
+focus_neighbor_right = NodePath("../TeamNameInput")
 focus_neighbor_bottom = NodePath("../TeamNameInput")
 focus_next = NodePath("../TeamNameInput")
 focus_previous = NodePath("../TeamNameInput")
-
-[node name="ButtonVisual" type="TextureRect" parent="TeamNameModal/Center/PopupAnimationRoot/ConfirmPlayButton"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 565.0
-offset_bottom = 143.0
-mouse_filter = 2
-pivot_offset = Vector2(282.5, 71.5)
-texture = ExtResource("team_5")
-expand_mode = 1
+disabled = true
+texture_normal = ExtResource("team_2")
+texture_pressed = ExtResource("team_4")
+texture_hover = ExtResource("team_3")
+texture_disabled = ExtResource("team_5")
+ignore_texture_size = true
 stretch_mode = 0
 
-[node name="ValidationMessage" type="Label" parent="TeamNameModal/Center/PopupAnimationRoot"]
+[node name="ButtonVisual" type="TextureRect" parent="TeamNameModal/Center/PopupAnimationRoot/ConfirmPlayButton" unique_id=416903040]
+layout_mode = 0
+offset_right = 565.0
+offset_bottom = 143.0
+pivot_offset = Vector2(282.5, 71.5)
+mouse_filter = 2
+texture = ExtResource("team_5")
+expand_mode = 1
+
+[node name="ValidationMessage" type="Label" parent="TeamNameModal/Center/PopupAnimationRoot" unique_id=1099661931]
 layout_mode = 0
 offset_left = 93.0
 offset_top = 363.0
 offset_right = 953.0
 offset_bottom = 393.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.81, 0.63, 1)
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="PopupAnimationPlayer" type="AnimationPlayer" parent="TeamNameModal"]
-libraries = {&"": SubResource("AnimationLibrary_team")}
+[node name="PopupAnimationPlayer" type="AnimationPlayer" parent="TeamNameModal" unique_id=1767543786]
+libraries/ = SubResource("AnimationLibrary_team")
 
 [connection signal="pressed" from="MenuUI/ButtonContainer/PlaySlot/PlayButton" to="." method="_on_texture_button_pressed"]
 [connection signal="pressed" from="MenuUI/ButtonContainer/LeaderboardSlot/LeaderboardButton" to="." method="_on_leaderboard_pressed"]
+[connection signal="finished" from="Audio/Music" to="." method="_on_music_finished"]
 [connection signal="pressed" from="OptionsButton" to="." method="_on_texture_button_options_pressed"]
 [connection signal="pressed" from="Modal/Center/Options/Margin/Content/Button" to="." method="_on_options_exit_pressed"]
-[connection signal="finished" from="Audio/Music" to="." method="_on_music_finished"]
 [connection signal="gui_input" from="TeamNameModal/Shade" to="." method="_on_team_shade_gui_input"]

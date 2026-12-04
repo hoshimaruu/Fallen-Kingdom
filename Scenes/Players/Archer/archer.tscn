@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://xe2yofc5ye2g" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Archer/Archer/Archer_Idle.png" id="8_8aqkn"]
 [ext_resource type="Texture2D" uid="uid://b08q72nm1d04a" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Archer/Archer/Archer_Walk.png" id="9_hre52"]
 
+[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c85w"]
 atlas = ExtResource("4_xbi4j")
 region = Rect2(0, 0, 100, 100)
@@ -362,3 +364,12 @@ frame_progress = 0.117101744
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2132816217]
 shape = SubResource("CircleShape2D_raoxb")
+
+[node name="HealthBarAnchor" type="Marker2D" parent="."]
+position = Vector2(0, -21)
+
+[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
+variant = 0
+character_name = "Vaelis"
+world_scale = 0.75
+
