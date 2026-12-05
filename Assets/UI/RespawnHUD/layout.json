@@ -1,0 +1,52 @@
+{
+  "reference_viewport": [
+    1152,
+    648
+  ],
+  "anchor": "top_center_below_stage_plaque",
+  "group_top_y": 56,
+  "slot_size": [
+    56,
+    56
+  ],
+  "slot_spacing": 4,
+  "portrait_size": [
+    32,
+    32
+  ],
+  "countdown_badge_size": [
+    32,
+    21
+  ],
+  "countdown_font_size": 16,
+  "countdown_badge_bottom_overhang": 3,
+  "order": [
+    "aurelian",
+    "vaelis",
+    "elarith",
+    "sera"
+  ],
+  "map_1": [
+    "aurelian",
+    "vaelis"
+  ],
+  "map_2_before_recruitment": [
+    "aurelian",
+    "vaelis"
+  ],
+  "map_2_after_recruitment": [
+    "aurelian",
+    "vaelis",
+    "elarith",
+    "sera"
+  ],
+  "map_3": [
+    "aurelian",
+    "vaelis",
+    "elarith",
+    "sera"
+  ],
+  "texture_filter": "nearest",
+  "progress_direction": "clockwise from top, remaining fraction decreases",
+  "note": "Suggested display values; use actual stage plaque bottom plus 4px if the plaque position changes."
+}

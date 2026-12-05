@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/HUD/respawn_roster.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/HUD/RespawnSlot.tscn" id="2"]
+
+[node name="RespawnRoster" type="Control"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 60.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PortraitContainer" type="HBoxContainer" parent="Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="KnightSlot" type="Control" parent="Center/PortraitContainer"]
+custom_minimum_size = Vector2(56, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot" parent="Center/PortraitContainer/KnightSlot" instance=ExtResource("2")]
+layout_mode = 0
+
+[node name="ArcherSlot" type="Control" parent="Center/PortraitContainer"]
+custom_minimum_size = Vector2(56, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot" parent="Center/PortraitContainer/ArcherSlot" instance=ExtResource("2")]
+layout_mode = 0
+
+[node name="MageSlot" type="Control" parent="Center/PortraitContainer"]
+custom_minimum_size = Vector2(56, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot" parent="Center/PortraitContainer/MageSlot" instance=ExtResource("2")]
+layout_mode = 0
+
+[node name="HealerSlot" type="Control" parent="Center/PortraitContainer"]
+custom_minimum_size = Vector2(56, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Slot" parent="Center/PortraitContainer/HealerSlot" instance=ExtResource("2")]
+layout_mode = 0

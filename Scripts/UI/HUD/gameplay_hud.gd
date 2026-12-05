@@ -2,6 +2,7 @@ extends CanvasLayer
 ## One map-local HUD. Transitions are presentation only; stage controllers own gameplay.
 signal hud_transition_finished(hud_visible: bool)
 const PlayerPanel = preload("res://Scripts/UI/HUD/player_hud.gd")
+const RespawnRoster = preload("res://Scripts/UI/HUD/respawn_roster.gd")
 const PixelFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font.gd")
 const MAPS := ["res://Scenes/Map_1/Map_1.tscn", "res://Scenes/Map_2/map_2.tscn", "res://Scenes/Map_3/Map_3.tscn"]
 @export_range(0.5, 1.3, 0.05) var hud_scale: float = 1.0
@@ -25,6 +26,7 @@ const MAPS := ["res://Scenes/Map_1/Map_1.tscn", "res://Scenes/Map_2/map_2.tscn",
 @onready var bottom: Control = $Screen/Bottom
 @onready var stage_plaque: TextureRect = $Screen/StagePlaque
 @onready var stage_label: Label = $Screen/StagePlaque/StageLabel
+@onready var respawn_roster: RespawnRoster = $Screen/RespawnRoster
 @onready var gear: TextureButton = $Screen/SettingsButton
 @onready var panels: Array[PlayerPanel] = [$Screen/Bottom/Player1 as PlayerPanel, $Screen/Bottom/Player2 as PlayerPanel]
 var _keycap_font: Font
@@ -83,6 +85,8 @@ func _create_keycap_font() -> Font:
 	return bitmap
 
 func _apply_font(node: Node) -> void:
+	if node == respawn_roster:
+		return
 	if node is Label:
 		var label: Label = node as Label
 		var selected_font: Font = _keycap_font if label.name == "Key" else hud_font
@@ -128,6 +132,8 @@ func _resize() -> void:
 	gear.scale = Vector2.ONE * ratio * 0.50
 	gear.position = Vector2(vp.x - 98.0 * ratio * 0.50 - settings_button_position.x * ratio, settings_button_position.y * ratio)
 
+	respawn_roster.scale = Vector2.ONE * ratio
+	respawn_roster.size = Vector2(vp.x / maxf(ratio, 0.01), 60.0 * float(respawn_roster.portrait_size) / 56.0)
 	_apply_slide_positions()
 
 # Animate offsets from the latest layout, never from a previous tween's end.
@@ -135,6 +141,8 @@ func _resize() -> void:
 func _apply_slide_positions() -> void:
 	bottom.position = _bottom_rest + Vector2(0, _bottom_slide * _viewport_ratio)
 	stage_plaque.position = _stage_rest + Vector2(0, _stage_slide * _viewport_ratio)
+	var plaque_size: Vector2 = stage_plaque.size * stage_plaque.scale
+	respawn_roster.position = (stage_plaque.position + Vector2(plaque_size.x * 0.5 - respawn_roster.size.x * respawn_roster.scale.x * 0.5, plaque_size.y) + respawn_roster.roster_offset * _viewport_ratio).round()
 
 func _set_bottom_slide(value: float) -> void:
 	_bottom_slide = value
@@ -204,6 +212,7 @@ func _snap_transition(entering: bool) -> void:
 	royal_border.modulate.a = alpha
 	bottom.modulate.a = alpha
 	stage_plaque.modulate.a = alpha
+	respawn_roster.modulate.a = alpha
 	gear.modulate.a = alpha
 	_set_bottom_slide(0.0 if entering else bottom_slide_distance)
 	_set_stage_slide(0.0 if entering else -stage_slide_distance)
@@ -249,6 +258,7 @@ func _start_transition(entering: bool) -> void:
 	_motion.tween_property(bottom, "modulate:a", alpha, bottom_time)
 	_motion.tween_method(_set_stage_slide, _stage_slide, 0.0 if entering else -stage_slide_distance, stage_time)
 	_motion.tween_property(stage_plaque, "modulate:a", alpha, stage_time)
+	_motion.tween_property(respawn_roster, "modulate:a", alpha, stage_time)
 	_motion.tween_property(gear, "modulate:a", alpha, gear_time)
 	_motion.finished.connect(_finish_transition.bind(entering, ticket), CONNECT_ONE_SHOT)
 
@@ -283,6 +293,7 @@ func _refresh(map: Node) -> void:
 		var id: int = int(player.get("player_id"))
 		if id in [1, 2]:
 			current[id] = player
+	respawn_roster.refresh(map, current)
 	var switcher: CharacterSwitcher = map.get_node_or_null("Functions/CharacterSwitcher") as CharacterSwitcher
 	var can_switch: bool = switcher != null and switcher.has_method("can_story_switch") and switcher.can_story_switch()
 	for index in range(2):

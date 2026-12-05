@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://bs73h086gflfg"]
+
+[ext_resource type="Script" uid="uid://dvo54xp0hb66t" path="res://Scripts/UI/HUD/respawn_slot.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dsr6x8qs588gd" path="res://Assets/UI/RespawnHUD/Frames/countdown_badge.png" id="badge"]
+[ext_resource type="Texture2D" uid="uid://cpv6l20sg6qpg" path="res://Assets/UI/RespawnHUD/Frames/portrait_background.png" id="bg"]
+[ext_resource type="Texture2D" uid="uid://rfm26kil57ql" path="res://Assets/UI/RespawnHUD/Frames/connector.png" id="connector"]
+[ext_resource type="Texture2D" uid="uid://d4ayfn5v6id35" path="res://Assets/UI/RespawnHUD/Overlays/portrait_dim.png" id="dim"]
+[ext_resource type="Texture2D" uid="uid://cj0y07md4qokf" path="res://Assets/UI/RespawnHUD/Frames/endcap.png" id="endcap"]
+[ext_resource type="Texture2D" uid="uid://dh4sntydxydct" path="res://Assets/UI/RespawnHUD/Overlays/respawn_ring_fill.png" id="fill"]
+[ext_resource type="Texture2D" uid="uid://bs52f237eyx2k" path="res://Assets/UI/RespawnHUD/Frames/portrait_ring.png" id="ring"]
+[ext_resource type="Texture2D" uid="uid://cnv56aq2fs7y4" path="res://Assets/UI/RespawnHUD/Overlays/respawn_ring_track.png" id="track"]
+
+[node name="RespawnSlot" type="Control" unique_id=1228656107]
+texture_filter = 1
+custom_minimum_size = Vector2(56, 60)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 56.0
+offset_bottom = 60.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Connector" type="TextureRect" parent="." unique_id=1104482677]
+visible = false
+layout_mode = 0
+offset_left = 46.0
+offset_top = 22.0
+offset_right = 64.0
+offset_bottom = 33.0
+mouse_filter = 2
+texture = ExtResource("connector")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LeftEndcap" type="TextureRect" parent="." unique_id=2067314420]
+visible = false
+layout_mode = 0
+offset_left = -5.0
+offset_top = 21.0
+offset_right = 7.0
+offset_bottom = 35.0
+mouse_filter = 2
+texture = ExtResource("endcap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightEndcap" type="TextureRect" parent="." unique_id=1688395342]
+visible = false
+layout_mode = 0
+offset_left = 49.0
+offset_top = 21.0
+offset_right = 61.0
+offset_bottom = 35.0
+mouse_filter = 2
+texture = ExtResource("endcap")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Background" type="TextureRect" parent="." unique_id=1792147342]
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Head" type="TextureRect" parent="." unique_id=425118128]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 44.0
+offset_bottom = 44.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dim" type="TextureRect" parent="." unique_id=152982326]
+visible = false
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("dim")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ring" type="TextureRect" parent="." unique_id=1168888064]
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("ring")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RadialTrack" type="TextureRect" parent="." unique_id=814210273]
+visible = false
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+mouse_filter = 2
+texture = ExtResource("track")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Radial" type="TextureProgressBar" parent="." unique_id=84337943]
+visible = false
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 96.0
+scale = Vector2(0.5833333, 0.5833333)
+mouse_filter = 2
+step = 0.0
+fill_mode = 4
+texture_progress = ExtResource("fill")
+
+[node name="Badge" type="TextureRect" parent="." unique_id=1999217241]
+visible = false
+layout_mode = 0
+offset_left = 12.0
+offset_top = 38.0
+offset_right = 44.0
+offset_bottom = 59.0
+mouse_filter = 2
+texture = ExtResource("badge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Countdown" type="Label" parent="Badge" unique_id=784849507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_shadow_color = Color(0.08, 0.05, 0.1, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1

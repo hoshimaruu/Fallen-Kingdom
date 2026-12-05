@@ -86,6 +86,9 @@ var controlled: bool = true
 var health: int = 100
 
 var dead: bool = false
+# Read-only HUD observation of the original respawn timer.
+var _hud_respawn_timer: SceneTreeTimer
+var _hud_respawn_duration: float = 0.0
 var hurt: bool = false
 var hurt_id: int = 0
 var attacking: bool = false
@@ -842,6 +845,7 @@ func stagger(duration: float = 0.0) -> void:
 func die() -> void:
 	if dead:
 		return
+	_hud_respawn_timer = null
 
 	attack_id += 1
 	hurt_id += 1
@@ -864,7 +868,12 @@ func die() -> void:
 	if not is_inside_tree():
 		return
 
-	await get_tree().create_timer(respawn_time).timeout
+	var respawn_timer: SceneTreeTimer = get_tree().create_timer(respawn_time)
+	_hud_respawn_timer = respawn_timer
+	_hud_respawn_duration = respawn_time
+	await respawn_timer.timeout
+	if _hud_respawn_timer == respawn_timer:
+		_hud_respawn_timer = null
 
 	if not is_inside_tree():
 		return
@@ -873,6 +882,7 @@ func die() -> void:
 
 
 func respawn() -> void:
+	_hud_respawn_timer = null
 	health = max_health
 	_update_healthbar()
 	hurt_id += 1
@@ -893,3 +903,8 @@ func respawn() -> void:
 		animated_sprite.play(idle_animation)
 
 	print("HEALER RESPAWNED | PLAYER ID: ", player_id, " | HP: ", health)
+
+
+func get_respawn_hud_status() -> Dictionary:
+	var counting: bool = dead and not false and _hud_respawn_timer != null and _hud_respawn_timer.time_left > 0.0
+	return {"dead": dead, "counting": counting, "remaining": _hud_respawn_timer.time_left if counting else 0.0, "duration": _hud_respawn_duration if counting else 0.0}

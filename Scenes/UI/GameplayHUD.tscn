@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/HUD/gameplay_hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/HUD/PlayerHUD.tscn" id="2_hud"]
@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://Assets/UI/GameplayHUD/Controls/settings_pressed.png" id="7_hud"]
 
 [ext_resource type="Texture2D" path="res://Assets/UI/GameplayHUD/Frames/Fallen_Kingdom_Royal_Border_1152x648.png" id="8_royal_border"]
+
+[ext_resource type="PackedScene" path="res://Scenes/UI/HUD/RespawnRoster.tscn" id="9_respawn_roster"]
 
 [node name="GameplayHUD" type="CanvasLayer"]
 process_mode = 3
@@ -108,3 +110,8 @@ texture_normal = ExtResource("5_hud")
 texture_hover = ExtResource("6_hud")
 texture_pressed = ExtResource("7_hud")
 tooltip_text = "Pause"
+
+[node name="RespawnRoster" parent="Screen" instance=ExtResource("9_respawn_roster")]
+layout_mode = 0
+offset_top = 65.0
+offset_bottom = 125.0

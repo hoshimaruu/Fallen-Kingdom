@@ -53,6 +53,12 @@ var player_id: int = 0
 var controlled: bool = true
 var health: int
 var dead: bool = false
+# Read-only HUD observation of the original respawn timer.
+var _hud_respawn_timer: SceneTreeTimer
+var _hud_respawn_duration: float = 0.0
+# A Map 1 boss wipe can hold automatic respawn until the retry is accepted.
+var _retry_respawn_held: bool = false
+var _death_ticket: int = 0
 var hurt: bool = false
 var hurt_id: int = 0
 var attacking: bool = false
@@ -515,8 +521,11 @@ func stagger(duration: float = 0.0) -> void:
 func die() -> void:
 	if dead:
 		return
+	_hud_respawn_timer = null
 
 	dead = true
+	_death_ticket += 1
+	var death_ticket: int = _death_ticket
 	hurt = false
 	hurt_id += 1
 	_clear_combat_state()
@@ -526,17 +535,39 @@ func die() -> void:
 
 	print("KNIGHT DIED")
 	died.emit(self)
-
-	await animated_sprite.animation_finished
-	await get_tree().create_timer(respawn_time).timeout
-
-	if not is_inside_tree():
+	if _retry_respawn_held or death_ticket != _death_ticket:
 		return
 
+	await animated_sprite.animation_finished
+	if not is_inside_tree() or _retry_respawn_held or death_ticket != _death_ticket:
+		return
+	var respawn_timer: SceneTreeTimer = get_tree().create_timer(respawn_time)
+	_hud_respawn_timer = respawn_timer
+	_hud_respawn_duration = respawn_time
+	await respawn_timer.timeout
+	if _hud_respawn_timer == respawn_timer:
+		_hud_respawn_timer = null
+	if not is_inside_tree() or _retry_respawn_held or death_ticket != _death_ticket:
+		return
+	respawn()
+
+
+func hold_respawn_for_stage_retry() -> void:
+	_hud_respawn_timer = null
+	_retry_respawn_held = true
+	_death_ticket += 1
+
+
+func respawn_after_stage_retry() -> void:
+	_death_ticket += 1
+	_retry_respawn_held = false
 	respawn()
 
 
 func respawn() -> void:
+	_hud_respawn_timer = null
+	if _retry_respawn_held:
+		return
 	health = max_health
 	_update_healthbar()
 	dead = false
@@ -552,3 +583,8 @@ func respawn() -> void:
 	animated_sprite.play("idle")
 
 	print("KNIGHT RESPAWNED | PLAYER ID: ", player_id, " | HP: ", health)
+
+
+func get_respawn_hud_status() -> Dictionary:
+	var counting: bool = dead and not _retry_respawn_held and _hud_respawn_timer != null and _hud_respawn_timer.time_left > 0.0
+	return {"dead": dead, "counting": counting, "remaining": _hud_respawn_timer.time_left if counting else 0.0, "duration": _hud_respawn_duration if counting else 0.0}

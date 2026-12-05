@@ -1,0 +1,100 @@
+{
+  "modified_existing": [
+    "Scenes/UI/fade.gd",
+    "Scripts/Levels/stage_functions.gd",
+    "Scripts/Levels/Map_2/recruitment_stage.gd"
+  ],
+  "new_files": [
+    "Assets/UI/LoadingScreen/Frames/idle_00.png",
+    "Assets/UI/LoadingScreen/Frames/idle_01.png",
+    "Assets/UI/LoadingScreen/Frames/idle_02.png",
+    "Assets/UI/LoadingScreen/Frames/idle_03.png",
+    "Assets/UI/LoadingScreen/Frames/idle_04.png",
+    "Assets/UI/LoadingScreen/Frames/idle_05.png",
+    "Assets/UI/LoadingScreen/cobblestone_background.png",
+    "Assets/UI/LoadingScreen/diamond_active.png",
+    "Assets/UI/LoadingScreen/diamond_inactive.png",
+    "Assets/UI/LoadingScreen/knight_idle.png",
+    "Assets/UI/LoadingScreen/knight_idle_compact.png",
+    "Assets/UI/LoadingScreen/knight_idle_frames.tres",
+    "Assets/UI/LoadingScreen/layout.json",
+    "Scenes/UI/LoadingScreen.tscn",
+    "Scripts/UI/loading_screen.gd"
+  ],
+  "baseline": "Fallen-Kingdom(6).rar, plus the later gate no-text patch checked separately (not overwritten)",
+  "runtime_verified": false,
+  "files": [
+    {
+      "path": "Assets/UI/LoadingScreen/Frames/idle_00.png",
+      "sha256": "3660294e6c0ec24ee6465194919a922bdeec68eb78a1421e6e0af74b431cee75"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/Frames/idle_01.png",
+      "sha256": "3660294e6c0ec24ee6465194919a922bdeec68eb78a1421e6e0af74b431cee75"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/Frames/idle_02.png",
+      "sha256": "baf86445077c65c72d7dfac28d0330c98f951626a881d70283ef2ea697f47853"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/Frames/idle_03.png",
+      "sha256": "baf86445077c65c72d7dfac28d0330c98f951626a881d70283ef2ea697f47853"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/Frames/idle_04.png",
+      "sha256": "5ad3306f2c5a09da29af7bec25d8d2020aa7ea5fb4ffd741856b304a27c422b3"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/Frames/idle_05.png",
+      "sha256": "5ad3306f2c5a09da29af7bec25d8d2020aa7ea5fb4ffd741856b304a27c422b3"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/cobblestone_background.png",
+      "sha256": "4992fb19f315ee11c8c0437ed857e2b59ca104c6178692d97c064e5d708267da"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/diamond_active.png",
+      "sha256": "cb420e2e91f5002b484b26483b16d13c0b4397aeab84a7163d2947024564cd9d"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/diamond_inactive.png",
+      "sha256": "34a998732ff0783725317c0f3228a4ff274d02ed433caa45bd00bb30416bdb69"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/knight_idle.png",
+      "sha256": "bce5389afe32d77660b0809cc19a3545829fe42e17cd48525fb8c96626b16628"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/knight_idle_compact.png",
+      "sha256": "923393d8704c7c7bab3d9e63a62e5d2e7c2adaf6744ac793e36b63fa1952cbf8"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/knight_idle_frames.tres",
+      "sha256": "8aa35500257afecdc55e5edb93b38eb6d8d5c5e444d6b8fb358f6ea3e0518257"
+    },
+    {
+      "path": "Assets/UI/LoadingScreen/layout.json",
+      "sha256": "7c08a5234a1055a8f71b648e53e68167e6bcc3bb7238925b49a5948deefc942e"
+    },
+    {
+      "path": "Scenes/UI/LoadingScreen.tscn",
+      "sha256": "0796ed628d63aab5b762cf80bb9508eed788a8fc3cefb7a2379b381a45427442"
+    },
+    {
+      "path": "Scenes/UI/fade.gd",
+      "sha256": "38051e2453f2f62969d9dd9535a04340171ed6e31f7f7590c50038468aee2c77"
+    },
+    {
+      "path": "Scripts/Levels/Map_2/recruitment_stage.gd",
+      "sha256": "acf1de3d57d760e245155852323749fcf5b9239d5a537116631f904ab743234a"
+    },
+    {
+      "path": "Scripts/Levels/stage_functions.gd",
+      "sha256": "39271fc3b0da0bcdbe9c20c1e43ed13bd00dee51771da9999de4de9c88dfcc15"
+    },
+    {
+      "path": "Scripts/UI/loading_screen.gd",
+      "sha256": "7711d5b0646bf23db3c52c747a88c441fdd9a32d11d8bad507aed09778343ce3"
+    }
+  ]
+}

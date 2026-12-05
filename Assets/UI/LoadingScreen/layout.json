@@ -1,0 +1,51 @@
+{
+  "viewport": [
+    1152,
+    648
+  ],
+  "background": "cobblestone_background.png",
+  "knight": {
+    "sheet": "knight_idle.png",
+    "frame_size": [
+      100,
+      100
+    ],
+    "frames": 6,
+    "fps": 10,
+    "loop": true,
+    "compact_sheet": "knight_idle_compact.png",
+    "compact_frame_size": [
+      32,
+      24
+    ],
+    "compact_scale": 4,
+    "compact_center": [
+      576,
+      283
+    ]
+  },
+  "label": {
+    "text": "LOADING",
+    "center": [
+      576,
+      364
+    ],
+    "suggested_font_size": 32,
+    "font_source": "res://Scripts/UI/Dialogue/dialogue_pixel_font.gd",
+    "color": "#FFF1D7"
+  },
+  "diamonds": {
+    "count": 5,
+    "center": [
+      576,
+      413
+    ],
+    "display_size": [
+      24,
+      24
+    ],
+    "spacing": 8,
+    "active": "diamond_active.png",
+    "inactive": "diamond_inactive.png"
+  }
+}

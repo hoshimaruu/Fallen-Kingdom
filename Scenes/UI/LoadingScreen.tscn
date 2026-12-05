@@ -1,0 +1,145 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/loading_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/UI/LoadingScreen/cobblestone_background.png" id="2"]
+[ext_resource type="SpriteFrames" path="res://Assets/UI/LoadingScreen/knight_idle_frames.tres" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/UI/LoadingScreen/diamond_inactive.png" id="4"]
+
+[node name="LoadingScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+script = ExtResource("1")
+
+[node name="LoadingRoot" type="Control" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Background" type="TextureRect" parent="LoadingRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Content" type="Control" parent="LoadingRoot"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="KnightIdle" type="AnimatedSprite2D" parent="LoadingRoot/Content"]
+position = Vector2(560, 293)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("3")
+animation = &"idle"
+
+[node name="LoadingLabel" type="Label" parent="LoadingRoot/Content"]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 340.0
+offset_right = 776.0
+offset_bottom = 388.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.945, 0.843, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.07, 0.106, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 32
+text = "LOADING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressIndicators" type="HBoxContainer" parent="LoadingRoot/Content"]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 401.0
+offset_right = 652.0
+offset_bottom = 425.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Diamond1" type="TextureRect" parent="LoadingRoot/Content/ProgressIndicators"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Diamond2" type="TextureRect" parent="LoadingRoot/Content/ProgressIndicators"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Diamond3" type="TextureRect" parent="LoadingRoot/Content/ProgressIndicators"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Diamond4" type="TextureRect" parent="LoadingRoot/Content/ProgressIndicators"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Diamond5" type="TextureRect" parent="LoadingRoot/Content/ProgressIndicators"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Recovery" type="Control" parent="LoadingRoot/Content"]
+visible = false
+layout_mode = 0
+offset_left = 316.0
+offset_top = 336.0
+offset_right = 836.0
+offset_bottom = 484.0
+mouse_filter = 2
+
+[node name="Message" type="Label" parent="LoadingRoot/Content/Recovery"]
+layout_mode = 0
+offset_right = 520.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 32
+text = "LOAD FAILED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry" type="Button" parent="LoadingRoot/Content/Recovery"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 66.0
+offset_right = 236.0
+offset_bottom = 116.0
+text = "RETRY"
+
+[node name="Menu" type="Button" parent="LoadingRoot/Content/Recovery"]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 66.0
+offset_right = 494.0
+offset_bottom = 116.0
+text = "MAIN MENU"

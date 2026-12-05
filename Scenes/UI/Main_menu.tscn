@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o6os317elb0n"]
 
-[ext_resource type="Script" uid="uid://nt0485puds4m" path="res://UI/main_menu.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://nt0485puds4m" path="res://Scripts/UI/Main_Menu/main_menu.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bekqv5l5pdlq6" path="res://Assets/UI/Main_Menu/Environment/castle_arch.png" id="arch"]
 [ext_resource type="Texture2D" uid="uid://bgffw6x1qgbdu" path="res://Assets/UI/Main_Menu/Environment/royal_banner.png" id="banner"]
 [ext_resource type="Texture2D" uid="uid://bi3bxqqxqk0dt" path="res://Assets/UI/Main_Menu/Title/divider.png" id="divider"]
@@ -517,6 +517,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
+gameplay_destination_scene = "res://Scenes/Map_1/Map_1.tscn"
 
 [node name="EnvironmentLayout" type="Control" parent="." unique_id=1447488745]
 anchors_preset = 0

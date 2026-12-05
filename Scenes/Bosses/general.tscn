@@ -7,8 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://btdlfhpxopg87" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Hurt.png" id="5_mykos"]
 [ext_resource type="Texture2D" uid="uid://m8n5reu8jwkl" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Idle.png" id="6_8uoyk"]
 [ext_resource type="Texture2D" uid="uid://cy3ua2a2j83m" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Walk.png" id="7_cbyn0"]
-
-[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+[ext_resource type="PackedScene" uid="uid://diwkf2knayiu1" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xuhto"]
 atlas = ExtResource("2_h11jq")
@@ -363,11 +362,10 @@ frame_progress = 0.09660826
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1371814030]
 shape = SubResource("CircleShape2D_8upip")
 
-[node name="HealthBarAnchor" type="Marker2D" parent="."]
+[node name="HealthBarAnchor" type="Marker2D" parent="." unique_id=1505059592]
 position = Vector2(0, -18)
 
-[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
+[node name="Healthbar" parent="." unique_id=1471889668 instance=ExtResource("fk_overhead_hp")]
 variant = 2
 character_name = "Kharon"
 world_scale = 1.0
-

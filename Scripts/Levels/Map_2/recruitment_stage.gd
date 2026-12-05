@@ -12,6 +12,7 @@ func _ready() -> void:
 	# Scene reload/retry after recruitment must not replay or reset the unlock.
 	if StoryRecruitment.switching_unlocked(get_tree().root):
 		character_switcher.set_story_cutscene_locked(false)
+		_hold_arrival_without_dialogue()
 		return
 	if gameplay_hud != null:
 		gameplay_hud.hold_for_cutscene()
@@ -28,6 +29,12 @@ func _run_opening() -> void:
 	if _opening_started:
 		return
 	_opening_started = true
+	# Do not start the typewriter behind the persistent loading overlay.
+	var map_fade = get_node_or_null("/root/Fade")
+	if map_fade != null:
+		await map_fade.wait_for_map_loading()
+	if not is_inside_tree():
+		return
 	if gameplay_hud != null:
 		await gameplay_hud.hide_gameplay_hud()
 	if not is_inside_tree():
