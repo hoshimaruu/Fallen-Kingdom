@@ -104,15 +104,15 @@ signal phase_two_started
 
 @export_group("Ground Slam")
 @export var ground_slam_contact_frame: int = 7
-@export var ground_slam_damage: int = 28
+@export var ground_slam_damage: int = 20
 @export var ground_slam_radius: float = 150.0
 # He slams when a player is closer than this.
 @export var ground_slam_trigger_range: float = 230.0
 @export var ground_slam_stagger: bool = true
 # Size of the shockwave, cracks and dust (1.0 = their normal size).
-@export var ground_slam_effect_scale: float = 1.4
+@export var ground_slam_effect_scale: float = 1.5
 # Shared by Ground Slam and God Descent.
-@export var skill_cooldown: float = 13.0
+@export var skill_cooldown: float = 20.0
 @export_subgroup("Debris")
 @export var debris_count: int = 14
 # Seconds over which the debris keeps falling.

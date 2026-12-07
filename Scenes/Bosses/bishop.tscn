@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://y6651mvyca51"]
 
-[ext_resource type="Script" uid="uid://b31i2ee84xgge" path="res://Scripts/Bosses/bishop.gd" id="1_krc6s"]
+[ext_resource type="Script" uid="uid://djjawhx2r2pqc" path="res://Scripts/Bosses/bishop.gd" id="1_krc6s"]
 [ext_resource type="PackedScene" uid="uid://bjvr1rky0tab0" path="res://Scenes/Enemies/skeleton.tscn" id="2_blke0"]
 [ext_resource type="Texture2D" uid="uid://bthyw8wek4tvx" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Necromancer/Necromancer/Necromancer_Attack01.png" id="3_c85i8"]
 [ext_resource type="Texture2D" uid="uid://chgb3uhvg6c4y" path="res://Assets/Bosses/Bishop/attack bishop.png" id="4_krc6s"]
@@ -10,8 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://dhsca3kqdcxtj" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Necromancer/Necromancer with shadows/Necromancer_Sumon_Effect.png" id="8_jw118"]
 [ext_resource type="Texture2D" uid="uid://0omdy1cykp55" path="res://Assets/Bosses/Bishop/idle bishop.png" id="8_v8ub3"]
 [ext_resource type="Texture2D" uid="uid://cat8qi0ckiqd" path="res://Assets/Bosses/Bishop/run bishop.png" id="10_62o1c"]
-
-[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+[ext_resource type="AudioStream" uid="uid://b7pdrxv0udxqi" path="res://Assets/Audio/Bishop_Theme.mp3" id="99_btheme"]
+[ext_resource type="PackedScene" uid="uid://diwkf2knayiu1" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qjf4a"]
 atlas = ExtResource("3_c85i8")
@@ -583,6 +583,7 @@ script = ExtResource("1_krc6s")
 fire_effect_hit_frame = 5
 fire_poison_damage = 5
 skeleton_scene = ExtResource("2_blke0")
+boss_music = ExtResource("99_btheme")
 freeze_immune = true
 death_fade_time = 3.0
 max_health = 600
@@ -596,11 +597,10 @@ animation = &"attack2"
 position = Vector2(-1, -7)
 shape = SubResource("RectangleShape2D_8upip")
 
-[node name="HealthBarAnchor" type="Marker2D" parent="."]
+[node name="HealthBarAnchor" type="Marker2D" parent="." unique_id=727728403]
 position = Vector2(0, -49)
 
-[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
+[node name="Healthbar" parent="." unique_id=1619150533 instance=ExtResource("fk_overhead_hp")]
 variant = 2
 character_name = "Sanctis"
 world_scale = 1.0
-
