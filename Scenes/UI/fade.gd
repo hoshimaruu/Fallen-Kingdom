@@ -21,7 +21,7 @@ func change_scene_with_fade(scene_path: String) -> Error:
 	if _map_loading:
 		return ERR_BUSY
 	var current: Node = get_tree().current_scene
-	if current != null and current.scene_file_path == MAIN_MENU and scene_path == MAP1:
+	if current != null and current.scene_file_path == MAIN_MENU and scene_path in [MAP1, MAP1_BINARY]:
 		return await load_map_with_screen(scene_path, get_tree().paused)
 	print("Fading to black...")
 	await fade(1.0, 0.3).finished
@@ -51,6 +51,7 @@ signal map_loading_finished
 const MapLoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
 const StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
 const MAP1 := "res://Scenes/Map_1/Map_1.tscn"
+const MAP1_BINARY := "res://Scenes/Map_1/Map_1.scn"
 const MAP2 := "res://Scenes/Map_2/map_2.tscn"
 const MAP3 := "res://Scenes/Map_3/Map_3.tscn"
 const MAIN_MENU := "res://Scenes/UI/Main_menu.tscn"
@@ -60,7 +61,7 @@ func is_map_loading() -> bool:
 	return _map_loading
 
 func supports_map_loading(source: String, destination: String) -> bool:
-	return (source == MAIN_MENU and destination == MAP1) or (source == MAP1 and destination == MAP2) or (source == MAP2 and destination == MAP3)
+	return (source == MAIN_MENU and destination in [MAP1, MAP1_BINARY]) or (source in [MAP1, MAP1_BINARY] and destination == MAP2) or (source == MAP2 and destination == MAP3)
 
 func wait_for_map_loading() -> void:
 	while _map_loading:
@@ -72,7 +73,7 @@ func load_map_with_screen(destination: String, previous_pause: bool) -> Error:
 		return ERR_BUSY
 	if tree.current_scene == null or not supports_map_loading(tree.current_scene.scene_file_path, destination):
 		return ERR_INVALID_PARAMETER
-	if tree.current_scene.scene_file_path == MAP1 and destination == MAP2 and not StoryRecruitment.switching_unlocked(tree.root):
+	if tree.current_scene.scene_file_path in [MAP1, MAP1_BINARY] and destination == MAP2 and not StoryRecruitment.switching_unlocked(tree.root):
 		return await _enter_map2_opening(previous_pause)
 	_map_loading = true
 	tree.paused = true

@@ -3,10 +3,23 @@ extends "res://Scripts/Levels/stage_functions.gd"
 const StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
 const LoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
 const FadeScene = preload("res://Scenes/UI/Fade.tscn")
+const CharacterSelection = preload("res://Scenes/UI/CharacterSelection.tscn")
 const OPENING_ID := "opening"
+const SanctisEncounter = preload("res://Scripts/Levels/Map_2/sanctis_encounter.gd")
+
+@export_group("Stage 3 — Sanctis")
+@export var sanctis_dialogue_offset := Vector2(216, -90)
+@export var sanctis_spawn_offset := Vector2(0, -90)
+@export var sanctis_p1_dialogue_offset := Vector2(-240, -110)
+@export var sanctis_p2_dialogue_offset := Vector2(-240, -35)
+@export_range(64.0, 240.0, 8.0) var sanctis_gate_distance: float = 112.0
+@export var sanctis_camera_offset := Vector2.ZERO
+@export_range(1.0, 120.0, 1.0) var sanctis_text_speed: float = 35.0
+@export_range(0.0, 2.0, 0.05) var sanctis_transition_duration: float = 0.35
+var _sanctis_encounter
 
 enum OpeningState { MAP_2_ENTERED, CUTSCENE_SETUP, DIALOGUE_ACTIVE,
-	DIALOGUE_COMPLETED, LOADING_SCREEN, GAMEPLAY_INITIALIZATION, GAMEPLAY_ACTIVE }
+	DIALOGUE_COMPLETED, CHARACTER_SELECTION, LOADING_SCREEN, GAMEPLAY_INITIALIZATION, GAMEPLAY_ACTIVE }
 
 @export_group("Map 2 opening")
 @export var opening_dialogue_enabled: bool = true
@@ -43,6 +56,12 @@ var _normal_camera_zoom: Vector2
 
 func _ready() -> void:
 	super._ready()
+	# Room3's standard wave runner is replaced only for this map.
+	# Disable it before the opening captures/restores room processing.
+	_sanctis_encounter = SanctisEncounter.new()
+	_sanctis_encounter.name = "SanctisEncounter"
+	add_child(_sanctis_encounter)
+	_sanctis_encounter.setup(self)
 	# Existing story metadata is the one-shot latch, including scene retries.
 	if StoryRecruitment.switching_unlocked(get_tree().root):
 		opening_state = OpeningState.GAMEPLAY_ACTIVE
@@ -139,7 +158,7 @@ func _add_actor(speaker: String, scene: PackedScene, marker: Marker2D, faces_lef
 	body.free()
 
 func _frame_staging() -> void:
-	if opening_state not in [OpeningState.CUTSCENE_SETUP, OpeningState.DIALOGUE_ACTIVE]:
+	if opening_state not in [OpeningState.CUTSCENE_SETUP, OpeningState.DIALOGUE_ACTIVE, OpeningState.CHARACTER_SELECTION]:
 		return
 	var vp := get_viewport().get_visible_rect().size
 	var factor := minf(vp.x / 1152.0, vp.y / 648.0)
@@ -168,27 +187,52 @@ func _run_opening() -> void:
 		await gameplay_hud.hide_gameplay_hud()
 	if not is_inside_tree():
 		return
-	var recruited: bool = false
 	if opening_dialogue_enabled and _actors.size() == 4:
 		opening_state = OpeningState.DIALOGUE_ACTIVE
 		dialogue.typing_speed = dialogue_text_speed
 		dialogue.skip_available = true
 		dialogue.speaker_changed.connect(_on_speaker_changed)
 		if dialogue.begin_cutscene(OPENING_ID):
-			var result: Array = await dialogue.completed
+			# Both normal completion and Skip use this same signal and path.
+			await dialogue.completed
 			if not is_inside_tree():
 				return
-			# Both existing UI exit reasons must grant the same story progression.
-			recruited = result.size() == 2 and result[0] == OPENING_ID and result[1] in ["completed", "skipped"]
 		else:
-			push_error("[MAP 2 OPENING] Dialogue unavailable; recruitment remains locked.")
+			push_error("[MAP 2 OPENING] Dialogue unavailable; selection is still required.")
 	elif opening_dialogue_enabled:
-		push_error("[MAP 2 OPENING] Incomplete staging; recruitment remains locked.")
+		push_error("[MAP 2 OPENING] Incomplete staging; selection is still required.")
 	opening_state = OpeningState.DIALOGUE_COMPLETED
-	await _finish_opening(recruited)
+	await _select_recruits()
 
-func _finish_opening(recruited: bool) -> void:
+func _select_recruits() -> void:
+	if opening_state != OpeningState.DIALOGUE_COMPLETED:
+		return
+	opening_state = OpeningState.CHARACTER_SELECTION
+	if is_instance_valid(_indicator):
+		_indicator.hide()
+	var popup = CharacterSelection.instantiate()
+	add_child(popup)
+	while is_inside_tree():
+		var p1_recruit: String = await popup.selection_confirmed
+		if not is_inside_tree():
+			return
+		if StoryRecruitment.confirm_map_2_selection(get_tree().root, p1_recruit):
+			break
+		push_error("[MAP 2 OPENING] Invalid recruitment selection.")
+		popup.reject_confirmation()
+	if not is_inside_tree():
+		return
+	await popup.close_popup()
+	if not is_inside_tree():
+		return
+	popup.queue_free()
+	opening_state = OpeningState.DIALOGUE_COMPLETED
+	await _finish_opening()
+
+func _finish_opening() -> void:
 	if opening_state != OpeningState.DIALOGUE_COMPLETED or is_instance_valid(_local_fade):
+		return
+	if not StoryRecruitment.switching_unlocked(get_tree().root):
 		return
 	# A local instance of the EXISTING fade scene avoids leaving a persistent
 	# black overlay behind if this map is removed during a transition.
@@ -208,8 +252,6 @@ func _finish_opening(recruited: bool) -> void:
 	opening_state = OpeningState.GAMEPLAY_INITIALIZATION
 	# Real instances were initialized exactly once by the map. No replacement
 	# or reload: keep HP, cooldowns, ownership and switcher state as-is.
-	if recruited:
-		StoryRecruitment.unlock_map_2_characters(get_tree().root)
 	_restore_player_visibility()
 	_restore_gameplay_camera()
 	overlay.update_progress(0.6)
@@ -279,3 +321,15 @@ func _restore_controls() -> void:
 			node.set_physics_process(_physics_states[node])
 	_physics_states.clear()
 	character_switcher.set_story_cutscene_locked(false)
+
+# Stage 3 clear is not the same as gate progression. The existing base
+# stage connects this override to Room3.cleared; the controller alone
+# calls the explicit gate entry point after both living heroes arrive.
+func _on_final_room_cleared() -> void:
+	pass
+
+func advance_sanctis_gate() -> void:
+	await super._on_final_room_cleared()
+
+func sanctis_gameplay_ready() -> bool:
+	return opening_state == OpeningState.GAMEPLAY_ACTIVE and not _transition_started

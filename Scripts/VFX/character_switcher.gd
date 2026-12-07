@@ -3,7 +3,7 @@ extends Node
 
 # Replaces a player's character with a different class when they press
 # "pN_switch". The old character is removed and the new one appears in the
-# same spot. Two players can never be the same class.
+# same spot. Story maps enforce exclusive player-specific class ownership.
 #
 # Add ONE Node with this script to your main scene (not under a Player node).
 # Fill in the four scenes below in the Inspector.
@@ -132,18 +132,15 @@ func set_story_cutscene_locked(locked: bool) -> void:
 	story_availability_changed.emit()
 
 
-func _scene_available(scene: PackedScene) -> bool:
+func _scene_available(scene: PackedScene, human_id: int) -> bool:
 	if story_map == 0:
 		return true
-	if scene == knight_scene or scene == archer_scene:
-		return true
-	if story_map == 1:
+	if scene == null or human_id not in [1, 2]:
 		return false
-	if scene == mage_scene:
-		return StoryRecruitment.is_character_unlocked(get_tree().root, "mage")
-	if scene == healer_scene:
-		return StoryRecruitment.is_character_unlocked(get_tree().root, "healer")
-	return false
+	var character_id: String = scene.resource_path.get_file().get_basename().to_lower()
+	if story_map == 1 and character_id not in ["knight", "archer"]:
+		return false
+	return StoryRecruitment.is_character_unlocked(get_tree().root, character_id) and StoryRecruitment.owner_of(get_tree().root, character_id) == human_id
 
 
 func _physics_process(delta: float) -> void:
@@ -191,9 +188,14 @@ func switch_character(human_id: int) -> bool:
 	if story_map != 0 and (old.get("dead") == true or old.get("controlled") == false):
 		return false
 
+	if story_map in [2, 3]:
+		var old_id: String = old.scene_file_path.get_file().get_basename().to_lower()
+		if StoryRecruitment.owner_of(get_tree().root, old_id) != human_id:
+			return false
+
 	var next_scene: PackedScene = _pick_next_scene(old, human_id)
 
-	if next_scene == null or not _scene_available(next_scene):
+	if next_scene == null or not _scene_available(next_scene, human_id):
 		print("[SWITCHER] no free scene (assigned: %d, current scene file: '%s')" % [_scenes.size(), old.scene_file_path])
 		return false
 
@@ -302,7 +304,7 @@ func _remove_character(old) -> void:
 	old.queue_free()
 
 
-# Next scene in the list that the other player is not using.
+# Next scene in the player-owned pool (legacy test scenes retain free cycling).
 func _pick_next_scene(current, human_id: int) -> PackedScene:
 	var start: int = _scene_index(current)
 	var taken: Array[int] = []
@@ -314,7 +316,7 @@ func _pick_next_scene(current, human_id: int) -> PackedScene:
 	for offset in range(1, _scenes.size() + 1):
 		var index: int = (start + offset) % _scenes.size()
 
-		if index == start or taken.has(index) or not _scene_available(_scenes[index]):
+		if index == start or taken.has(index) or not _scene_available(_scenes[index], human_id):
 			continue
 
 		return _scenes[index]
