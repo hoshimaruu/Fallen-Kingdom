@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uc0mjiwr8xe1"]
 
 [ext_resource type="Texture2D" uid="uid://56orhx0coey" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werewolf/Werewolf/Werewolf_Attack01.png" id="1_l6b7f"]
+[ext_resource type="Script" uid="uid://b2i41373ig8x0" path="res://Scripts/Enemies/warewolf.gd" id="1_vvf0k"]
 [ext_resource type="Texture2D" uid="uid://d1djhme00alef" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werewolf/Werewolf/Werewolf_Attack02.png" id="2_vvf0k"]
 [ext_resource type="Texture2D" uid="uid://bskqirbctubpa" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werewolf/Werewolf/Werewolf_Death.png" id="3_8a815"]
 [ext_resource type="Texture2D" uid="uid://dsr13qjfch3as" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werewolf/Werewolf/Werewolf_Hurt.png" id="4_v1xde"]
@@ -352,10 +353,15 @@ animations = [{
 radius = 8.0
 
 [node name="Warewolf" type="CharacterBody2D" unique_id=1250376558]
+scale = Vector2(2.5, 2.5)
+collision_layer = 2
+collision_mask = 21
+script = ExtResource("1_vvf0k")
+attack1_hit_frame = 5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=616307121]
 sprite_frames = SubResource("SpriteFrames_3owqy")
-animation = &"idle"
+animation = &"attack1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1438305265]
 position = Vector2(1, 0)

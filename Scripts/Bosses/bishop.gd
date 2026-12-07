@@ -136,7 +136,31 @@ signal skeletons_summoned(count: int)
 # He stands still after the swirl so players can hit back.
 @export var ultimate_recovery_time: float = 1.5
 
+# --- Music ---
+# Drop ONE mp3/ogg here. It plays from the start when he first sees a player,
+# loops with a crossfade (no click or gap), and fades out when he dies.
+@export_group("Music")
+@export var boss_music: AudioStream
+@export_range(-40.0, 6.0) var music_volume_db: float = -6.0
+@export var music_bus: StringName = &"Master"
+@export var music_fade_in: float = 1.5
+@export var music_fade_out: float = 2.5
+# Every loop point crossfades over this many seconds.
+@export var music_loop_crossfade: float = 1.0
+# Optional second part: when his health drops to the Dance of the Shadow
+# threshold (Ultimate Health Ratio) the song crossfades to this time in the song
+# (seconds, for example 130 = 2:10) and loops from there to the end.
+# 0 = off: the whole song just loops.
+@export var music_second_part_start: float = 0.0
+@export var music_second_part_fade: float = 1.5
+# Off: the music starts when he first sees a player. On: as soon as he exists.
+@export var music_start_on_ready: bool = false
+@export_group("")
+
 # --- State ---
+var _music = null
+var _music_started: bool = false
+var _music_switched: bool = false
 var fire_cd_left: float = 0.0
 var chant_cd_left: float = 0.0
 var ultimate_cd_left: float = 0.0
@@ -284,6 +308,7 @@ func _on_interrupted() -> void:
 
 func _on_death() -> void:
 	super._on_death()
+	_music_stop()
 	_free_chant_fx()
 
 	if is_instance_valid(vortex):
@@ -328,6 +353,8 @@ func vortex_hit(target) -> void:
 
 func _physics_process(delta: float) -> void:
 	_update_freeze(delta)
+
+	_update_music()
 
 	attack_cd_left = maxf(attack_cd_left - delta, 0.0)
 	fire_cd_left = maxf(fire_cd_left - delta, 0.0)
@@ -392,6 +419,58 @@ func _physics_process(delta: float) -> void:
 		_play_if_not(walk_animation if _has_animation(walk_animation) else idle_animation)
 	else:
 		_play_if_not(idle_animation)
+
+
+# =========================================================
+# MUSIC
+# =========================================================
+
+func _update_music() -> void:
+	if dead or boss_music == null:
+		return
+
+	# The theme starts when he first notices a player.
+	if not _music_started:
+		if music_start_on_ready or find_nearest_target() != null:
+			_start_music()
+
+		return
+
+	# Optional second part of the song once he is below the ultimate threshold.
+	if (
+		not _music_switched
+		and music_second_part_start > 0.0
+		and health <= int(max_health * ultimate_health_ratio)
+	):
+		_music_switched = true
+
+		if is_instance_valid(_music):
+			_music.go_phase_two(music_second_part_fade)
+
+
+func _start_music() -> void:
+	_music_started = true
+
+	var player := BossMusicPlayer.new()
+	player.name = "BishopMusic"
+	get_tree().root.add_child(player)
+	player.setup(boss_music, music_bus, music_volume_db, music_second_part_start, 0.0)
+	player.loop_crossfade = music_loop_crossfade
+	player.start(music_fade_in)
+	_music = player
+
+
+func _music_stop() -> void:
+	if is_instance_valid(_music):
+		_music.stop(music_fade_out)
+
+	_music = null
+
+
+func _exit_tree() -> void:
+	# Removed mid-fight (room reset, scene change): don't leave the song playing.
+	if not dead:
+		_music_stop()
 
 
 # =========================================================
