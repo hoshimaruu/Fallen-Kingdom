@@ -16746,6 +16746,8 @@ texture = ExtResource("m2_r02")
 
 [node name="DialogueUI" parent="." instance=ExtResource("story_dialogue_ui")]
 dialogue_data_path = "res://Data/map_2_dialogue.json"
+skip_available = true
+advance_debounce = 0.15
 
 [node name="Functions" type="Node2D" parent="." node_paths=PackedStringArray("character_switcher", "final_room")]
 z_index = 1
@@ -16761,6 +16763,25 @@ position = Vector2(-2244, 408)
 enabled = true
 zoom = Vector2(1.0625, 1.0625)
 position_smoothing_enabled = false
+
+[node name="OpeningStaging" type="Node2D" parent="Functions"]
+position = Vector2(-2202, 405)
+texture_filter = 1
+
+[node name="Aurelian" type="Marker2D" parent="Functions/OpeningStaging"]
+position = Vector2(-56, -45)
+
+[node name="Vaelis" type="Marker2D" parent="Functions/OpeningStaging"]
+position = Vector2(56, -45)
+
+[node name="Elarith" type="Marker2D" parent="Functions/OpeningStaging"]
+position = Vector2(-56, 45)
+
+[node name="Sera" type="Marker2D" parent="Functions/OpeningStaging"]
+position = Vector2(56, 45)
+
+[node name="CameraAnchor" type="Node2D" parent="Functions/OpeningStaging"]
+position = Vector2(0, 100)
 
 [node name="PlayerSpawn" type="Node2D" parent="Functions"]
 position = Vector2(-2260, 408)

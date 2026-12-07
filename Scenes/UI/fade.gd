@@ -49,6 +49,7 @@ func change_scene_with_fade(scene_path: String) -> Error:
 # Menu-to-Map-1 and map-to-map loading. This autoload survives scene changes.
 signal map_loading_finished
 const MapLoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
+const StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
 const MAP1 := "res://Scenes/Map_1/Map_1.tscn"
 const MAP2 := "res://Scenes/Map_2/map_2.tscn"
 const MAP3 := "res://Scenes/Map_3/Map_3.tscn"
@@ -71,6 +72,8 @@ func load_map_with_screen(destination: String, previous_pause: bool) -> Error:
 		return ERR_BUSY
 	if tree.current_scene == null or not supports_map_loading(tree.current_scene.scene_file_path, destination):
 		return ERR_INVALID_PARAMETER
+	if tree.current_scene.scene_file_path == MAP1 and destination == MAP2 and not StoryRecruitment.switching_unlocked(tree.root):
+		return await _enter_map2_opening(previous_pause)
 	_map_loading = true
 	tree.paused = true
 	var overlay = MapLoadingScreen.instantiate()
@@ -134,3 +137,88 @@ func _finish_map_loading(overlay: Node, previous_pause: bool) -> void:
 	_map_loading = false
 	get_tree().paused = previous_pause
 	map_loading_finished.emit()
+
+# Map 2 first arrival: prepare the scene behind black, then reveal its opening.
+# The Map 2 controller presents the existing LoadingScreen AFTER the dialogue.
+func _enter_map2_opening(previous_pause: bool) -> Error:
+	var tree := get_tree()
+	_map_loading = true
+	tree.paused = true
+	var arrival_state := _capture_map2_arrival_state(tree.current_scene)
+	await fade(1.0, 0.3).finished
+	var load_error := ResourceLoader.load_threaded_request(MAP2, "PackedScene")
+	var packed: PackedScene
+	if load_error == OK:
+		while true:
+			var status := ResourceLoader.load_threaded_get_status(MAP2)
+			if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				await tree.process_frame
+			elif status == ResourceLoader.THREAD_LOAD_LOADED:
+				packed = ResourceLoader.load_threaded_get(MAP2) as PackedScene
+				if packed == null:
+					load_error = ERR_CANT_OPEN
+				break
+			else:
+				if status == ResourceLoader.THREAD_LOAD_FAILED:
+					ResourceLoader.load_threaded_get(MAP2)
+				load_error = ERR_CANT_OPEN
+				break
+	if load_error == OK:
+		load_error = tree.change_scene_to_packed(packed)
+		if load_error == OK:
+			await tree.scene_changed
+			_apply_map2_arrival_state(tree.current_scene, arrival_state)
+			for frame in range(3):
+				await tree.process_frame
+	await fade(0.0, 0.3).finished
+	_map_loading = false
+	tree.paused = previous_pause
+	map_loading_finished.emit()
+	if load_error != OK:
+		push_error("[MAP 2 OPENING] Arrival failed: %d" % load_error)
+	return load_error
+
+# Map 1 only permits living Knight/Archer at the exit. Carry their authored
+# health and remaining skill/switch cooldown fields across the scene boundary.
+# Do not carry transient attack animations, positions or combat objects.
+func _capture_map2_arrival_state(map: Node) -> Dictionary:
+	var result: Dictionary = {"players": {}, "switch_cooldowns": {}}
+	for player in get_tree().get_nodes_in_group("players"):
+		if not map.is_ancestor_of(player):
+			continue
+		var id: int = int(player.get("player_id"))
+		if id not in [1, 2] or player.get("dead") == true:
+			continue
+		var entry: Dictionary = {"scene": player.scene_file_path}
+		for property in player.get_property_list():
+			var key: String = String(property["name"])
+			if key in ["health", "max_health", "cooldowns", "attack_cooldowns", "paladin_cooldown_remaining"]:
+				var value: Variant = player.get(key)
+				entry[key] = value.duplicate(true) if value is Dictionary else value
+		result["players"][id] = entry
+	var switcher := map.get_node_or_null("Functions/CharacterSwitcher")
+	if switcher != null:
+		var cooldowns: Variant = switcher.get("_cooldowns")
+		if cooldowns is Dictionary:
+			result["switch_cooldowns"] = cooldowns.duplicate(true)
+	return result
+
+func _apply_map2_arrival_state(map: Node, state: Dictionary) -> void:
+	for player in get_tree().get_nodes_in_group("players"):
+		if not map.is_ancestor_of(player):
+			continue
+		var id: int = int(player.get("player_id"))
+		var entry: Dictionary = state["players"].get(id, {})
+		if entry.is_empty() or entry["scene"] != player.scene_file_path:
+			continue
+		for key in entry:
+			if key != "scene":
+				player.set(key, entry[key])
+		if player.has_method("_update_healthbar"):
+			player.call("_update_healthbar")
+		var bar: Node = player.get_node_or_null("Healthbar")
+		if bar != null and bar.has_method("sync_immediate"):
+			bar.call("sync_immediate")
+	var switcher := map.get_node_or_null("Functions/CharacterSwitcher")
+	if switcher != null:
+		switcher.set("_cooldowns", state["switch_cooldowns"])

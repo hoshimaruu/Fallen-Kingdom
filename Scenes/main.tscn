@@ -16,7 +16,6 @@ position = Vector2(-362, -41)
 
 [node name="Knight" parent="Player1" unique_id=1381069752 instance=ExtResource("2_ynf5e")]
 position = Vector2(-18, -2)
-attack2_damage = 100
 
 [node name="Player2" type="Node2D" parent="." unique_id=505823182]
 position = Vector2(-375, 110)

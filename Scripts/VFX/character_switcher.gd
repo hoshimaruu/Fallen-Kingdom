@@ -15,6 +15,7 @@ signal character_switched(human_id: int, old_character, new_character)
 signal story_availability_changed
 
 const StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
+const SwitchEffect = preload("res://Scripts/VFX/character_switch_effect.gd")
 
 # Zero preserves legacy behavior in unrelated test scenes.
 @export_enum("Unrestricted", "Map 1", "Map 2", "Map 3") var story_map: int = 0
@@ -30,6 +31,13 @@ var _wait_for_release: Dictionary = {}
 @export_group("Rules")
 @export var max_players: int = 2
 @export var switch_cooldown: float = 0.4
+
+@export_group("Switch visuals")
+@export var switch_effect_enabled: bool = true
+@export_range(0.1, 2.0, 0.05) var switch_effect_duration: float = 0.8
+@export_range(24.0, 200.0, 1.0) var switch_effect_width: float = 100.0
+@export var switch_effect_feet_offset := Vector2(0, 8)
+var _switch_effects: Dictionary = {}
 
 # Keep the same health percentage on the new character (otherwise it spawns
 # at full health, which makes switching a free heal).
@@ -228,11 +236,30 @@ func switch_character(human_id: int) -> bool:
 
 	_characters[human_id] = new_character
 	_cooldowns[human_id] = switch_cooldown
+	_play_switch_effect(human_id, new_character)
 
 	print("[SWITCHER] Player%d: %s -> %s" % [human_id, old_name, next_scene.resource_path.get_file()])
 	character_switched.emit(human_id, old, new_character)
 
 	return true
+
+
+func _play_switch_effect(human_id: int, character: Node2D) -> void:
+	var previous = _switch_effects.get(human_id)
+	if is_instance_valid(previous):
+		previous.queue_free()
+	_switch_effects.erase(human_id)
+	if not switch_effect_enabled:
+		return
+	var effect := Node2D.new()
+	effect.set_script(SwitchEffect)
+	effect.set("target", character)
+	effect.set("duration", switch_effect_duration)
+	effect.set("effect_width", switch_effect_width)
+	effect.set("feet_offset", switch_effect_feet_offset)
+	# Sibling of characters: independent of sprite scale, facing and replacement.
+	get_tree().current_scene.add_child(effect)
+	_switch_effects[human_id] = effect
 
 
 # =========================================================
