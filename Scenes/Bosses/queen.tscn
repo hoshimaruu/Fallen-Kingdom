@@ -17,8 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://8srvm7htsxh4" path="res://Assets/Bosses/Queen/Queen_MeteorShower.png" id="16_w45s5"]
 [ext_resource type="Texture2D" uid="uid://u8wuu870aptl" path="res://Assets/Bosses/Queen/Queen_Teleport.png" id="17_qxumd"]
 [ext_resource type="Texture2D" uid="uid://b70oebiyrdoj2" path="res://Assets/Bosses/Queen/Queen_Teleport_Particles.png" id="18_lalq3"]
+[ext_resource type="AudioStream" uid="uid://bt3rv7mf561rp" path="res://Assets/Audio/Queen_Theme.mp3" id="99_theme"]
 
-[sub_resource type="Resource" id="Resource_7kb24"]
+[sub_resource type="Resource" id="Resource_wgust"]
 metadata/__load_path__ = "res://Scenes/Enemies/queen_bat.tscn"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yhce8"]
@@ -931,11 +932,11 @@ scale = Vector2(3, 3)
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_wgust")
-how_cold_damage = 15
-bat_scene = SubResource("Resource_7kb24")
-meteor_damage = 100
+bat_scene = SubResource("Resource_wgust")
+boss_music = ExtResource("99_theme")
 freeze_immune = true
 max_health = 700
+stagger_immune = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1620982170]
 position = Vector2(0, -7)

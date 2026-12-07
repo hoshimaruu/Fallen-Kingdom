@@ -430,11 +430,8 @@ scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_shdg7")
 animation = &"barrier"
 
-[node name="HealthBarAnchor" type="Marker2D" parent="."]
+[node name="HealthBarAnchor" type="Marker2D" parent="." unique_id=1065395168]
 position = Vector2(0, -18)
 
 [node name="Healthbar" parent="." unique_id=754082656 instance=ExtResource("11_i6r68")]
-variant = 0
 character_name = "Aurelian"
-world_scale = 0.75
-

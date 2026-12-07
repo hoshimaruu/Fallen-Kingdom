@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkhqfjus7e58w"]
 
 [ext_resource type="PackedScene" uid="uid://b2m3k3f73sfa8" path="res://Scenes/Players/Mage/mage.tscn" id="1_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://dcnbf7m3gq30" path="res://Scenes/Bosses/king.tscn" id="2_21xkr"]
+[ext_resource type="PackedScene" uid="uid://d2bypln75u3eb" path="res://Scenes/Bosses/queen.tscn" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://c8xh8ccq5nddj" path="res://Scenes/Players/Archer/archer.tscn" id="2_kry3j"]
 [ext_resource type="PackedScene" uid="uid://dmnptam052ha4" path="res://Scenes/Players/Knight/knight.tscn" id="2_ynf5e"]
 [ext_resource type="Script" uid="uid://yn22n1mauvcl" path="res://Scripts/VFX/character_switcher.gd" id="5_kry3j"]
@@ -9,26 +9,30 @@
 
 [node name="Main" type="Node2D" unique_id=956380312]
 y_sort_enabled = true
-position = Vector2(512, 335)
+position = Vector2(513, 336)
 
 [node name="Player1" type="Node2D" parent="." unique_id=1598986193]
+position = Vector2(-362, -41)
 
 [node name="Knight" parent="Player1" unique_id=1381069752 instance=ExtResource("2_ynf5e")]
+position = Vector2(-18, -2)
 attack2_damage = 100
 
 [node name="Player2" type="Node2D" parent="." unique_id=505823182]
+position = Vector2(-375, 110)
 
 [node name="enemies" type="Node2D" parent="." unique_id=795756091]
-position = Vector2(0, 2)
+position = Vector2(334, -10)
 
-[node name="King" parent="enemies" unique_id=1450625466 instance=ExtResource("2_21xkr")]
-position = Vector2(342, -7)
+[node name="Queen" parent="enemies" unique_id=284871488 instance=ExtResource("2_21xkr")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=951988641]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=385334350]
+position = Vector2(62, -14)
 
 [node name="CharacterSwitcher" type="Node2D" parent="." unique_id=30834814]
+position = Vector2(7, -223)
 script = ExtResource("5_kry3j")
 knight_scene = ExtResource("2_ynf5e")
 archer_scene = ExtResource("2_kry3j")

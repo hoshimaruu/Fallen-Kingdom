@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://c4mbn3s6gjg74" path="res://Assets/Bosses/King/Character/King_Walk.png" id="26_10vjn"]
 [ext_resource type="Texture2D" uid="uid://duki1tugm248i" path="res://Assets/Bosses/King/Character/King_WideSlash.png" id="27_8ci0g"]
 [ext_resource type="Texture2D" uid="uid://cy6wkl6nehtdb" path="res://Assets/Bosses/King/Effects/WideSlash/King_WideSlash_Effect.png" id="28_motnm"]
+[ext_resource type="AudioStream" uid="uid://ebrft5ymo8q0" path="res://Assets/Audio/King_Theme.mp3" id="99_ktheme"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_id30v"]
 atlas = ExtResource("2_u7xvc")
@@ -1634,16 +1635,19 @@ animations = [{
 size = Vector2(24, 28)
 
 [node name="King" type="CharacterBody2D" unique_id=1450625466]
-scale = Vector2(3, 3)
+scale = Vector2(2, 2)
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_4g5y2")
+boss_music = ExtResource("99_ktheme")
 freeze_immune = true
 max_health = 900
 move_speed = 32.0
+stagger_immune = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1055398458]
 position = Vector2(0, -7)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_cahac")
 animation = &"idle"
 

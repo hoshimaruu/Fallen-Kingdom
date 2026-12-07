@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://bkpsu021qa7ys" path="res://Scenes/Players/Healer/healer.tscn" id="fk_healer"]
 [ext_resource type="PackedScene" uid="uid://b2m3k3f73sfa8" path="res://Scenes/Players/Mage/mage.tscn" id="fk_mage"]
 [ext_resource type="Script" uid="uid://chwsqj7jqptsn" path="res://Scripts/Levels/battle_room.gd" id="fk_room"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/GameplayHUD.tscn" id="fk_skill_keys"]
 [ext_resource type="Script" uid="uid://daj8xe556jm6l" path="res://Scripts/Levels/player_spawn.gd" id="fk_spawn"]
 [ext_resource type="Script" uid="uid://dmsungyctb2lt" path="res://Scripts/Levels/stage_functions.gd" id="fk_stage"]
 [ext_resource type="Script" uid="uid://yn22n1mauvcl" path="res://Scripts/VFX/character_switcher.gd" id="fk_switcher"]
@@ -114,8 +115,15 @@
 [ext_resource type="Texture2D" uid="uid://bb34cnfg5tfx6" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_torn.png" id="m3_torn"]
 [ext_resource type="Texture2D" uid="uid://cn8pnk8nh6a2a" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_worn.png" id="m3_worn"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_top"]
+atlas = ExtResource("1_t2470")
+region = Rect2(0, 0, 3843, 1)
+filter_clip = true
 
-[ext_resource type="PackedScene" path="res://Scenes/UI/GameplayHUD.tscn" id="fk_skill_keys"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_bottom"]
+atlas = ExtResource("1_t2470")
+region = Rect2(0, 719, 3843, 1)
+filter_clip = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_isvj2"]
 texture = ExtResource("2_1vhiw")
@@ -13214,16 +13222,6 @@ size = Vector2(1008, 24)
 [sub_resource type="RectangleShape2D" id="FK_Bound_EastEnd"]
 size = Vector2(24, 576)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_top"]
-atlas = ExtResource("1_t2470")
-region = Rect2(0, 0, 3843, 1)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_bottom"]
-atlas = ExtResource("1_t2470")
-region = Rect2(0, 719, 3843, 1)
-filter_clip = true
-
 [node name="Map_3" type="Node2D" unique_id=580774848]
 metadata/_edit_horizontal_guides_ = [45.0]
 
@@ -13235,7 +13233,7 @@ position = Vector2(-10, -143)
 scale = Vector2(1.5625813, 0.87291676)
 texture = ExtResource("1_t2470")
 
-[node name="CameraSkyOverscanTop" type="Sprite2D" parent="Parallax2D/Sprite2D"]
+[node name="CameraSkyOverscanTop" type="Sprite2D" parent="Parallax2D/Sprite2D" unique_id=769247246]
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(-1921.5, -2408)
@@ -13243,7 +13241,7 @@ scale = Vector2(1, 2049)
 texture = SubResource("AtlasTexture_cam_sky_top")
 centered = false
 
-[node name="CameraSkyOverscanBottom" type="Sprite2D" parent="Parallax2D/Sprite2D"]
+[node name="CameraSkyOverscanBottom" type="Sprite2D" parent="Parallax2D/Sprite2D" unique_id=543602187]
 show_behind_parent = true
 texture_filter = 1
 position = Vector2(-1921.5, 359)
@@ -15011,7 +15009,6 @@ mode = 1
 camera = NodePath("../Camera2D")
 zoom = 1.0625
 hud_safe_framing = true
-camera_position_offset = Vector2(0, 0)
 
 [node name="Room2" type="Node2D" parent="Functions" unique_id=1506880471 node_paths=PackedStringArray("custom_spawn_points", "doors", "door_visuals")]
 position = Vector2(-312, 336)
@@ -15054,7 +15051,6 @@ mode = 1
 camera = NodePath("../Camera2D")
 zoom = 1.0625
 hud_safe_framing = true
-camera_position_offset = Vector2(0, 0)
 
 [node name="Room3" type="Node2D" parent="Functions" unique_id=1673264392 node_paths=PackedStringArray("custom_spawn_points")]
 position = Vector2(2016, 336)
@@ -15081,10 +15077,9 @@ zone_size = Vector2(960, 768)
 camera = NodePath("../Camera2D")
 fit_zone_to_screen = true
 zoom = 0.717187
-priority = 1
 hud_safe_framing = true
-camera_position_offset = Vector2(0, 0)
 framing_room_size = Vector2(864, 440)
+priority = 1
 
 [node name="GateToArea2" type="StaticBody2D" parent="Functions" unique_id=346993145]
 position = Vector2(-1450, 372)
@@ -15210,11 +15205,10 @@ script = ExtResource("fk_camera")
 zone_size = Vector2(864, 504)
 camera = NodePath("../Camera2D")
 fit_zone_to_screen = true
-priority = 10
 zoom = 1.092857
 hud_safe_framing = true
-camera_position_offset = Vector2(0, 0)
 framing_room_size = Vector2(800, 440)
+priority = 10
 
 [node name="ArenaCamera2" type="Node2D" parent="Functions" unique_id=1906147194 node_paths=PackedStringArray("camera")]
 position = Vector2(-312, 336)
@@ -15222,11 +15216,9 @@ script = ExtResource("fk_camera")
 zone_size = Vector2(928, 504)
 camera = NodePath("../Camera2D")
 fit_zone_to_screen = true
-priority = 10
 zoom = 1.055172
 hud_safe_framing = true
-camera_position_offset = Vector2(0, 0)
 framing_room_size = Vector2(864, 440)
+priority = 10
 
-[node name="GameplayHUD" parent="." instance=ExtResource("fk_skill_keys")]
-
+[node name="GameplayHUD" parent="." unique_id=1150180677 instance=ExtResource("fk_skill_keys")]
