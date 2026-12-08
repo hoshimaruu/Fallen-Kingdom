@@ -91,6 +91,11 @@ func _find_characters() -> void:
 	_characters.clear()
 
 	for node in get_tree().get_nodes_in_group("players"):
+		if story_map == 3:
+			if not node is CharacterBody2D or not get_parent().is_ancestor_of(node):
+				continue
+			if String(node.get_parent().name) not in ["Player1", "Player2"]:
+				continue
 		var human_id: int = int(node.get("player_id"))
 
 		if human_id < 1 or human_id > max_players:
@@ -115,12 +120,42 @@ func _find_characters() -> void:
 # INPUT AND COOLDOWNS
 # =========================================================
 
-func can_story_switch() -> bool:
+# Map 3's opening controller is the sole caller, after loading/HUD exit.
+func activate_map3_gameplay() -> void:
+	story_map = 3
+	# Rebuild the list from the assigned resources; no shared pool fallback.
+	_scenes.clear()
+	for scene in [knight_scene, archer_scene, mage_scene, healer_scene]:
+		if scene != null:
+			_scenes.append(scene)
+	for human_id in range(1, max_players + 1):
+		PlayerSetupInput.setup_player(human_id)
+		var action := "p%d_switch" % human_id
+		# setup_player creates missing actions but does not bind them.
+		if InputMap.action_get_events(action).is_empty() and human_id in [1, 2]:
+			var key := InputEventKey.new()
+			key.physical_keycode = KEY_R if human_id == 1 else KEY_M
+			InputMap.action_add_event(action, key)
+	_find_characters()
+	set_physics_process(true)
+	var unlocked := StoryRecruitment.switching_unlocked(get_tree().root)
+	set_story_cutscene_locked(not unlocked)
+	print("[MAP 3 SWITCH] ready: recruited=%s, P1 recruit=%s, players=%s, scenes=%d, paused=%s, physics=%s" % [
+		str(unlocked), str(get_tree().root.get_meta(StoryRecruitment.P1_RECRUIT_KEY, "")),
+		str(_characters.keys()), _scenes.size(), str(get_tree().paused), str(is_physics_processing())])
+	if not unlocked:
+		push_warning("[MAP 3 SWITCH] No confirmed assignment; switching remains locked.")
+
+func can_story_switch(human_id: int = 0) -> bool:
 	if _story_cutscene_locked or story_map == 1:
 		return false
 	if story_map == 0:
 		return true
-	return StoryRecruitment.switching_unlocked(get_tree().root)
+	if not StoryRecruitment.switching_unlocked(get_tree().root):
+		return false
+	if story_map == 3 and StoryRecruitment.mage_revealed(get_tree().root) and human_id in [1, 2]:
+		return StoryRecruitment.owner_of(get_tree().root, "healer") == human_id
+	return true
 
 
 func set_story_cutscene_locked(locked: bool) -> void:
@@ -144,7 +179,10 @@ func _scene_available(scene: PackedScene, human_id: int) -> bool:
 
 
 func _physics_process(delta: float) -> void:
-	for human_id in _characters.keys():
+	# Poll both configured player actions in Map 3 even if registration
+	# failed, so a lost player reference cannot silently swallow all input.
+	var ids: Array = [1, 2] if story_map == 3 else _characters.keys()
+	for human_id in ids:
 		_cooldowns[human_id] = maxf(float(_cooldowns.get(human_id, 0.0)) - delta, 0.0)
 
 		var action := "p%d_switch" % human_id
@@ -155,11 +193,39 @@ func _physics_process(delta: float) -> void:
 			if not Input.is_action_pressed(action):
 				_wait_for_release.erase(human_id)
 			continue
-		if can_story_switch() and Input.is_action_just_pressed(action):
+		if Input.is_action_just_pressed(action):
+			if story_map == 3:
+				if not is_instance_valid(_characters.get(human_id)):
+					_find_characters()
+				print("[MAP 3 SWITCH] P%d request: %s" % [human_id, _map3_switch_status(human_id)])
+			if not can_story_switch(human_id):
+				continue
 			print("[SWITCHER] %s pressed" % action)
-
 			if not switch_character(human_id):
 				print("[SWITCHER] switch failed for Player%d (see messages above)" % human_id)
+
+
+func _map3_switch_status(human_id: int) -> String:
+	if _story_cutscene_locked:
+		return "cutscene or recruitment lock"
+	if not StoryRecruitment.switching_unlocked(get_tree().root):
+		return "missing confirmed recruitment"
+	if float(_cooldowns.get(human_id, 0.0)) > 0.0:
+		return "cooldown"
+	var actor = _characters.get(human_id)
+	if not is_instance_valid(actor):
+		return "active character not registered"
+	if actor.get("dead") == true:
+		return "active character is dead"
+	if actor.get("controlled") == false:
+		return "active character not controlled"
+	var class_id: String = actor.scene_file_path.get_file().get_basename().to_lower()
+	if StoryRecruitment.owner_of(get_tree().root, class_id) != human_id:
+		return "current class ownership mismatch: " + class_id
+	var target: PackedScene = _pick_next_scene(actor, human_id)
+	if target == null:
+		return "no owned alternate scene"
+	return "ready -> " + target.resource_path
 
 
 # Replaces the player's character with the next free class.
@@ -169,7 +235,7 @@ func _physics_process(delta: float) -> void:
 
 func switch_character(human_id: int) -> bool:
 	# Guard the public method too, not only keyboard input.
-	if not can_story_switch() or (story_map != 0 and not is_physics_processing()):
+	if not can_story_switch(human_id) or (story_map != 0 and not is_physics_processing()):
 		return false
 	if human_id < 1 or human_id > max_players or _wait_for_release.get(human_id, false):
 		return false

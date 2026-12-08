@@ -295,8 +295,8 @@ func _refresh(map: Node) -> void:
 			current[id] = player
 	respawn_roster.refresh(map, current)
 	var switcher: CharacterSwitcher = map.get_node_or_null("Functions/CharacterSwitcher") as CharacterSwitcher
-	var can_switch: bool = switcher != null and switcher.has_method("can_story_switch") and switcher.can_story_switch()
 	for index in range(2):
+		var can_switch: bool = switcher != null and switcher.can_story_switch(index + 1)
 		panels[index].refresh(current.get(index + 1) as Node, can_switch)
 	var stage: int = 1
 	for index in range(1, 4):

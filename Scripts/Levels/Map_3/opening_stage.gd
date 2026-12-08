@@ -4,6 +4,8 @@ const DialogueScene = preload("res://Scenes/UI/DialogueUI.tscn")
 const StagingScene = preload("res://Scenes/Map_3/OpeningStaging.tscn")
 const FadeScene = preload("res://Scenes/UI/Fade.tscn")
 const LoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
+const Map3StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
+const Map3TestSelection = preload("res://Scenes/UI/CharacterSelection.tscn")
 
 enum OpeningState { MAP_3_ENTERED, CUTSCENE_SETUP, DIALOGUE_ACTIVE,
 	DIALOGUE_COMPLETED, LOADING_SCREEN, GAMEPLAY_INITIALIZATION, GAMEPLAY_ACTIVE }
@@ -27,8 +29,14 @@ enum OpeningState { MAP_3_ENTERED, CUTSCENE_SETUP, DIALOGUE_ACTIVE,
 @onready var camera: Camera2D = $Camera2D
 @onready var spawn: Node2D = $PlayerSpawn
 
+@export_group("Map 3 direct scene testing (debug only)")
+## Only used when no live story session exists. Default restores the last
+## actual Map 2 choice. Explicit choices allow F6 testing before a cache exists.
+@export_enum("Last confirmed Map 2 choice", "Mage (test only)", "Healer (test only)") var direct_test_recruitment: int = 0
+
 var opening_state: OpeningState = OpeningState.MAP_3_ENTERED
 var _opening_started := false
+var _direct_debug_run := false
 var _physics_states: Dictionary = {}
 var _player_states: Dictionary = {}
 var _camera_states: Dictionary = {}
@@ -47,6 +55,18 @@ func _hold_arrival_without_dialogue() -> void:
 	pass
 
 func _ready() -> void:
+	# An F6 launch is a new game process, unlike the Map 2 -> Map 3 transition.
+	# Restore only a valid confirmed test assignment; never use a shared pool.
+	var test_choice := ""
+	match direct_test_recruitment:
+		1:
+			test_choice = "mage"
+		2:
+			test_choice = "healer"
+	var arrival_fade = get_node_or_null("/root/Fade")
+	_direct_debug_run = OS.is_debug_build() and (arrival_fade == null or not arrival_fade.is_map_loading())
+	if _direct_debug_run:
+		Map3StoryRecruitment.restore_direct_map3_test_selection(get_tree().root, test_choice)
 	super._ready()
 	opening_state = OpeningState.CUTSCENE_SETUP
 	if gameplay_hud != null:
@@ -186,7 +206,37 @@ func _run_opening() -> void:
 	if not is_inside_tree():
 		return
 	opening_state = OpeningState.DIALOGUE_COMPLETED
+	# A fresh F6 process has no Map 2 session. If no cached or explicit
+	# assignment is available, ask for a test assignment while controls
+	# remain locked. Never silently choose a recruit or expose all classes.
+	if _direct_debug_run and not Map3StoryRecruitment.switching_unlocked(get_tree().root):
+		await _resolve_direct_test_assignment()
+		if not is_inside_tree():
+			return
 	await _finish_opening()
+
+func _resolve_direct_test_assignment() -> void:
+	if not _direct_debug_run or Map3StoryRecruitment.switching_unlocked(get_tree().root):
+		return
+	if is_instance_valid(_dialogue):
+		_dialogue.queue_free()
+	if is_instance_valid(_indicator):
+		_indicator.hide()
+	var popup = Map3TestSelection.instantiate()
+	add_child(popup)
+	print("[MAP 3 SWITCH] Fresh debug run: choose the same P1 recruit as Map 2.")
+	while is_inside_tree():
+		var choice: String = await popup.selection_confirmed
+		if not is_inside_tree():
+			return
+		if Map3StoryRecruitment.restore_direct_map3_test_selection(get_tree().root, choice):
+			break
+		popup.reject_confirmation()
+	if not is_inside_tree():
+		return
+	await popup.close_popup()
+	if is_inside_tree():
+		popup.queue_free()
 
 func _finish_opening() -> void:
 	if opening_state != OpeningState.DIALOGUE_COMPLETED or is_instance_valid(_local_fade):
@@ -269,4 +319,8 @@ func _restore_controls() -> void:
 		if is_instance_valid(node):
 			node.set_physics_process(_physics_states[node])
 	_physics_states.clear()
-	character_switcher.set_story_cutscene_locked(false)
+	# Activate the actual gameplay switcher only after HUD/loading finish.
+	if not is_instance_valid(character_switcher):
+		push_error("[MAP 3 SWITCH] Missing CharacterSwitcher.")
+		return
+	character_switcher.activate_map3_gameplay()

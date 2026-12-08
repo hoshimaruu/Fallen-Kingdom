@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Scripts/Enemies/queen_bat.gd" id="1_ggqjg"]
+[ext_resource type="Script" path="res://Scripts/Bosses/queen_bat.gd" id="1_ggqjg"]
 [ext_resource type="Texture2D" path="res://Assets/Bosses/Queen/Queen_Bat_Attack.png" id="2_kgryy"]
 [ext_resource type="Texture2D" path="res://Assets/Bosses/Queen/Queen_Bat_Death.png" id="3_0x2q5"]
 [ext_resource type="Texture2D" path="res://Assets/Bosses/Queen/Queen_Bat_Fly.png" id="4_og0xs"]

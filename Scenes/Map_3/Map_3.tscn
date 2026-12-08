@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cij527rfv3u80" path="res://Assets/Environments/free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/Objects.png" id="9_uwd7u"]
 [ext_resource type="PackedScene" uid="uid://bdy40qav1uh8h" path="res://Scenes/Enemies/orc.tscn" id="9_v5hj4"]
 [ext_resource type="PackedScene" uid="uid://dpogqj67h2fyw" path="res://Scenes/Enemies/slime.tscn" id="10_vplvn"]
-[ext_resource type="PackedScene" uid="uid://y6651mvyca51" path="res://Scenes/Bosses/bishop.tscn" id="11_hjp72"]
+[ext_resource type="PackedScene" uid="uid://dcnbf7m3gq30" path="res://Scenes/Bosses/king.tscn" id="11_hjp72"]
 [ext_resource type="Texture2D" uid="uid://b0y6xdrviqgwb" path="res://Assets/Environments/free-pixel-art-dungeon-objects-asset-pack/PNG/supplies_objects.png" id="13_0pbj3"]
 [ext_resource type="Texture2D" uid="uid://rffyoor04pel" path="res://Assets/Environments/free-2d-top-down-pixel-dungeon-asset-pack/PNG/Objects.png" id="14_t2470"]
 [ext_resource type="Texture2D" uid="uid://bvgfkyqokbthq" path="res://Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tiled/Tiled_map.png" id="15_5gefk"]
@@ -114,6 +114,7 @@
 [ext_resource type="Texture2D" uid="uid://c31rcjb1i6bqo" path="res://Assets/Environments/Map_3/Architecture/throne_ruined_32x48.png" id="m3_throne"]
 [ext_resource type="Texture2D" uid="uid://bb34cnfg5tfx6" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_torn.png" id="m3_torn"]
 [ext_resource type="Texture2D" uid="uid://cn8pnk8nh6a2a" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_worn.png" id="m3_worn"]
+[ext_resource type="Script" path="res://Scripts/Levels/Map_3/avarion_boss_room.gd" id="fk_avarion_room"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_top"]
 atlas = ExtResource("1_t2470")
@@ -13151,10 +13152,10 @@ title = "Last defenders"
 
 [sub_resource type="Resource" id="FK_Room3_Wave1"]
 resource_local_to_scene = true
-resource_name = "TEMPORARY BOSS - replace with King and Queen"
+resource_name = "Avarion"
 script = ExtResource("fk_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("11_hjp72")])
-title = "TEMPORARY BOSS - replace with King and Queen"
+title = "Avarion"
 
 [sub_resource type="RectangleShape2D" id="FK_Gate2Shape"]
 size = Vector2(32, 264)
@@ -15054,7 +15055,7 @@ hud_safe_framing = true
 
 [node name="Room3" type="Node2D" parent="Functions" unique_id=1673264392 node_paths=PackedStringArray("custom_spawn_points")]
 position = Vector2(2016, 336)
-script = ExtResource("fk_room")
+script = ExtResource("fk_avarion_room")
 room_size = Vector2(864, 440)
 waves = Array[ExtResource("fk_wave")]([SubResource("FK_Room3_Wave1")])
 start_delay = 1.5

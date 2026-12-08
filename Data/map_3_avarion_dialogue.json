@@ -1,0 +1,83 @@
+{
+  "cutscenes": {
+    "avarion_intro": [
+      {
+        "speaker": "Avarion",
+        "lowerbox": "avarion",
+        "text": "Bow, mortals. You stand before a king who conquered death itself. This kingdom fell, yet I remain"
+      }
+    ],
+    "avarion_victory": [
+      {
+        "speaker": "Avarion",
+        "lowerbox": "avarion",
+        "text": "Immortality… was meant to preserve my greatness. Instead, it chained me to the ruin I created. My crown remains… but my kingdom is no more."
+      }
+    ],
+    "avarion_defeat": [
+      {
+        "speaker": "Avarion",
+        "lowerbox": "avarion",
+        "text": "Pathetic. Even death bowed to my will, Let your corpse join the kingdom you came to uncover"
+      }
+    ],
+    "tomyris_da1": [
+      {
+        "speaker": "Sera",
+        "lowerbox": "healer",
+        "text": "At last… the suffering ends. I longed to behold the faces of those lost to this forsaken realm."
+      },
+      {
+        "speaker": "Aurelian",
+        "lowerbox": "knight",
+        "text": "Now the sinner hath perished and the curse wanes… may I behold once more the world that nurtured me?"
+      },
+      {
+        "speaker": "Vaelis",
+        "lowerbox": "archer",
+        "text": "Truth now unveiled, let the world hear our cry… a vanished kingdom's secrets shall rise, and shake the heavens where its ashes lie."
+      },
+      {
+        "speaker": "Elarith",
+        "lowerbox": "mage",
+        "text": "NO… let truth remain entombed, lest grief claim me anew!"
+      }
+    ],
+    "tomyris_da2": [
+      {
+        "speaker": "Tomyris",
+        "lowerbox": "tomyris",
+        "text": "I was forced to marry a cruel king, and when I tried to flee, my husband took my children from me."
+      },
+      {
+        "speaker": "Tomyris",
+        "lowerbox": "tomyris",
+        "text": "I found my twins upon the altar, lifeless, while the King rejoiced as the ritual granted him immortality."
+      },
+      {
+        "speaker": "Tomyris",
+        "lowerbox": "tomyris",
+        "text": "His laughter consumed the last of my mercy, and with my dying strength, I cursed this kingdom to eternal life."
+      },
+      {
+        "speaker": "Tomyris",
+        "lowerbox": "tomyris",
+        "text": "Now you seek to uncover its legacy? I will erase this kingdom from history, even if I must bury you with it."
+      }
+    ],
+    "tomyris_victory": [
+      {
+        "speaker": "Tomyris",
+        "lowerbox": "tomyris",
+        "text": "Freedom once bade me dream of life beyond these walls… yet vengeance bound me unto my ruin. Let not my sins besmirch my children's innocence; unveil the King who bought immortality with countless lives in shame"
+      }
+    ],
+    "tomyris_defeat": [
+      {
+        "speaker": "Tomyris",
+        "lowerbox": "tomyris",
+        "text": "Thou hast failed to lay my sorrow to rest… now shall thy souls be bound to this kingdom, where grief knows neither death nor dawn."
+      }
+    ]
+  }
+}

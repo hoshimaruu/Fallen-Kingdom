@@ -26,6 +26,7 @@ const HEADS := [
 var _slots: Array[Slot] = []
 var _font: Font
 var _previous_count: int = -1
+var _mage_hidden: bool = false
 
 func _ready() -> void:
 	for holder in row.get_children():
@@ -45,7 +46,7 @@ func _apply_layout() -> void:
 		slot.scale = Vector2.ONE * factor
 		var connector: TextureRect = slot.get_node("Connector") as TextureRect
 		connector.position.x = 56.0 - 9.0 + portrait_spacing / factor * 0.5
-		slot.configure(HEADS[i], head_size / factor, countdown_font_size, _font, cooldown_ring_color, portrait_dim_intensity)
+		slot.configure(HEADS[3 if _mage_hidden and i == 2 else i], head_size / factor, countdown_font_size, _font, cooldown_ring_color, portrait_dim_intensity)
 
 func _set_count(count: int, animate: bool) -> void:
 	if count == _previous_count:
@@ -74,7 +75,11 @@ func refresh(map: Node, active_players: Dictionary) -> void:
 	if path == MAP1:
 		count = 2
 	elif path == MAP2 or path == MAP3:
-		count = 4 if recruited else 2
+		count = 3 if path == MAP3 and StoryRecruitment.mage_revealed(get_tree().root) else (4 if recruited else 2)
+	var betrayed: bool = count == 3
+	if betrayed != _mage_hidden:
+		_mage_hidden = betrayed
+		_apply_layout()
 	visible = count > 0
 	_set_count(count, _previous_count == 2 and count == 4)
 	var by_class: Dictionary = {}
@@ -83,7 +88,7 @@ func refresh(map: Node, active_players: Dictionary) -> void:
 			var id: String = player.scene_file_path.get_file().get_basename().to_lower()
 			by_class[id] = player
 	for i in range(count):
-		var player: Node = by_class.get(IDS[i]) as Node
+		var player: Node = by_class.get(IDS[3 if _mage_hidden and i == 2 else i]) as Node
 		# Switcher refuses switching away from dead characters; absent classes
 		# are living reserves in the supplied implementation.
 		var status: Dictionary = {}
