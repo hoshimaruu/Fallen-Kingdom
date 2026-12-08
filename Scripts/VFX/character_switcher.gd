@@ -3,7 +3,7 @@ extends Node
 
 # Replaces a player's character with a different class when they press
 # "pN_switch". The old character is removed and the new one appears in the
-# same spot. Two players can never be the same class.
+# same spot. Story maps enforce exclusive player-specific class ownership.
 #
 # Add ONE Node with this script to your main scene (not under a Player node).
 # Fill in the four scenes below in the Inspector.
@@ -15,6 +15,7 @@ signal character_switched(human_id: int, old_character, new_character)
 signal story_availability_changed
 
 const StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
+const SwitchEffect = preload("res://Scripts/VFX/character_switch_effect.gd")
 
 # Zero preserves legacy behavior in unrelated test scenes.
 @export_enum("Unrestricted", "Map 1", "Map 2", "Map 3") var story_map: int = 0
@@ -30,6 +31,13 @@ var _wait_for_release: Dictionary = {}
 @export_group("Rules")
 @export var max_players: int = 2
 @export var switch_cooldown: float = 0.4
+
+@export_group("Switch visuals")
+@export var switch_effect_enabled: bool = true
+@export_range(0.1, 2.0, 0.05) var switch_effect_duration: float = 0.8
+@export_range(24.0, 200.0, 1.0) var switch_effect_width: float = 100.0
+@export var switch_effect_feet_offset := Vector2(0, 8)
+var _switch_effects: Dictionary = {}
 
 # Keep the same health percentage on the new character (otherwise it spawns
 # at full health, which makes switching a free heal).
@@ -124,18 +132,15 @@ func set_story_cutscene_locked(locked: bool) -> void:
 	story_availability_changed.emit()
 
 
-func _scene_available(scene: PackedScene) -> bool:
+func _scene_available(scene: PackedScene, human_id: int) -> bool:
 	if story_map == 0:
 		return true
-	if scene == knight_scene or scene == archer_scene:
-		return true
-	if story_map == 1:
+	if scene == null or human_id not in [1, 2]:
 		return false
-	if scene == mage_scene:
-		return StoryRecruitment.is_character_unlocked(get_tree().root, "mage")
-	if scene == healer_scene:
-		return StoryRecruitment.is_character_unlocked(get_tree().root, "healer")
-	return false
+	var character_id: String = scene.resource_path.get_file().get_basename().to_lower()
+	if story_map == 1 and character_id not in ["knight", "archer"]:
+		return false
+	return StoryRecruitment.is_character_unlocked(get_tree().root, character_id) and StoryRecruitment.owner_of(get_tree().root, character_id) == human_id
 
 
 func _physics_process(delta: float) -> void:
@@ -183,9 +188,14 @@ func switch_character(human_id: int) -> bool:
 	if story_map != 0 and (old.get("dead") == true or old.get("controlled") == false):
 		return false
 
+	if story_map in [2, 3]:
+		var old_id: String = old.scene_file_path.get_file().get_basename().to_lower()
+		if StoryRecruitment.owner_of(get_tree().root, old_id) != human_id:
+			return false
+
 	var next_scene: PackedScene = _pick_next_scene(old, human_id)
 
-	if next_scene == null or not _scene_available(next_scene):
+	if next_scene == null or not _scene_available(next_scene, human_id):
 		print("[SWITCHER] no free scene (assigned: %d, current scene file: '%s')" % [_scenes.size(), old.scene_file_path])
 		return false
 
@@ -232,11 +242,30 @@ func switch_character(human_id: int) -> bool:
 
 	_characters[human_id] = new_character
 	_cooldowns[human_id] = switch_cooldown
+	_play_switch_effect(human_id, new_character)
 
 	print("[SWITCHER] Player%d: %s -> %s" % [human_id, old_name, next_scene.resource_path.get_file()])
 	character_switched.emit(human_id, old, new_character)
 
 	return true
+
+
+func _play_switch_effect(human_id: int, character: Node2D) -> void:
+	var previous = _switch_effects.get(human_id)
+	if is_instance_valid(previous):
+		previous.queue_free()
+	_switch_effects.erase(human_id)
+	if not switch_effect_enabled:
+		return
+	var effect := Node2D.new()
+	effect.set_script(SwitchEffect)
+	effect.set("target", character)
+	effect.set("duration", switch_effect_duration)
+	effect.set("effect_width", switch_effect_width)
+	effect.set("feet_offset", switch_effect_feet_offset)
+	# Sibling of characters: independent of sprite scale, facing and replacement.
+	get_tree().current_scene.add_child(effect)
+	_switch_effects[human_id] = effect
 
 
 # =========================================================
@@ -279,7 +308,7 @@ func _remove_character(old) -> void:
 	old.queue_free()
 
 
-# Next scene in the list that the other player is not using.
+# Next scene in the player-owned pool (legacy test scenes retain free cycling).
 func _pick_next_scene(current, human_id: int) -> PackedScene:
 	var start: int = _scene_index(current)
 	var taken: Array[int] = []
@@ -291,7 +320,7 @@ func _pick_next_scene(current, human_id: int) -> PackedScene:
 	for offset in range(1, _scenes.size() + 1):
 		var index: int = (start + offset) % _scenes.size()
 
-		if index == start or taken.has(index) or not _scene_available(_scenes[index]):
+		if index == start or taken.has(index) or not _scene_available(_scenes[index], human_id):
 			continue
 
 		return _scenes[index]

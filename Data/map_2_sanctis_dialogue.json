@@ -1,0 +1,28 @@
+{
+  "sanctis_intro": [
+    {
+      "speaker": "Sanctis",
+      "lowerbox": "sanctis",
+      "text": "Do not fear the dead, wanderers. Fear the truth that made them so. For beneath this kingdom lies a sacrifice still awaiting its peace."
+    }
+  ],
+  "sanctis_victory": [
+    {
+      "speaker": "Sanctis",
+      "lowerbox": "sanctis",
+      "text": "We called it salvation… yet blood answered blood. The King sought eternity, the Queen sought solace, and the children paid the price."
+    },
+    {
+      "speaker": "Sanctis",
+      "lowerbox": "sanctis",
+      "text": "Where the crown rests, your next trial awaits."
+    }
+  ],
+  "sanctis_defeat": [
+    {
+      "speaker": "Sanctis",
+      "lowerbox": "sanctis",
+      "text": "Your faith crumbles before death. Perhaps the truth frightens you into prayer."
+    }
+  ]
+}

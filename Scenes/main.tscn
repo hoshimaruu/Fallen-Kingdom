@@ -7,71 +7,15 @@
 [ext_resource type="Script" uid="uid://yn22n1mauvcl" path="res://Scripts/VFX/character_switcher.gd" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://bkpsu021qa7ys" path="res://Scenes/Players/Healer/healer.tscn" id="7_hptm8"]
 
-[sub_resource type="RectangleShape2D" id="ArenaWallHorizontal"]
-size = Vector2(1200, 48)
-
-[sub_resource type="RectangleShape2D" id="ArenaWallVertical"]
-size = Vector2(48, 640)
-
 [node name="Main" type="Node2D" unique_id=956380312]
 y_sort_enabled = true
 position = Vector2(513, 336)
-
-[node name="ArenaFloor" type="Polygon2D" parent="." unique_id=1259700101]
-z_index = -100
-color = Color(0.11, 0.16, 0.17, 1)
-polygon = PackedVector2Array(-600, -320, 600, -320, 600, 320, -600, 320)
-
-[node name="ArenaTrim" type="Line2D" parent="." unique_id=1259700102]
-z_index = -90
-points = PackedVector2Array(-552, -270, 552, -270, 552, 270, -552, 270, -552, -270)
-closed = true
-width = 8.0
-default_color = Color(0.73, 0.52, 0.23, 1)
-
-[node name="ArenaInnerTrim" type="Line2D" parent="." unique_id=1259700103]
-z_index = -90
-points = PackedVector2Array(-540, -258, 540, -258, 540, 258, -540, 258, -540, -258)
-closed = true
-width = 2.0
-default_color = Color(0.31, 0.39, 0.37, 1)
-
-[node name="ArenaWalls" type="Node2D" parent="." unique_id=1259700104]
-
-[node name="NorthWall" type="StaticBody2D" parent="ArenaWalls" unique_id=1259700105]
-position = Vector2(0, -344)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="ArenaWalls/NorthWall" unique_id=1259700106]
-shape = SubResource("ArenaWallHorizontal")
-
-[node name="SouthWall" type="StaticBody2D" parent="ArenaWalls" unique_id=1259700107]
-position = Vector2(0, 344)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="ArenaWalls/SouthWall" unique_id=1259700108]
-shape = SubResource("ArenaWallHorizontal")
-
-[node name="WestWall" type="StaticBody2D" parent="ArenaWalls" unique_id=1259700109]
-position = Vector2(-624, 0)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="ArenaWalls/WestWall" unique_id=1259700110]
-shape = SubResource("ArenaWallVertical")
-
-[node name="EastWall" type="StaticBody2D" parent="ArenaWalls" unique_id=1259700111]
-position = Vector2(624, 0)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="ArenaWalls/EastWall" unique_id=1259700112]
-shape = SubResource("ArenaWallVertical")
 
 [node name="Player1" type="Node2D" parent="." unique_id=1598986193]
 position = Vector2(-362, -41)
 
 [node name="Knight" parent="Player1" unique_id=1381069752 instance=ExtResource("2_ynf5e")]
 position = Vector2(-18, -2)
-attack2_damage = 100
 
 [node name="Player2" type="Node2D" parent="." unique_id=505823182]
 position = Vector2(-375, 110)
@@ -80,14 +24,12 @@ position = Vector2(-375, 110)
 position = Vector2(334, -10)
 
 [node name="Queen" parent="enemies" unique_id=284871488 instance=ExtResource("2_21xkr")]
-arena_bounds = Rect2(-47, 56, 1120, 560)
-victory_music = null
+position = Vector2(-334, 10)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=951988641]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=385334350]
-position = Vector2(-12, 8)
-zoom = Vector2(0.8, 0.8)
+position = Vector2(62, -14)
 
 [node name="CharacterSwitcher" type="Node2D" parent="." unique_id=30834814]
 position = Vector2(7, -223)

@@ -1,6 +1,7 @@
 extends CanvasLayer
 ## Reusable lower-third. It knows only dialogue data and never starts a battle.
 signal completed(cutscene_id: String, reason: String)
+signal speaker_changed(speaker: String)
 
 const DialoguePixelFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font.gd")
 const REFERENCE_SIZE := Vector2(1820, 560)
@@ -14,6 +15,7 @@ const REFERENCE_VIEWPORT := Vector2(1920, 1080)
 @export_range(0.05, 2.0, 0.05) var exit_duration: float = 0.25
 @export_range(0.0, 400.0, 1.0) var entrance_distance: float = 100.0
 @export var skip_available: bool = true
+@export_range(0.0, 0.5, 0.01) var advance_debounce: float = 0.0
 @export_range(16, 64, 8) var dialogue_text_size: int = 40
 @export_range(16, 64, 8) var speaker_name_size: int = 40
 @export var interface_offset: Vector2 = Vector2.ZERO
@@ -37,6 +39,7 @@ var _reveal: float = 0.0
 var _total: int = 0
 var _panel_image: Image
 var _finish_reason: String = ""
+var _last_advance_ms: int = -1000
 
 func _ready() -> void:
 	get_viewport().size_changed.connect(_resize)
@@ -112,6 +115,7 @@ func begin_cutscene(cutscene_id: String) -> bool:
 	if _pages.is_empty():
 		return false
 	_active_id = cutscene_id
+	_last_advance_ms = -1000
 	_page_index = 0
 	_phase = "entering"
 	_finish_reason = ""
@@ -159,6 +163,7 @@ func _show_page() -> void:
 	if _panel_image != null and _panel_image.is_compressed():
 		_panel_image.decompress()
 	speaker_name.text = page["speaker"]
+	speaker_changed.emit(speaker_name.text)
 	dialogue_text.text = page["text"]
 	dialogue_text.visible_characters = 0
 	_total = dialogue_text.get_total_character_count()
@@ -186,6 +191,10 @@ func _on_lowerbox_input(event: InputEvent) -> void:
 		return
 	if _panel_image.get_pixelv(pixel).a < 0.1:
 		return
+	var now := Time.get_ticks_msec()
+	if now - _last_advance_ms < int(advance_debounce * 1000.0):
+		return
+	_last_advance_ms = now
 	if _reveal < _total:
 		_reveal = float(_total)
 		dialogue_text.visible_characters = -1
