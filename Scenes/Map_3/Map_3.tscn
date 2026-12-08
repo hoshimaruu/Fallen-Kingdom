@@ -29,7 +29,7 @@
 [ext_resource type="Script" uid="uid://chwsqj7jqptsn" path="res://Scripts/Levels/battle_room.gd" id="fk_room"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameplayHUD.tscn" id="fk_skill_keys"]
 [ext_resource type="Script" uid="uid://daj8xe556jm6l" path="res://Scripts/Levels/player_spawn.gd" id="fk_spawn"]
-[ext_resource type="Script" uid="uid://dmsungyctb2lt" path="res://Scripts/Levels/stage_functions.gd" id="fk_stage"]
+[ext_resource type="Script" path="res://Scripts/Levels/Map_3/opening_stage.gd" id="fk_stage"]
 [ext_resource type="Script" uid="uid://yn22n1mauvcl" path="res://Scripts/VFX/character_switcher.gd" id="fk_switcher"]
 [ext_resource type="Script" uid="uid://u4mmjepqf63q" path="res://Scripts/Levels/encounter_wave.gd" id="fk_wave"]
 [ext_resource type="Texture2D" uid="uid://covqtwvi0kjgk" path="res://Assets/Environments/Map_3/Architecture/advanced_arch_1.png" id="m3a_Architecture_advanced_arch_1"]

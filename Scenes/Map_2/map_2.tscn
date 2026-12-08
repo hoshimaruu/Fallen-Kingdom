@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameplayHUD.tscn" id="fk_skill_keys"]
 [ext_resource type="Script" uid="uid://daj8xe556jm6l" path="res://Scripts/Levels/player_spawn.gd" id="fk_spawn"]
 [ext_resource type="Script" uid="uid://cc8eoim8uk0g8" path="res://Scripts/Levels/Map_2/recruitment_stage.gd" id="fk_stage"]
+[ext_resource type="Script" uid="uid://b1krayit2olep" path="res://Scripts/Levels/Map_2/stage3_exit_wall.gd" id="fk_stage3_exit_wall"]
 [ext_resource type="Script" uid="uid://yn22n1mauvcl" path="res://Scripts/VFX/character_switcher.gd" id="fk_switcher"]
 [ext_resource type="Script" uid="uid://u4mmjepqf63q" path="res://Scripts/Levels/encounter_wave.gd" id="fk_wave"]
 [ext_resource type="Texture2D" uid="uid://be30gailfs0s" path="res://Assets/Environments/Map_2/Tilesets/twilight_stone_16.png" id="m2_001"]
@@ -12090,6 +12091,16 @@ position = Vector2(2868, 156)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("m2_031")
 
+[node name="NorthRail64EastJoin" type="Sprite2D" parent="Map2_Environment/Architecture" unique_id=292988703]
+z_index = -4
+texture_filter = 1
+position = Vector2(2904, 141)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("m2_031")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 20)
+
 [node name="Passage0Top0" type="Sprite2D" parent="Map2_Environment/Architecture" unique_id=1895022705]
 z_index = -2
 texture_filter = 1
@@ -13397,6 +13408,16 @@ position = Vector2(2868, 646)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("m2_031")
 
+[node name="SouthRail64EastJoin" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1043080460]
+z_index = 2
+texture_filter = 1
+position = Vector2(2904, 631)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("m2_031")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 20)
+
 [node name="Passage0Bottom0" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1495886468]
 z_index = 1
 texture_filter = 1
@@ -13506,65 +13527,12 @@ texture_filter = 1
 position = Vector2(-2317, 624)
 texture = ExtResource("m2_032")
 
-[node name="EastEnd0" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=372588914]
-z_index = 1
+[node name="Stage3ExitWall" type="Node2D" parent="Map2_Environment/Foreground" unique_id=1960795544]
+z_index = -4
 texture_filter = 1
-position = Vector2(2941, 192)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd1" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1186820988]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 240)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd2" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1745736]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 288)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd3" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1592791149]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 336)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd4" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=961249338]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 384)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd5" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1805266316]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 432)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd6" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1067415949]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 480)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd7" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1149729226]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 528)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd8" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=61649785]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 576)
-texture = ExtResource("m2_032")
-
-[node name="EastEnd9" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1857790088]
-z_index = 1
-texture_filter = 1
-position = Vector2(2941, 624)
-texture = ExtResource("m2_032")
+position = Vector2(2928, 60)
+scale = Vector2(1.5, 1.5)
+script = ExtResource("fk_stage3_exit_wall")
 
 [node name="ForegroundHouse0" type="Sprite2D" parent="Map2_Environment/Foreground" unique_id=1163820147]
 z_index = 1
@@ -14259,13 +14227,6 @@ position = Vector2(-2316, 408)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Map2_Environment/Collisions/WestEnd" unique_id=1549035885]
-shape = SubResource("Map2Rect1")
-
-[node name="EastEnd" type="StaticBody2D" parent="Map2_Environment/Collisions" unique_id=1090442856]
-position = Vector2(2940, 408)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Map2_Environment/Collisions/EastEnd" unique_id=1391829647]
 shape = SubResource("Map2Rect1")
 
 [node name="Passage0North" type="StaticBody2D" parent="Map2_Environment/Collisions" unique_id=2137311916]
@@ -14971,7 +14932,7 @@ camera = NodePath("../Camera2D")
 fit_zone_to_screen = true
 zoom = 0.658065
 hud_safe_framing = true
-framing_room_size = Vector2(1360, 336)
+framing_room_size = Vector2(1680, 624)
 priority = 1
 
 [node name="GateToArea2" type="StaticBody2D" parent="Functions" unique_id=740701613]

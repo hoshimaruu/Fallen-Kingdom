@@ -1,0 +1,54 @@
+{
+  "source": "Fallen-Kingdom(8).rar, Scenes/Map_1/Map_1.tscn, Assets/Node2D/Forest_Decors",
+  "native_tile_px": 16,
+  "original_map1_scale": [
+    1.5,
+    1.5
+  ],
+  "suggested_map2_scale": [
+    1.5,
+    1.5
+  ],
+  "source_atlases": {
+    "6": "Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tileset/Gate.png",
+    "7": "Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tileset/Tiled_Map.png"
+  },
+  "assets": {
+    "wall_row_a.png": {
+      "size": [
+        64,
+        16
+      ],
+      "mode": "RGBA"
+    },
+    "wall_row_b.png": {
+      "size": [
+        64,
+        16
+      ],
+      "mode": "RGBA"
+    },
+    "wall_repeat.png": {
+      "size": [
+        64,
+        32
+      ],
+      "mode": "RGBA"
+    },
+    "wall_door_closed.png": {
+      "size": [
+        64,
+        80
+      ],
+      "mode": "RGBA"
+    },
+    "wall_end_cap.png": {
+      "size": [
+        64,
+        16
+      ],
+      "mode": "RGBA"
+    }
+  },
+  "assembly": "Alternate A/B rows or repeat wall_repeat vertically. Door module replaces five rows (starting on A; continue with B after it). No stretching, no tower. End cap optional."
+}

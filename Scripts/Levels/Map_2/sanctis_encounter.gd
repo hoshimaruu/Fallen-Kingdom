@@ -823,6 +823,7 @@ func _retry() -> void:
 	if state != State.RETRY_POPUP:
 		return
 	state = State.RETRY_INITIALIZATION
+	_gate_rearm = false
 	for visual in _defeated_visuals:
 		if is_instance_valid(visual):
 			visual.queue_free()
@@ -880,13 +881,12 @@ func _retry() -> void:
 	_activate_combat()
 
 func _gate_rect() -> Rect2:
-	# Castle gate art is north of the traversable arena, not at its east
-	# edge. The reachable approach lies inside the original Room3 boundary.
-	var arena := room.get_global_rect()
-	var gate := stage.get_parent().get_node_or_null("Map2_Environment/Architecture/GateDoor") as Node2D
-	var x: float = gate.global_position.x if gate != null else arena.get_center().x
-	var d: float = stage.sanctis_gate_distance
-	return Rect2(Vector2(x - d, arena.position.y + 8.0), Vector2(d * 2.0, d))
+	# The northern castle gate is decorative. The static eastern door owns
+	# the actual interaction rectangle; never fall back to the old gate.
+	var wall = stage.get_parent().get_node_or_null("Map2_Environment/Foreground/Stage3ExitWall")
+	if not is_instance_valid(wall) or not wall.has_method("get_approach_rect"):
+		return Rect2()
+	return wall.get_approach_rect(stage.sanctis_gate_distance)
 
 func _advance() -> void:
 	if state != State.MAP_TRANSITION:

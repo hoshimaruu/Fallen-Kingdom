@@ -23,6 +23,8 @@ func change_scene_with_fade(scene_path: String) -> Error:
 	var current: Node = get_tree().current_scene
 	if current != null and current.scene_file_path == MAIN_MENU and scene_path in [MAP1, MAP1_BINARY]:
 		return await load_map_with_screen(scene_path, get_tree().paused)
+	if current != null and current.scene_file_path == MAP2 and scene_path == MAP3:
+		return await load_map_with_screen(scene_path, get_tree().paused)
 	print("Fading to black...")
 	await fade(1.0, 0.3).finished
 
@@ -50,6 +52,7 @@ func change_scene_with_fade(scene_path: String) -> Error:
 signal map_loading_finished
 const MapLoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
 const StoryRecruitment = preload("res://Scripts/Systems/story_recruitment.gd")
+const Map3OpeningArrival = preload("res://Scripts/Levels/Map_3/opening_arrival.gd")
 const MAP1 := "res://Scenes/Map_1/Map_1.tscn"
 const MAP1_BINARY := "res://Scenes/Map_1/Map_1.scn"
 const MAP2 := "res://Scenes/Map_2/map_2.tscn"
@@ -75,6 +78,9 @@ func load_map_with_screen(destination: String, previous_pause: bool) -> Error:
 		return ERR_INVALID_PARAMETER
 	if tree.current_scene.scene_file_path in [MAP1, MAP1_BINARY] and destination == MAP2 and not StoryRecruitment.switching_unlocked(tree.root):
 		return await _enter_map2_opening(previous_pause)
+	# Map 3 reveals the opening dialogue before showing its local loading UI.
+	if tree.current_scene.scene_file_path == MAP2 and destination == MAP3:
+		return await Map3OpeningArrival.enter(self, destination, previous_pause)
 	_map_loading = true
 	tree.paused = true
 	var overlay = MapLoadingScreen.instantiate()

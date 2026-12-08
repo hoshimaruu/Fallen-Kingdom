@@ -1,0 +1,27 @@
+{
+  "map": 3,
+  "cutscenes": {
+    "opening": [
+      {
+        "speaker": "Elarith",
+        "lowerbox": "mage",
+        "text": "Beneath these halls, greatness festers into ruin… what begins as a crown's glory may end as its curse."
+      },
+      {
+        "speaker": "Vaelis",
+        "lowerbox": "archer",
+        "text": "Thou speakest as though the crown itself were guilty… yet what king would let his kingdom perish by his own hand"
+      },
+      {
+        "speaker": "Sera",
+        "lowerbox": "healer",
+        "text": "Heed not the crown nor its sins… I seek but the souls that vanished, praying they  May they find peace, and flourish in life's embrace."
+      },
+      {
+        "speaker": "Aurelian",
+        "lowerbox": "knight",
+        "text": "Let the sinner be unveiled, and the truth unearthed… for the innocent shall bear their burden no longer."
+      }
+    ]
+  }
+}

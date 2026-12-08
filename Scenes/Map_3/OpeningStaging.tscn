@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[node name="OpeningStaging" type="Node2D"]
+
+[node name="Aurelian" type="Marker2D" parent="."]
+position = Vector2(0, -72)
+
+[node name="Vaelis" type="Marker2D" parent="."]
+position = Vector2(112, -24)
+
+[node name="Elarith" type="Marker2D" parent="."]
+position = Vector2(0, 24)
+
+[node name="Sera" type="Marker2D" parent="."]
+position = Vector2(112, 72)
+
+[node name="CameraAnchor" type="Marker2D" parent="."]
+position = Vector2(240, 68)
