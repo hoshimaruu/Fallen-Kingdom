@@ -424,7 +424,7 @@ collision_mask = 2
 position = Vector2(12.375, 0)
 shape = SubResource("RectangleShape2D_vh0fs")
 
-[node name="Barrier" type="AnimatedSprite2D" parent="." unique_id=1865694274]
+[node name="PartyShieldTemplate" type="AnimatedSprite2D" parent="." unique_id=1865694274]
 visible = false
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_shdg7")

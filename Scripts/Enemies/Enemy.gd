@@ -141,6 +141,11 @@ func _on_death() -> void:
 	pass
 
 
+# A boss can play its fall before the room receives the defeat signal.
+func _play_death_cinematic() -> bool:
+	return false
+
+
 # =========================================================
 # READY
 # =========================================================
@@ -726,13 +731,17 @@ func die() -> void:
 	collision_shape.set_deferred("disabled", true)
 	set_physics_process(false)
 
+	var played_fall: bool = await _play_death_cinematic()
+	if not is_inside_tree():
+		return
+
 	died.emit(self)
 	_log("DIED")
 	_on_death()
 
 	var has_death_animation: bool = _has_animation(death_animation)
 
-	if has_death_animation:
+	if has_death_animation and not played_fall:
 		_restart_animation(death_animation)
 		await animated_sprite.animation_finished
 

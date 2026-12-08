@@ -45,6 +45,8 @@ signal meteor_shower_started
 signal bats_summoned(count: int)
 signal false_death
 signal phase_two_started
+signal final_stand_started
+signal final_stand_ended
 
 # =========================================================
 # ANIMATIONS
@@ -77,6 +79,10 @@ signal phase_two_started
 @export var action_cooldown: float = 1.2
 # 1.0 = normal. 1.5 = every cooldown 50% longer. Use it to balance the fight.
 @export var cooldown_multiplier: float = 1.0
+# Red warning circles are drawn squashed by this much. 1.0 = a true circle, which
+# is exactly the area that hurts. Lower it (0.6) for the old "ground" look, but then
+# the real hit area is taller than the drawing.
+@export_range(0.3, 1.0) var warning_squash: float = 1.0
 
 # =========================================================
 # FIREBALL (basic attack)
@@ -203,6 +209,8 @@ func _spawn_warning(world_pos: Vector2, radius: float, duration: float, color: C
 	ring.radius = radius
 	ring.duration = duration
 	ring.color = color
+	ring.squash = warning_squash
+	ring.slack = target_hit_slack
 
 	get_parent().add_child(ring)
 	ring.global_position = world_pos
@@ -263,7 +271,7 @@ func _still_time_of(player) -> float:
 # =========================================================
 
 func _expose(duration: float) -> void:
-	if dead or duration <= 0.0:
+	if dead or cinematic_active or final_stand or duration <= 0.0:
 		return
 
 	var was_exposed: bool = exposed_left > 0.0
@@ -306,13 +314,20 @@ func _on_bat_died(_bat) -> void:
 func take_damage(damage: int, do_stagger: bool = false) -> void:
 	if dead or cinematic_active or damage <= 0:
 		return
+	if final_stand:
+		_show_immune()
+		return
 
-	if phase_two and exposed_left <= 0.0:
+	if phase_two and not _last_stand_survived and exposed_left <= 0.0:
 		_show_immune()
 		return
 
 	if exposed_left > 0.0:
 		damage = roundi(float(damage) * exposed_damage_multiplier)
+	if phase_two and final_stand_enabled and not _last_stand_survived and damage >= health:
+		health = 1
+		_begin_final_stand()
+		return
 
 	# The killing blow of phase one: she falls, then rises again.
 	if phase_two_enabled and not phase_two and damage >= health:
@@ -336,17 +351,21 @@ func _show_immune() -> void:
 
 	if _immune_cooldown <= 0.0:
 		_immune_cooldown = 0.7
-		_float_text("SHIELDED", shield_color)
+
+		if final_stand:
+			_float_text("INVULNERABLE", final_stand_shield_color)
+		else:
+			_float_text("SHIELDED", shield_color)
 
 
-func _float_text(text: String, color: Color) -> void:
+func _float_text(text: String, color: Color, start_y: float = -92.0) -> void:
 	var label := Label.new()
 	label.text = text
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", Color.BLACK)
 	label.add_theme_constant_override("outline_size", 4)
 	label.add_theme_font_size_override("font_size", 16)
-	label.position = Vector2(-34.0, -92.0)
+	label.position = Vector2(-34.0, start_y)
 	label.z_index = 100
 	add_child(label)
 
@@ -370,14 +389,15 @@ func _start_music() -> void:
 	var player := BossMusicPlayer.new()
 	player.name = "QueenMusic"
 	get_tree().root.add_child(player)
-	player.setup(boss_music, music_bus, music_volume_db, music_phase_two_start, music_phase_two_loop_end)
+	player.setup(boss_music, music_bus, music_volume_db, 0.0)
 	player.loop_phase_one = music_loop_phase_one
 	player.loop_crossfade = music_loop_crossfade
 	player.start(music_fade_in)
 	_music = player
 
-	# Already in phase two (for example after a debug jump): skip to that part.
-	if phase_two:
+	if final_stand or _last_stand_survived:
+		_music.change_track(final_stand_music, music_switch_fade)
+	elif phase_two:
 		_music_phase_two()
 
 
@@ -387,15 +407,9 @@ func _music_duck() -> void:
 		_music.duck(music_cinematic_duck_db, 0.7)
 
 
-# Crossfades the song into its second part.
 func _music_phase_two() -> void:
-	if _music_switched:
-		return
-
-	_music_switched = true
-
 	if is_instance_valid(_music):
-		_music.go_phase_two(music_switch_fade)
+		_music.change_track(phase_two_music, music_switch_fade)
 
 
 func _music_stop() -> void:
@@ -447,8 +461,978 @@ func _begin_false_death() -> void:
 	_enter_phase_two(id)
 
 
+const FINAL_POOLS: Array = [
+	["big_meteor", "spiral", "fire_nova", "blink"],
+	["twin_meteor", "spiral", "fire_nova", "blink", "meteor_ring", "meteor_sweep", "frost_wail"],
+	["triple_meteor", "big_meteor", "spiral_storm", "double_nova", "blink", "meteor_ring", "meteor_rain", "frost_wail"],
+]
+
+
+# =========================================================
+# LAST STAND (phase three)
+# =========================================================
+#
+# Her last blow while she is exposed does not kill her. She drops to 1 HP, the
+# fight "ends", and the heroes lower their weapons and WALK AWAY. Then she rises
+# with nothing left to lose: for final_stand_duration seconds (150 = 2:30) she
+# cannot be hurt and the players only have to SURVIVE. A timer counts down at the
+# top of the screen. The longer it runs, the more desperate her moves get:
+#
+#   Tier 1 (first third)   ARMAGEDDON (one giant meteor), Fire Storm, Fire Nova,
+#                          Shadow Step
+#   Tier 2 (second third)  + Twin Meteors, Judgment (meteor ring), Meteor Road,
+#                            How Cold... (slow + bats)
+#   Tier 3 (last third)    + Heavens Fall (three giant meteors), Meteor Rain,
+#                            Twin Nova, Fire Tempest (three-armed storm)
+#
+# Every move is telegraphed and she rests between moves, so it is hard but fair.
+# Tune it with final_stand_intensity and final_stand_damage_scale.
+# When the timer ends she collapses, her fire dies out and she is EXPOSED with a
+# sliver of health: finish her.
+
+func _begin_final_stand() -> void:
+	if cinematic_active or final_stand:
+		return
+
+	cinematic_active = true
+	_final_token += 1
+
+	var id: int = _begin_action(null)
+	animated_sprite.speed_scale = 1.0
+	exposed_left = 0.0
+	animated_sprite.self_modulate = Color.WHITE
+	_restore_after_teleport()
+	_clear_hazards()
+
+	_log("LAST STAND")
+	_music_duck()
+
+	if cinematic_enabled:
+		await _play_last_stand_cinematic()
+	else:
+		if _has_animation(death_animation):
+			animated_sprite.play(death_animation)
+
+		await _real_wait(1.2)
+
+	if dead or not is_inside_tree():
+		return
+
+	_start_last_stand(id)
+
+
+func _start_last_stand(id: int) -> void:
+	final_stand = true
+	cinematic_active = false
+	health = 1
+	final_stand_time_left = final_stand_duration
+
+	_final_busy = false
+	_final_rest_left = 1.6 / maxf(final_stand_intensity, 0.1)
+	_final_since_big = 0
+	_final_since_teleport = 0
+	_final_last_move = ""
+	_final_move_count = 0
+	_final_extra_rest = 0.0
+
+	# She burns with a red glow and her aura sprite.
+	base_modulate = final_stand_tint
+	_refresh_color()
+	_add_final_aura()
+
+	_end_action(id, 1.0)
+	_play_if_not(idle_animation)
+
+	if is_instance_valid(_music):
+		_music.change_track(final_stand_music, music_switch_fade)
+
+	_create_final_stand_timer()
+	_announce_final_move("SURVIVE!")
+
+	_log("FINAL BATTLE | SURVIVE FOR %.0f SECONDS" % final_stand_duration)
+	final_stand_started.emit()
+
+
+func _add_final_aura() -> void:
+	if is_instance_valid(_final_aura):
+		return
+
+	var aura: AnimatedSprite2D = _make_fx_sprite(enraged_aura_animation, true)
+
+	if aura != null:
+		aura.position = Vector2(0.0, -14.0)
+		aura.z_index = -1
+		aura.modulate = Color(1.0, 0.45, 0.35, 0.9)
+		add_child(aura)
+		_final_aura = aura
+
+
+func _remove_final_aura() -> void:
+	if is_instance_valid(_final_aura):
+		_final_aura.queue_free()
+
+	_final_aura = null
+
+
+# ---------------------------------------------------------
+# The cinematic: she falls, the heroes walk away, she rises.
+# ---------------------------------------------------------
+
+func _play_last_stand_cinematic() -> void:
+	var cam: Camera2D = get_viewport().get_camera_2d()
+	var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
+	var ui: Dictionary = _build_cinematic_ui()
+	var layer: CanvasLayer = ui["layer"]
+	var old_cam_pos: Vector2 = cam.global_position if cam != null else Vector2.ZERO
+	var old_cam_zoom: Vector2 = cam.zoom if cam != null else Vector2.ONE
+	var old_process_mode: Node.ProcessMode = process_mode
+	var lines: Array[String] = final_stand_caption_lines
+	var walkers: Array = []
+
+	_cinematic_layer = layer
+
+	# 1) The last blow: slow motion, she collapses and stays on the ground.
+	if _has_animation(death_animation):
+		animated_sprite.play(death_animation)
+
+	Engine.time_scale = slow_motion_speed
+	await _real_wait(0.9)
+	Engine.time_scale = 1.0
+
+	if not is_inside_tree():
+		layer.queue_free()
+		return
+
+	if animated_sprite.is_playing() and animated_sprite.animation == death_animation:
+		await animated_sprite.animation_finished
+
+	# 2) The world holds its breath. Bars slide in, the camera finds her.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	if pause_game_during_cinematic:
+		get_tree().paused = true
+
+	var bars: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	bars.tween_property(ui["top"], "position:y", 0.0, 0.7)
+	bars.tween_property(ui["bottom"], "position:y", ui["bottom_y"], 0.7)
+
+	if cam != null:
+		bars.tween_property(cam, "global_position", focus, 1.1)
+		bars.tween_property(cam, "zoom", old_cam_zoom * cinematic_zoom_factor, 1.1)
+
+	await _real_wait(1.0)
+
+	if lines.size() > 0:
+		await _show_caption(ui["caption"], lines[0], 1.1)
+
+	# 3) It is over. The heroes lower their weapons and walk AWAY from her.
+	walkers = _begin_walk_away()
+
+	var walk: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var middle: Vector2 = focus
+
+	for walker in walkers:
+		walk.tween_property(walker["node"], "global_position", walker["dest"], final_stand_walk_time)
+		middle += walker["dest"]
+
+	middle /= float(walkers.size() + 1)
+
+	if cam != null:
+		walk.tween_property(cam, "global_position", middle, final_stand_walk_time)
+		walk.tween_property(cam, "zoom", old_cam_zoom, final_stand_walk_time)
+
+	if lines.size() > 1:
+		var spent: float = await _caption_and_measure(ui["caption"], lines[1], 1.5)
+		await _real_wait(maxf(final_stand_walk_time - spent, 0.0))
+	else:
+		await _real_wait(final_stand_walk_time)
+
+	_players_idle(walkers)
+
+	# 4) Silence. The music dies. Something moves... a heartbeat, then another.
+	if is_instance_valid(_music):
+		_music.duck(-48.0, 0.8)
+
+	if cam != null:
+		var push: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		push.tween_property(cam, "global_position", focus, 2.2)
+		push.tween_property(cam, "zoom", old_cam_zoom * cinematic_zoom_factor * 1.15, 2.2)
+
+	await _real_wait(0.9)
+
+	_heartbeat(ui, 0.30, 1.5)
+	_delayed_heartbeat(ui, 1.2, 0.55, 3.0)
+
+	if lines.size() > 2:
+		await _show_caption(ui["caption"], lines[2], 1.2)
+	else:
+		await _real_wait(2.0)
+
+	# 5) She rises: the fall played backwards, a shockwave, fire, a shaking camera.
+	_shake_camera(cam, 7.0, 1.4)
+
+	if is_instance_valid(_music):
+		_music.unduck(0.3)
+
+	if _has_animation(death_animation):
+		animated_sprite.play_backwards(death_animation)
+
+	var rise_fx: Node = _spawn_effect(meteor_impact_animation, global_position + Vector2(0.0, -6.0) * animated_sprite.global_scale)
+
+	if rise_fx != null:
+		rise_fx.process_mode = Node.PROCESS_MODE_ALWAYS
+		rise_fx.global_scale *= 2.8
+
+	_spawn_shockwave(global_position, final_stand_shield_color, 640.0, 1.2)
+	_players_face(walkers, focus)
+
+	var flash: ColorRect = ui["flash"]
+	flash.color = Color(1.0, 0.8, 0.65, 0.0)
+	var flash_tween: Tween = layer.create_tween()
+	flash_tween.tween_property(flash, "color:a", 0.95, 0.12)
+	flash_tween.tween_property(flash, "color:a", 0.0, 0.7)
+
+	if lines.size() > 3:
+		_show_caption(ui["caption"], lines[3], 1.0)
+
+	if animated_sprite.is_playing():
+		await animated_sprite.animation_finished
+
+	await _real_wait(0.3)
+
+	# 6) The title.
+	var title: Label = ui["title"]
+	title.text = final_stand_title
+	title.pivot_offset = title.size * 0.5
+	title.scale = Vector2(1.7, 1.7)
+
+	var title_tween: Tween = layer.create_tween().set_parallel(true)
+	title_tween.tween_property(title, "modulate:a", 1.0, 0.4)
+	title_tween.tween_property(title, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	_shake_camera(cam, 4.0, 0.5)
+	await _real_wait(1.0)
+
+	var seconds: int = roundi(final_stand_duration)
+	_show_caption(ui["caption"], "SURVIVE  %d:%02d" % [seconds / 60, seconds % 60], 0.8)
+	await _real_wait(1.7)
+
+	var title_out: Tween = layer.create_tween()
+	title_out.tween_property(title, "modulate:a", 0.0, 0.5)
+
+	# 7) Back to the fight.
+	var outro: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	outro.tween_property(ui["top"], "position:y", -ui["bar_height"], 0.6)
+	outro.tween_property(ui["bottom"], "position:y", ui["screen_height"], 0.6)
+
+	if cam != null:
+		outro.tween_property(cam, "global_position", old_cam_pos, 0.7)
+		outro.tween_property(cam, "zoom", old_cam_zoom, 0.7)
+
+	await _real_wait(0.75)
+
+	if cam != null:
+		cam.offset = Vector2.ZERO
+
+	_restore_walkers(walkers)
+	layer.queue_free()
+	_cinematic_layer = null
+	get_tree().paused = false
+	process_mode = old_process_mode
+
+
+# Shows a caption and returns how many real seconds it took.
+func _caption_and_measure(caption: Label, line: String, hold: float) -> float:
+	var started: int = Time.get_ticks_msec()
+	await _show_caption(caption, line, hold)
+	return float(Time.get_ticks_msec() - started) / 1000.0
+
+
+func _delayed_heartbeat(ui: Dictionary, delay: float, alpha: float, shake: float) -> void:
+	await _real_wait(delay)
+	_heartbeat(ui, alpha, shake)
+
+
+# A red pulse over the whole screen, like a heartbeat, plus a little shake.
+func _heartbeat(ui: Dictionary, alpha: float, shake: float) -> void:
+	var flash: ColorRect = ui["flash"]
+	var layer: CanvasLayer = ui["layer"]
+
+	if not is_instance_valid(flash) or not is_instance_valid(layer):
+		return
+
+	flash.color = Color(0.75, 0.04, 0.04, 0.0)
+
+	var pulse: Tween = layer.create_tween()
+	pulse.tween_property(flash, "color:a", alpha, 0.08)
+	pulse.tween_property(flash, "color:a", 0.0, 0.45)
+
+	_shake_camera(get_viewport().get_camera_2d(), shake, 0.25)
+
+
+# The players turn their backs on her and walk off (works while the game is
+# paused: only their sprites keep animating, their scripts stay frozen).
+func _begin_walk_away() -> Array:
+	var result: Array = []
+
+	for player in _player_targets():
+		var sprite: AnimatedSprite2D = _player_sprite(player)
+		var away: Vector2 = global_position.direction_to(player.global_position)
+
+		if away == Vector2.ZERO:
+			away = Vector2.RIGHT
+
+		var destination: Vector2 = _walk_destination(player.global_position, away)
+		var entry: Dictionary = {"node": player, "dest": destination, "sprite": sprite, "mode": Node.PROCESS_MODE_INHERIT}
+
+		if sprite != null:
+			entry["mode"] = sprite.process_mode
+			sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+
+			if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(&"walk"):
+				sprite.play(&"walk")
+
+			sprite.flip_h = destination.x < player.global_position.x
+
+		result.append(entry)
+
+	return result
+
+
+func _player_sprite(player) -> AnimatedSprite2D:
+	var sprite = player.get("animated_sprite")
+
+	if sprite is AnimatedSprite2D:
+		return sprite
+
+	return player.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+
+
+# As far as final_stand_walk_distance allows without crossing a wall.
+func _walk_destination(from: Vector2, direction: Vector2) -> Vector2:
+	var distance: float = final_stand_walk_distance
+
+	while distance > 24.0:
+		var spot: Vector2 = _clamp_to_arena(from + direction * distance, 40.0)
+
+		if not _wall_between(from, spot):
+			return spot
+
+		distance -= 40.0
+
+	return from
+
+
+func _players_idle(walkers: Array) -> void:
+	for entry in walkers:
+		var sprite = entry["sprite"]
+
+		if is_instance_valid(sprite) and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(&"idle"):
+			sprite.play(&"idle")
+
+
+func _players_face(walkers: Array, point: Vector2) -> void:
+	for entry in walkers:
+		var sprite = entry["sprite"]
+		var player = entry["node"]
+
+		if is_instance_valid(sprite) and is_instance_valid(player):
+			sprite.flip_h = point.x < player.global_position.x
+
+
+func _restore_walkers(walkers: Array) -> void:
+	for entry in walkers:
+		var sprite = entry["sprite"]
+
+		if is_instance_valid(sprite):
+			sprite.process_mode = entry["mode"]
+
+
+func _spawn_shockwave(world_pos: Vector2, color: Color, max_radius: float, duration: float) -> void:
+	var wave := Shockwave.new()
+	wave.color = color
+	wave.max_radius = max_radius
+	wave.duration = duration
+
+	get_parent().add_child(wave)
+	wave.global_position = world_pos
+
+
+# ---------------------------------------------------------
+# The fight: a director that picks her next move.
+# ---------------------------------------------------------
+
+func _final_stand_tick(delta: float) -> void:
+	final_stand_time_left = maxf(0.0, final_stand_time_left - delta)
+	_final_rest_left = maxf(_final_rest_left - delta, 0.0)
+	_update_final_stand_timer_visual()
+
+	if final_stand_time_left <= 0.0:
+		_finish_final_stand()
+
+
+# 0 = first third of the timer, 1 = second third, 2 = the desperate end.
+func _final_tier() -> int:
+	var progress: float = 1.0 - final_stand_time_left / maxf(final_stand_duration, 1.0)
+
+	if progress < 0.34:
+		return 0
+
+	return 1 if progress < 0.67 else 2
+
+
+func _final_alive(token: int) -> bool:
+	return final_stand and not dead and token == _final_token and is_inside_tree()
+
+
+func _final_rest_time() -> float:
+	var progress: float = 1.0 - final_stand_time_left / maxf(final_stand_duration, 1.0)
+	return lerpf(final_stand_rest_start, final_stand_rest_end, clampf(progress, 0.0, 1.0)) / maxf(final_stand_intensity, 0.1)
+
+
+func _pick_final_move(target) -> String:
+	var distance: float = global_position.distance_to(target.global_position)
+
+	# Someone hugging her: a burst with a warning ring, then she slips away.
+	if distance <= teleport_trigger_distance:
+		if flame_burst_enabled and flame_burst_cd_left <= 0.0 and _has_animation(fireball_animation):
+			return "burst"
+
+		if teleport_cd_left <= 0.0:
+			return "teleport"
+
+	# Now and then she repositions so the fight does not stay in one corner.
+	if _final_since_teleport >= 4 and teleport_cd_left <= 0.0:
+		return "teleport"
+
+	var tier: int = _final_tier()
+
+	# Her big meteor is the signature move: never too long without it.
+	if _final_since_big >= 3 and _final_last_move.find("meteor") == -1:
+		return ["big_meteor", "twin_meteor", "triple_meteor"][tier]
+
+	var pool: Array = FINAL_POOLS[tier].duplicate()
+	pool.erase(_final_last_move)
+
+	return pool.pick_random()
+
+
+func _run_final_move(target) -> void:
+	var move: String = _pick_final_move(target)
+	var token: int = _final_token
+
+	_final_busy = true
+	_final_last_move = move
+	_final_move_count += 1
+	_final_since_teleport += 1
+	_final_since_big += 1
+	_final_extra_rest = 0.0
+
+	_log("LAST STAND MOVE: %s (tier %d)" % [move, _final_tier() + 1])
+
+	match move:
+		"burst":
+			_announce_final_move("TOO CLOSE!")
+			await _do_flame_burst(target)
+			_final_since_teleport = 99
+		"teleport":
+			_final_since_teleport = 0
+			await _do_teleport(target)
+		"big_meteor":
+			_final_since_big = 0
+			await _final_big_meteor(token, 1, "ARMAGEDDON!")
+		"twin_meteor":
+			_final_since_big = 0
+			await _final_big_meteor(token, 2, "TWIN METEORS!")
+		"triple_meteor":
+			_final_since_big = 0
+			await _final_big_meteor(token, 3, "THE HEAVENS FALL!")
+		"spiral":
+			await _final_spiral(token, 2, 3.0, "FIRE STORM")
+		"spiral_storm":
+			await _final_spiral(token, 3, 4.0, "FIRE TEMPEST")
+		"fire_nova":
+			await _final_fire_nova(token, 1, "FIRE NOVA")
+		"double_nova":
+			await _final_fire_nova(token, 2, "TWIN NOVA")
+		"blink":
+			_final_since_teleport = 0
+			await _final_blink(token, 2 if _final_tier() < 2 else 3)
+		"meteor_ring":
+			await _final_meteor_pattern(token, "ring", "JUDGMENT")
+		"meteor_sweep":
+			await _final_meteor_pattern(token, "sweep", "METEOR ROAD")
+		"meteor_rain":
+			await _final_meteor_pattern(token, "rain", "METEOR RAIN")
+		"frost_wail":
+			await _final_frost_wail(token)
+
+	if not _final_alive(token):
+		return
+
+	_final_busy = false
+	_final_rest_left = _final_rest_time() + _final_extra_rest
+
+
+func _announce_final_move(text: String) -> void:
+	if not is_instance_valid(_final_move_label):
+		return
+
+	_final_move_label.text = text
+	_final_move_label.modulate = Color(1.0, 1.0, 1.0, 1.0)
+
+	var fade: Tween = _final_move_label.create_tween()
+	fade.tween_interval(1.4)
+	fade.tween_property(_final_move_label, "modulate:a", 0.0, 0.8)
+
+
+# ARMAGEDDON: a huge warning circle on a player, then a huge meteor.
+func _final_big_meteor(token: int, count: int, shout: String) -> void:
+	var target = find_nearest_target()
+	var id: int = _begin_action(target)
+	var has_anim: bool = _start_anim(meteor_animation)
+
+	_announce_final_move(shout)
+	meteor_shower_started.emit()
+
+	await _wait_hit_frame(meteor_start_frame, id, has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	var players: Array = _player_targets()
+	var hold: float = final_stand_meteor_warning + final_stand_meteor_fall
+
+	for i in count:
+		var spot: Vector2 = _pick_meteor_spot(0)
+
+		if not players.is_empty():
+			var chosen = target if count == 1 else players[i % players.size()]
+
+			if is_instance_valid(chosen):
+				# A little ahead of anyone running, so standing still or running
+				# straight are both wrong.
+				spot = chosen.global_position + _velocity_of(chosen) * hold * 0.4
+
+		_launch_big_meteor(_clamp_to_arena(spot, 40.0))
+
+		if i < count - 1:
+			await get_tree().create_timer(final_stand_meteor_gap).timeout
+
+			if _aborted(id) or not _final_alive(token):
+				return
+
+	await _wait_anim_end(has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	_end_action(id, 0.0)
+
+	# Let them land before the next move starts.
+	await get_tree().create_timer(hold * 0.6).timeout
+
+
+func _launch_big_meteor(world_pos: Vector2) -> void:
+	var meteor := Meteor.new()
+	meteor.queen = self
+	meteor.warning_time = final_stand_meteor_warning
+	meteor.fall_time = final_stand_meteor_fall
+	meteor.fall_offset = meteor_fall_offset * 1.8
+	meteor.radius = final_stand_meteor_radius
+	meteor.damage = roundi(float(final_stand_meteor_damage) * final_stand_damage_scale)
+	meteor.rock_scale = 2.6
+	meteor.fire_radius = burning_ground_radius * 2.4
+	meteor.fire_duration = final_stand_big_fire_time
+	meteor.impact_scale = final_stand_meteor_impact_scale
+	meteor.shake = 5.0
+	meteor.squash = warning_squash
+
+	get_parent().add_child(meteor)
+	meteor.global_position = world_pos
+
+
+# FIRE STORM: a rotating spiral of slow fireballs. Weave between the arms.
+func _final_spiral(token: int, arms: int, seconds: float, shout: String) -> void:
+	var target = find_nearest_target()
+	var id: int = _begin_action(target)
+	var has_anim: bool = _start_anim(fireball_animation)
+
+	_announce_final_move(shout)
+
+	await _wait_hit_frame(fireball_hit_frame, id, has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	var muzzle := Vector2(fireball_muzzle.x * _facing_x(), fireball_muzzle.y) * animated_sprite.global_scale
+	var origin: Vector2 = global_position + muzzle
+	var interval: float = 0.14
+	var steps: int = int(seconds / interval)
+	var angle: float = randf() * TAU
+	var turn: float = 0.42 * (1.0 if randf() < 0.5 else -1.0)
+
+	for step in steps:
+		if _aborted(id) or not _final_alive(token):
+			return
+
+		for arm in arms:
+			var direction: Vector2 = Vector2.from_angle(angle + TAU * float(arm) / float(arms))
+			_launch_fireball(origin + direction * 100.0, 0.0, final_stand_spiral_speed, final_stand_spiral_damage)
+
+		angle += turn
+
+		# The desperate version changes direction halfway through.
+		if arms >= 3 and step == steps / 2:
+			turn = -turn
+
+		await get_tree().create_timer(interval).timeout
+
+	await _wait_anim_end(has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	_end_action(id, 0.0)
+
+	# Let the last fireballs clear.
+	await get_tree().create_timer(0.9).timeout
+
+
+# FIRE NOVA: a ring of fire spreads from her. Two safe lanes are shown first.
+func _final_fire_nova(token: int, rings: int, shout: String) -> void:
+	var target = find_nearest_target()
+	var id: int = _begin_action(target)
+	var has_anim: bool = _start_anim(how_cold_animation if _has_animation(how_cold_animation) else fireball_animation)
+
+	_announce_final_move(shout)
+
+	await _wait_hit_frame(how_cold_hit_frame, id, has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	var base: float = global_position.angle_to_point(target.global_position) if is_instance_valid(target) else randf() * TAU
+	var side: float = 1.0 if randf() < 0.5 else -1.0
+
+	for ring in rings:
+		# The nearest player is never standing in the lane: they have to move.
+		var first: float = base + side * deg_to_rad(55.0) + deg_to_rad(90.0) * float(ring)
+
+		var nova := FireNova.new()
+		nova.queen = self
+		nova.gap_angles = [first, first + PI]
+		nova.gap_half = deg_to_rad(final_stand_nova_gap_degrees * 0.5)
+		nova.speed = final_stand_nova_speed
+		nova.damage = roundi(float(final_stand_nova_damage) * final_stand_damage_scale)
+		nova.telegraph = final_stand_nova_warning
+		nova.slack = target_hit_slack
+
+		get_parent().add_child(nova)
+		nova.global_position = global_position
+
+		if ring < rings - 1:
+			await get_tree().create_timer(final_stand_nova_warning * 0.9).timeout
+
+			if _aborted(id) or not _final_alive(token):
+				return
+
+	await _wait_anim_end(has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	_end_action(id, 0.0)
+	await get_tree().create_timer(final_stand_nova_warning + 1.0).timeout
+
+
+# SHADOW STEP: teleports and fires, teleports and fires.
+func _final_blink(token: int, hops: int) -> void:
+	_announce_final_move("SHADOW STEP")
+
+	for i in hops:
+		var target = find_nearest_target()
+
+		if target == null or not _final_alive(token):
+			return
+
+		teleport_cd_left = 0.0
+		await _do_teleport(target)
+
+		if not _final_alive(token):
+			return
+
+		target = find_nearest_target()
+
+		if target == null:
+			return
+
+		await _do_fireball(target)
+
+		if not _final_alive(token):
+			return
+
+		await get_tree().create_timer(0.3).timeout
+
+
+# JUDGMENT (ring), METEOR ROAD (sweep) and METEOR RAIN (aimed).
+func _final_meteor_pattern(token: int, pattern: String, shout: String) -> void:
+	var target = find_nearest_target()
+	var id: int = _begin_action(target)
+	var has_anim: bool = _start_anim(meteor_animation)
+
+	_announce_final_move(shout)
+
+	await _wait_hit_frame(meteor_start_frame, id, has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	match pattern:
+		"ring":
+			await _meteor_ring(id, target)
+		"sweep":
+			await _meteor_sweep(id, target)
+		_:
+			await _meteor_aimed(id, final_stand_rain_count)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	await _wait_anim_end(has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	_end_action(id, 0.0)
+	await get_tree().create_timer(meteor_warning_time + meteor_fall_time).timeout
+
+
+# HOW COLD...: no freezing now, but everyone is slowed and bats join in.
+func _final_frost_wail(token: int) -> void:
+	var target = find_nearest_target()
+	var id: int = _begin_action(target)
+	var has_anim: bool = _start_anim(how_cold_animation if _has_animation(how_cold_animation) else fireball_animation)
+
+	_announce_final_move("HOW COLD...")
+
+	await _wait_hit_frame(how_cold_hit_frame, id, has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	var wave: AnimatedSprite2D = _spawn_effect(frost_wave_animation, global_position + Vector2(0.0, -12.0) * animated_sprite.global_scale)
+
+	if wave != null:
+		wave.global_scale *= frost_wave_scale
+
+	for victim in _all_targets():
+		if global_position.distance_to(victim.global_position) > how_cold_range:
+			continue
+
+		_hurt(victim, how_cold_damage)
+		_spawn_effect(frost_impact_animation, victim.global_position + Vector2(0.0, -12.0))
+		StatusEffects.apply_slow(victim, final_stand_wail_slow, final_stand_wail_slow_time)
+
+	_summon_bats()
+
+	await _wait_anim_end(has_anim)
+
+	if _aborted(id) or not _final_alive(token):
+		return
+
+	_end_action(id, 0.0)
+
+	# Wait for the slow to wear off before the next big move.
+	_final_extra_rest = final_stand_wail_slow_time * 0.6
+
+
+# ---------------------------------------------------------
+# The end of the timer.
+# ---------------------------------------------------------
+
+func _finish_final_stand() -> void:
+	if not final_stand:
+		return
+
+	final_stand = false
+	_last_stand_survived = true
+	_final_token += 1
+	_final_busy = false
+
+	var id: int = _begin_action(null)
+	animated_sprite.speed_scale = 1.0
+	_restore_after_teleport()
+	_clear_hazards()
+	_remove_final_stand_timer()
+	_remove_final_aura()
+
+	base_modulate = phase_two_tint
+	_refresh_color()
+
+	health = maxi(1, roundi(float(max_health) * final_stand_end_health_ratio))
+	_since_exposed = 0.0
+
+	# She is spent: nothing happens for a few seconds and every hit counts extra.
+	var quiet: float = final_stand_finish_window + 1.0
+	attack_cd_left = quiet
+	fireball_cd_left = quiet
+	flame_burst_cd_left = quiet
+	skill_cd_left = quiet + 2.0
+	teleport_cd_left = quiet + 2.0
+
+	_end_action(id, quiet)
+
+	_spawn_shockwave(global_position, Color(0.7, 0.85, 1.0), 520.0, 1.0)
+	_shake_camera(get_viewport().get_camera_2d(), 5.0, 0.6)
+	_float_text("THE LAST STAND ENDS", Color.GOLD, -122.0)
+	_expose(final_stand_finish_window)
+
+	if is_instance_valid(_music):
+		_music.unduck(0.5)
+
+	_log("LAST STAND SURVIVED | HP: %d/%d" % [health, max_health])
+	final_stand_ended.emit()
+
+
+func _show_end_title() -> void:
+	if final_stand_end_title.is_empty() or not _last_stand_survived:
+		return
+
+	var layer := CanvasLayer.new()
+	layer.layer = 90
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().root.add_child(layer)
+
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	var label := Label.new()
+	label.text = final_stand_end_title
+	label.size = Vector2(size.x, 80.0)
+	label.position = Vector2(0.0, size.y * 0.3)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 46)
+	label.add_theme_color_override("font_color", title_color)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 10)
+	label.modulate.a = 0.0
+	layer.add_child(label)
+
+	var fade: Tween = layer.create_tween()
+	fade.tween_property(label, "modulate:a", 1.0, 0.7)
+	fade.tween_interval(2.4)
+	fade.tween_property(label, "modulate:a", 0.0, 1.0)
+	fade.tween_callback(layer.queue_free)
+
+
+# ---------------------------------------------------------
+# The timer at the top of the screen.
+# ---------------------------------------------------------
+
+func _create_final_stand_timer() -> void:
+	_remove_final_stand_timer()
+
+	var width: float = 380.0
+	var screen: Vector2 = get_viewport().get_visible_rect().size
+
+	_final_timer_layer = CanvasLayer.new()
+	_final_timer_layer.name = "QueenFinalStandTimer"
+	_final_timer_layer.layer = 40
+	_final_timer_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_final_timer_layer)
+
+	var panel := PanelContainer.new()
+	panel.position = Vector2(screen.x * 0.5 - width * 0.5, 14.0)
+	panel.custom_minimum_size = Vector2(width, 0.0)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.1, 0.02, 0.03, 0.8)
+	box.border_color = Color(1.0, 0.3, 0.2, 0.9)
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(6)
+	box.content_margin_left = 14.0
+	box.content_margin_right = 14.0
+	box.content_margin_top = 6.0
+	box.content_margin_bottom = 8.0
+	panel.add_theme_stylebox_override("panel", box)
+	_final_timer_layer.add_child(panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 2)
+	panel.add_child(layout)
+
+	var heading := Label.new()
+	heading.text = "HER LAST STAND  -  SURVIVE"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 13)
+	heading.add_theme_color_override("font_color", Color(1.0, 0.65, 0.5))
+	layout.add_child(heading)
+
+	_final_timer_label = Label.new()
+	_final_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_final_timer_label.add_theme_font_size_override("font_size", 34)
+	_final_timer_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_final_timer_label.add_theme_constant_override("outline_size", 6)
+	layout.add_child(_final_timer_label)
+
+	_final_timer_bar = ProgressBar.new()
+	_final_timer_bar.custom_minimum_size = Vector2(width - 28.0, 10.0)
+	_final_timer_bar.show_percentage = false
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(1.0, 0.35, 0.2)
+	fill.set_corner_radius_all(3)
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0.0, 0.0, 0.0, 0.6)
+	back.set_corner_radius_all(3)
+	_final_timer_bar.add_theme_stylebox_override("fill", fill)
+	_final_timer_bar.add_theme_stylebox_override("background", back)
+	layout.add_child(_final_timer_bar)
+
+	_final_move_label = Label.new()
+	_final_move_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_final_move_label.add_theme_font_size_override("font_size", 20)
+	_final_move_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+	_final_move_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_final_move_label.add_theme_constant_override("outline_size", 6)
+	_final_move_label.modulate.a = 0.0
+	_final_move_label.custom_minimum_size = Vector2(0.0, 26.0)
+	layout.add_child(_final_move_label)
+
+	_update_final_stand_timer_visual()
+
+
+func _update_final_stand_timer_visual() -> void:
+	if not is_instance_valid(_final_timer_layer):
+		return
+
+	var seconds_left: int = ceili(final_stand_time_left)
+	_final_timer_label.text = "%d:%02d" % [seconds_left / 60, seconds_left % 60]
+	_final_timer_bar.max_value = final_stand_duration
+	_final_timer_bar.value = final_stand_time_left
+
+	# The last twenty seconds pulse red.
+	if final_stand_time_left <= 20.0:
+		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * 8.0)
+		_final_timer_label.add_theme_color_override("font_color", Color(1.0, 0.3 + 0.4 * pulse, 0.25))
+	else:
+		_final_timer_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.6))
+
+
+func _remove_final_stand_timer() -> void:
+	if is_instance_valid(_final_timer_layer):
+		_final_timer_layer.queue_free()
+
+	_final_timer_layer = null
+	_final_timer_label = null
+	_final_timer_bar = null
+	_final_move_label = null
+
+
 # Removes everything she left in the arena, and her bats.
 func _clear_hazards() -> void:
+	# Clearing the bats is not a reward: do not count it as killing them.
+	_bat_window_left = 0.0
+
 	for bat in bats:
 		if is_instance_valid(bat) and bat.has_method("die"):
 			bat.call("die")
@@ -457,11 +1441,11 @@ func _clear_hazards() -> void:
 	_wave_bats.clear()
 
 	for node in get_parent().get_children():
-		if node is Fireball or node is Meteor or node is GroundWarning or node is BurningGround:
+		if node is Fireball or node is Meteor or node is GroundWarning or node is BurningGround or node is FireNova:
 			node.queue_free()
 
 
-func _play_cinematic() -> void:
+func _play_cinematic(lines: Array[String] = [], cinematic_title: String = "") -> void:
 	var cam: Camera2D = get_viewport().get_camera_2d()
 	var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
 	var ui: Dictionary = _build_cinematic_ui()
@@ -469,6 +1453,8 @@ func _play_cinematic() -> void:
 	var old_cam_pos: Vector2 = cam.global_position if cam != null else Vector2.ZERO
 	var old_cam_zoom: Vector2 = cam.zoom if cam != null else Vector2.ONE
 	var old_process_mode: Node.ProcessMode = process_mode
+
+	_cinematic_layer = layer
 
 	# 1) She is struck down: everything goes into slow motion.
 	if _has_animation(death_animation):
@@ -503,7 +1489,8 @@ func _play_cinematic() -> void:
 	await _real_wait(1.0)
 
 	# 3) Her thoughts.
-	for line in caption_lines:
+	var cinematic_lines: Array[String] = lines if not lines.is_empty() else caption_lines
+	for line in cinematic_lines:
 		await _show_caption(ui["caption"], line)
 
 	# 4) She rises: the fall played backwards, with fire and a shaking camera.
@@ -530,7 +1517,7 @@ func _play_cinematic() -> void:
 
 	# 5) The title.
 	var title: Label = ui["title"]
-	title.text = title_text
+	title.text = cinematic_title if not cinematic_title.is_empty() else title_text
 	title.pivot_offset = title.size * 0.5
 	title.scale = Vector2(1.6, 1.6)
 
@@ -559,6 +1546,7 @@ func _play_cinematic() -> void:
 		cam.offset = Vector2.ZERO
 
 	layer.queue_free()
+	_cinematic_layer = null
 	get_tree().paused = false
 	process_mode = old_process_mode
 
@@ -616,12 +1604,12 @@ func _build_cinematic_ui() -> Dictionary:
 	}
 
 
-func _show_caption(caption: Label, line: String) -> void:
+func _show_caption(caption: Label, line: String, hold: float = 1.5) -> void:
 	caption.text = line
 
 	var fade: Tween = caption.create_tween()
 	fade.tween_property(caption, "modulate:a", 1.0, 0.45)
-	await _real_wait(1.5)
+	await _real_wait(hold)
 
 	var out: Tween = caption.create_tween()
 	out.tween_property(caption, "modulate:a", 0.0, 0.4)
@@ -694,11 +1682,19 @@ func _enter_phase_two(id: int) -> void:
 
 func _exit_tree() -> void:
 	# Removed mid-fight (room reset, scene change): don't leave the song playing.
-	if not dead:
+	if not dead or cinematic_active:
 		_music_stop()
+
+	_remove_final_stand_timer()
+
+	if is_instance_valid(_cinematic_layer):
+		_cinematic_layer.queue_free()
 
 	# Never leave the game paused or in slow motion if she disappears mid-scene.
 	if cinematic_active:
+		if dead:
+			_restore_final_shot()
+			return
 		Engine.time_scale = 1.0
 
 		if is_inside_tree():
@@ -779,6 +1775,60 @@ func _exit_tree() -> void:
 @export var phase_two_exposed_after_meteor: float = 3.5
 @export var phase_two_exposed_after_bats: float = 4.0
 @export var phase_two_exposed_after_burst: float = 2.0
+@export_group("Last Stand")
+# Turn it off and her last blow simply kills her.
+@export var final_stand_enabled: bool = true
+# Seconds the players must survive. 150 = 2:30.
+@export_range(10.0, 600.0, 1.0) var final_stand_duration: float = 150.0
+# 1.0 = as designed. Lower = longer rests between moves (easier), higher = shorter (harder).
+@export_range(0.4, 2.5) var final_stand_intensity: float = 1.0
+# Multiplies the damage of every Last Stand move (not her old attacks).
+@export_range(0.1, 3.0) var final_stand_damage_scale: float = 1.0
+# Pause between moves: at the start of the timer, and at the very end of it.
+@export var final_stand_rest_start: float = 2.6
+@export var final_stand_rest_end: float = 1.3
+# Her health after the timer ends (share of max). The players then finish her.
+@export_range(0.02, 1.0) var final_stand_end_health_ratio: float = 0.2
+# How long she is EXPOSED (extra damage, indicator) once the timer ends.
+@export var final_stand_finish_window: float = 8.0
+@export var final_stand_tint: Color = Color(1.0, 0.62, 0.55, 1.0)
+@export var final_stand_shield_color: Color = Color(1.0, 0.3, 0.22, 1.0)
+@export var final_stand_title: String = "HER LAST STAND"
+@export var final_stand_end_title: String = "THE QUEEN IS DEFEATED"
+# Shown one by one: when she falls / while the heroes walk away / in the silence / when she rises.
+@export var final_stand_caption_lines: Array[String] = [
+	"The Queen has fallen.",
+	"The fight is over. The heroes turn and walk away...",
+	"But a crown does not stay buried.",
+	"With nothing left to lose, the Queen rises for her LAST STAND!"
+]
+@export_subgroup("Last Stand Cinematic")
+# How far the heroes walk away from her, and for how long.
+@export var final_stand_walk_distance: float = 230.0
+@export var final_stand_walk_time: float = 3.0
+@export_subgroup("Last Stand Moves")
+# ARMAGEDDON: her big meteor.
+@export var final_stand_meteor_radius: float = 190.0
+@export var final_stand_meteor_damage: int = 40
+@export var final_stand_meteor_warning: float = 2.0
+@export var final_stand_meteor_fall: float = 0.7
+@export var final_stand_meteor_gap: float = 0.9
+@export var final_stand_meteor_impact_scale: float = 1.8
+@export var final_stand_big_fire_time: float = 4.0
+# FIRE NOVA: a ring of fire with two safe lanes.
+@export var final_stand_nova_damage: int = 20
+@export var final_stand_nova_speed: float = 175.0
+@export var final_stand_nova_warning: float = 1.3
+@export var final_stand_nova_gap_degrees: float = 64.0
+# FIRE STORM / TEMPEST: slow spiral fireballs (shares of the normal fireball).
+@export var final_stand_spiral_speed: float = 0.62
+@export var final_stand_spiral_damage: float = 0.6
+# METEOR RAIN: meteors in the aimed pattern.
+@export var final_stand_rain_count: int = 12
+# HOW COLD...: slow only (no freeze).
+@export_range(0.2, 1.0) var final_stand_wail_slow: float = 0.6
+@export var final_stand_wail_slow_time: float = 2.5
+@export_subgroup("")
 # If she has not been exposed for this long, she tires and opens up by herself.
 @export var guaranteed_window_every: float = 20.0
 @export var guaranteed_window_time: float = 2.5
@@ -794,17 +1844,19 @@ func _exit_tree() -> void:
 # The camera zooms in by this much (1.5 = 50% closer).
 @export var cinematic_zoom_factor: float = 1.5
 @export var caption_lines: Array[String] = ["The Queen has fallen...", "...but a crown does not stay buried."]
+@export var final_words: Array[String] = [
+	"I had the south field planted with apple trees.",
+	"Come autumn, every child could pick one on the way home.",
+	"The curse took the trees in blossom. Then it took me.",
+	"If any roots are still alive... water them for me.",
+]
 @export var title_text: String = "THE QUEEN RISES"
 @export var title_color: Color = Color(1.0, 0.85, 0.35, 1.0)
 @export_group("Music")
-# Drop ONE mp3/ogg here. Phase one plays from the start up to the split time
-# below (and loops back to the start). Phase two starts at the split time
-# and repeats between its start and its loop end.
 @export var boss_music: AudioStream
-# Where phase two begins in the song, in seconds (2:11 = 131).
-@export var music_phase_two_start: float = 131.0
-# Where phase two jumps back to its start, in seconds (2:23 = 143). 0 = the end of the song.
-@export var music_phase_two_loop_end: float = 143.0
+@export var phase_two_music: AudioStream
+@export var final_stand_music: AudioStream
+@export var victory_music: AudioStream
 @export_range(-40.0, 6.0) var music_volume_db: float = -6.0
 @export var music_bus: StringName = &"Master"
 @export var music_fade_in: float = 1.5
@@ -822,9 +1874,27 @@ func _exit_tree() -> void:
 @export_group("")
 
 var phase_two: bool = false
+var final_stand: bool = false
+var _last_stand_survived: bool = false
+var final_stand_time_left: float = 0.0
+var _final_token: int = 0
+var _final_busy: bool = false
+var _final_rest_left: float = 0.0
+var _final_extra_rest: float = 0.0
+var _final_since_big: int = 0
+var _final_since_teleport: int = 0
+var _final_last_move: String = ""
+var _final_move_count: int = 0
+var _final_aura = null
+var _cinematic_layer = null
+var _gameplay_camera: Camera2D
+var _paused_for_final_shot: bool = false
+var _final_timer_label: Label
+var _final_timer_bar: ProgressBar
+var _final_timer_layer: CanvasLayer
+var _final_move_label: Label
 var _music = null
 var _music_started: bool = false
-var _music_switched: bool = false
 var cinematic_active: bool = false
 var flame_burst_cd_left: float = 0.0
 var _since_exposed: float = 0.0
@@ -856,6 +1926,7 @@ class Fireball extends Node2D:
 	var speed: float = 230.0
 	var hit_radius: float = 14.0
 	var max_range: float = 650.0
+	var damage_scale: float = 1.0
 	var _travelled: float = 0.0
 
 	func _physics_process(delta: float) -> void:
@@ -885,7 +1956,7 @@ class Fireball extends Node2D:
 		set_physics_process(false)
 
 		if is_instance_valid(queen):
-			queen._fireball_landed(global_position, victim)
+			queen._fireball_landed(global_position, victim, damage_scale)
 
 		queue_free()
 
@@ -900,8 +1971,26 @@ class PhaseIndicator extends Node2D:
 		if not is_instance_valid(queen) or queen.dead or not queen.phase_two or queen.cinematic_active:
 			return
 
+		# After the Last Stand she is open: no bubble unless she is exposed.
+		if queen._last_stand_survived and not queen.final_stand and queen.exposed_left <= 0.0:
+			return
+
 		var t: float = Time.get_ticks_msec() / 1000.0
 		var center := Vector2(0.0, -14.0)
+
+		if queen.final_stand:
+			# LAST STAND: a red bubble that cannot be broken, and a ring that empties with the timer.
+			var red: Color = queen.final_stand_shield_color
+			var hit: float = clampf(queen._shield_flash / 0.25, 0.0, 1.0)
+			draw_circle(center, 22.0, Color(red.r, red.g, red.b, 0.12 + 0.28 * hit))
+
+			for i in 7:
+				var start: float = t * 2.6 + TAU * float(i) / 7.0
+				draw_arc(center, 22.0, start, start + 0.55, 8, Color(red.r, red.g, red.b, 0.6 + 0.4 * hit), 2.0)
+
+			var ratio: float = clampf(queen.final_stand_time_left / maxf(queen.final_stand_duration, 1.0), 0.0, 1.0)
+			draw_arc(center, 27.0, -PI * 0.5, -PI * 0.5 + TAU * ratio, 48, Color(1.0, 0.85, 0.35, 0.9), 2.0)
+			return
 
 		if queen.exposed_left > 0.0:
 			# EXPOSED: a gold ring, a bobbing arrow and a timer bar. Hit her now.
@@ -931,6 +2020,8 @@ class GroundWarning extends Node2D:
 	var radius: float = 100.0
 	var duration: float = 0.6
 	var color: Color = Color(1.0, 0.4, 0.1)
+	var squash: float = 1.0
+	var slack: float = 0.0
 	var _time: float = 0.0
 
 	func _ready() -> void:
@@ -947,9 +2038,11 @@ class GroundWarning extends Node2D:
 		var progress: float = clampf(_time / maxf(duration, 0.05), 0.0, 1.0)
 		var pulse: float = 0.5 + 0.5 * sin(_time * 16.0)
 
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.6))
-		draw_circle(Vector2.ZERO, radius * progress, Color(color.r, color.g, color.b, 0.14 + 0.2 * pulse))
-		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 40, Color(color.r, color.g, color.b, 0.6 + 0.4 * pulse), 3.0)
+		# Drawn at the real hit size (radius + the targets' slack).
+		var reach: float = radius + slack
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, squash))
+		draw_circle(Vector2.ZERO, reach * progress, Color(color.r, color.g, color.b, 0.14 + 0.2 * pulse))
+		draw_arc(Vector2.ZERO, reach, 0.0, TAU, 40, Color(color.r, color.g, color.b, 0.6 + 0.4 * pulse), 3.0)
 
 
 class Meteor extends Node2D:
@@ -958,6 +2051,14 @@ class Meteor extends Node2D:
 	var fall_time: float = 0.45
 	var fall_offset: Vector2 = Vector2(-200.0, -200.0)
 	var radius: float = 70.0
+	var damage: int = 28
+	# Extras for the giant Last Stand meteor (the defaults keep the normal one).
+	var rock_scale: float = 1.0
+	var fire_radius: float = -1.0
+	var fire_duration: float = -1.0
+	var impact_scale: float = 1.0
+	var shake: float = 0.0
+	var squash: float = 1.0
 	var _time: float = 0.0
 	var _landed: bool = false
 	var _rock: AnimatedSprite2D = null
@@ -970,7 +2071,7 @@ class Meteor extends Node2D:
 			_rock.z_index = 60
 			_rock.visible = false
 			add_child(_rock)
-			_rock.global_scale = queen.animated_sprite.global_scale
+			_rock.global_scale = queen.animated_sprite.global_scale * rock_scale
 			_rock.position = fall_offset
 
 	func _process(delta: float) -> void:
@@ -992,7 +2093,7 @@ class Meteor extends Node2D:
 
 		if k >= 1.0:
 			_landed = true
-			queen._meteor_landed(global_position)
+			queen._meteor_landed(global_position, radius, damage, fire_radius, fire_duration, impact_scale, shake)
 			queue_free()
 
 	func _draw() -> void:
@@ -1000,9 +2101,146 @@ class Meteor extends Node2D:
 		var pulse: float = 0.5 + 0.5 * sin(_time * 14.0)
 
 		# A red circle on the ground that fills in as the meteor gets closer.
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.6))
-		draw_circle(Vector2.ZERO, radius * progress, Color(1.0, 0.25, 0.1, 0.12 + 0.18 * pulse))
-		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 40, Color(1.0, 0.3, 0.15, 0.55 + 0.4 * pulse), 2.5)
+		# Drawn at the real hit size (radius + the targets' slack).
+		var reach: float = radius + (queen.target_hit_slack if is_instance_valid(queen) else 0.0)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, squash))
+		draw_circle(Vector2.ZERO, reach * progress, Color(1.0, 0.25, 0.1, 0.12 + 0.18 * pulse))
+		draw_arc(Vector2.ZERO, reach, 0.0, TAU, 40, Color(1.0, 0.3, 0.15, 0.55 + 0.4 * pulse), 2.5)
+
+		if reach > 120.0:
+			# A giant meteor: an inner ring that closes in as it gets closer.
+			draw_arc(Vector2.ZERO, reach * (1.0 - progress * 0.85), 0.0, TAU, 40, Color(1.0, 0.8, 0.4, 0.35 + 0.3 * pulse), 2.0)
+
+
+class Shockwave extends Node2D:
+	var color: Color = Color(1.0, 0.4, 0.2)
+	var max_radius: float = 600.0
+	var duration: float = 1.0
+	var _time: float = 0.0
+
+	func _ready() -> void:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		z_index = 50
+
+	func _process(delta: float) -> void:
+		_time += delta
+		queue_redraw()
+
+		if _time >= duration:
+			queue_free()
+
+	func _draw() -> void:
+		var k: float = clampf(_time / maxf(duration, 0.05), 0.0, 1.0)
+		var radius: float = max_radius * (1.0 - pow(1.0 - k, 3.0))
+		var fade: float = 1.0 - k
+
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 72, Color(color.r, color.g, color.b, 0.9 * fade), 3.0 + 12.0 * fade)
+		draw_arc(Vector2.ZERO, radius * 0.86, 0.0, TAU, 72, Color(1.0, 0.95, 0.85, 0.5 * fade), 2.0 + 4.0 * fade)
+
+
+# A ring of fire that spreads from her. It has safe lanes (gaps), shown before
+# it starts to move.
+class FireNova extends Node2D:
+	var queen = null
+	var gap_angles: Array = []
+	var gap_half: float = 0.55
+	var speed: float = 175.0
+	var thickness: float = 22.0
+	var max_radius: float = 800.0
+	var damage: int = 20
+	var telegraph: float = 1.3
+	var slack: float = 16.0
+	var _time: float = 0.0
+	var _radius: float = 30.0
+	var _hit: Dictionary = {}
+
+	func _ready() -> void:
+		z_index = -1
+
+	func _physics_process(delta: float) -> void:
+		if not is_instance_valid(queen) or queen.dead:
+			queue_free()
+			return
+
+		_time += delta
+		queue_redraw()
+
+		if _time < telegraph:
+			return
+
+		_radius += speed * delta
+
+		if _radius > max_radius:
+			queue_free()
+			return
+
+		for victim in queen._all_targets():
+			var key: int = victim.get_instance_id()
+
+			if _hit.has(key):
+				continue
+
+			var offset: Vector2 = victim.global_position - global_position
+
+			if absf(offset.length() - _radius) > thickness * 0.5 + slack * 0.5:
+				continue
+
+			if _in_gap(offset.angle()):
+				continue
+
+			_hit[key] = true
+			queen._hurt(victim, damage)
+			StatusEffects.apply_burn(victim, queen._scaled(queen.fireball_burn_damage), queen.fireball_burn_interval, queen.fireball_burn_duration)
+
+	func _in_gap(angle: float) -> bool:
+		for gap in gap_angles:
+			if absf(angle_difference(angle, float(gap))) <= gap_half:
+				return true
+
+		return false
+
+	func _draw() -> void:
+		var pulse: float = 0.5 + 0.5 * sin(_time * 14.0)
+
+		if _time < telegraph:
+			# The safe lanes, glowing, before the ring starts.
+			var k: float = _time / maxf(telegraph, 0.05)
+			var length: float = 520.0 * minf(k * 2.0, 1.0)
+
+			for gap in gap_angles:
+				var a: float = float(gap)
+				var wedge := PackedVector2Array([
+					Vector2.ZERO,
+					Vector2.from_angle(a - gap_half) * length,
+					Vector2.from_angle(a - gap_half * 0.5) * length,
+					Vector2.from_angle(a) * length,
+					Vector2.from_angle(a + gap_half * 0.5) * length,
+					Vector2.from_angle(a + gap_half) * length,
+				])
+				draw_colored_polygon(wedge, Color(0.45, 1.0, 0.6, 0.10 + 0.10 * pulse))
+				draw_line(Vector2.ZERO, Vector2.from_angle(a - gap_half) * length, Color(0.5, 1.0, 0.65, 0.7), 2.0)
+				draw_line(Vector2.ZERO, Vector2.from_angle(a + gap_half) * length, Color(0.5, 1.0, 0.65, 0.7), 2.0)
+
+			draw_arc(Vector2.ZERO, 34.0 + 10.0 * pulse, 0.0, TAU, 32, Color(1.0, 0.45, 0.15, 0.8), 3.0)
+			return
+
+		# The ring, split by the gaps.
+		var sorted: Array = []
+
+		for gap in gap_angles:
+			sorted.append(wrapf(float(gap), 0.0, TAU))
+
+		sorted.sort()
+
+		for i in sorted.size():
+			var from_angle: float = float(sorted[i]) + gap_half
+			var to_angle: float = float(sorted[(i + 1) % sorted.size()]) - gap_half
+
+			if to_angle <= from_angle:
+				to_angle += TAU
+
+			draw_arc(Vector2.ZERO, _radius, from_angle, to_angle, 72, Color(1.0, 0.35, 0.1, 0.55 + 0.25 * pulse), thickness)
+			draw_arc(Vector2.ZERO, _radius, from_angle, to_angle, 72, Color(1.0, 0.85, 0.4, 0.9), thickness * 0.4)
 
 
 class BurningGround extends Node2D:
@@ -1024,7 +2262,7 @@ class BurningGround extends Node2D:
 
 			if _fire != null:
 				add_child(_fire)
-				_fire.global_scale = queen.animated_sprite.global_scale
+				_fire.global_scale = queen.animated_sprite.global_scale * (radius / maxf(queen.burning_ground_radius, 1.0))
 
 	func _physics_process(delta: float) -> void:
 		_time += delta
@@ -1086,9 +2324,108 @@ func _on_interrupted() -> void:
 	_restore_after_teleport()
 
 
+# Her last words. The fighting stops, the curse fades, and she falls just once.
+func _play_death_cinematic() -> bool:
+	if not cinematic_enabled:
+		return false
+
+	cinematic_active = true
+	_music_duck()
+	exposed_left = 0.0
+	if is_instance_valid(_indicator):
+		_indicator.hide()
+	if is_instance_valid(_enrage_sprite):
+		_enrage_sprite.hide()
+	if is_instance_valid(_enrage_aura):
+		_enrage_aura.hide()
+
+	var ui: Dictionary = _build_cinematic_ui()
+	var layer: CanvasLayer = ui["layer"]
+	_cinematic_layer = layer
+	var old_mode: Node.ProcessMode = animated_sprite.process_mode
+	animated_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	animated_sprite.speed_scale = 1.0
+	_play_if_not(idle_animation)
+
+	_gameplay_camera = get_viewport().get_camera_2d()
+	var shot: Camera2D
+	if _gameplay_camera != null:
+		var center: Vector2 = _gameplay_camera.get_screen_center_position()
+		shot = Camera2D.new()
+		shot.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(shot)
+		shot.global_position = center
+		shot.zoom = _gameplay_camera.zoom
+		shot.make_current()
+
+	_paused_for_final_shot = pause_game_during_cinematic and not get_tree().paused
+	if _paused_for_final_shot:
+		get_tree().paused = true
+
+	var enter: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	enter.tween_property(ui["top"], "position:y", 0.0, 0.7)
+	enter.tween_property(ui["bottom"], "position:y", ui["bottom_y"], 0.7)
+	if shot != null:
+		var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
+		enter.tween_property(shot, "global_position", focus, 1.1)
+		enter.tween_property(shot, "zoom", shot.zoom * cinematic_zoom_factor, 1.1)
+	await enter.finished
+
+	_reset_color()
+	var release: Tween = layer.create_tween().set_parallel(true)
+	release.tween_property(animated_sprite, "modulate", Color.WHITE, 1.2)
+	release.tween_property(animated_sprite, "self_modulate", Color.WHITE, 1.2)
+	for line in final_words:
+		await _show_caption(ui["caption"], line, maxf(2.0, line.length() * 0.06))
+
+	var played_fall: bool = _has_animation(death_animation)
+	if played_fall:
+		_restart_animation(death_animation)
+		await animated_sprite.animation_finished
+	await _real_wait(0.8)
+
+	var leave: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	leave.tween_property(ui["top"], "position:y", -ui["bar_height"], 0.7)
+	leave.tween_property(ui["bottom"], "position:y", ui["screen_height"], 0.7)
+	if shot != null and is_instance_valid(_gameplay_camera):
+		leave.tween_property(shot, "global_position", _gameplay_camera.get_screen_center_position(), 0.7)
+		leave.tween_property(shot, "zoom", _gameplay_camera.zoom, 0.7)
+	await leave.finished
+
+	_restore_final_shot()
+	if shot != null:
+		shot.queue_free()
+	layer.queue_free()
+	_cinematic_layer = null
+	animated_sprite.process_mode = old_mode
+	cinematic_active = false
+	return played_fall
+
+
+func _restore_final_shot() -> void:
+	if is_instance_valid(_gameplay_camera) and _gameplay_camera.is_inside_tree():
+		_gameplay_camera.make_current()
+	_gameplay_camera = null
+	if _paused_for_final_shot:
+		get_tree().paused = false
+		_paused_for_final_shot = false
+
+
 func _on_death() -> void:
 	super._on_death()
 	_music_stop()
+	if _last_stand_survived and victory_music != null:
+		var victory_player := AudioStreamPlayer.new()
+		victory_player.stream = victory_music
+		victory_player.bus = music_bus
+		victory_player.volume_db = music_volume_db
+		get_parent().add_child(victory_player)
+		victory_player.finished.connect(victory_player.queue_free)
+		victory_player.play()
+
+	_remove_final_stand_timer()
+	_remove_final_aura()
+	_show_end_title()
 	exposed_left = 0.0
 	animated_sprite.self_modulate = Color.WHITE
 	animated_sprite.speed_scale = 1.0
@@ -1154,8 +2491,9 @@ func _physics_process(delta: float) -> void:
 	_immune_cooldown = maxf(_immune_cooldown - delta, 0.0)
 	_shield_flash = maxf(_shield_flash - delta, 0.0)
 
-	# Phase two: if she has stayed shielded too long, she tires and opens up.
-	if phase_two and not cinematic_active and exposed_left <= 0.0 and not attacking:
+	# Phase two's guard timer is wall-clock combat time. Keep it advancing during
+	# attacks so long casts cannot leave her shielded indefinitely.
+	if phase_two and not final_stand and not cinematic_active and exposed_left <= 0.0:
 		_since_exposed += delta
 
 		if _since_exposed >= guaranteed_window_every:
@@ -1165,6 +2503,9 @@ func _physics_process(delta: float) -> void:
 
 	if dead:
 		return
+
+	if final_stand:
+		_final_stand_tick(delta)
 
 	if frozen or attacking or hurt:
 		return
@@ -1176,13 +2517,13 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_face(target.global_position.x)
+	# Last Stand: the director picks her next move (see LAST STAND above).
+	if final_stand:
+		if not _final_busy and _final_rest_left <= 0.0:
+			_run_final_move(target)
+		return
 
 	var distance: float = global_position.distance_to(target.global_position)
-
-	# Exhausted: she just stands there, open to attack.
-	if exposed_left > 0.0:
-		_play_if_not(idle_animation)
-		return
 
 	# 1) A player too close: a burst with a warning ring, then she teleports away.
 	if distance <= teleport_trigger_distance:
@@ -1305,7 +2646,7 @@ func _lead_point(target, strength: float) -> Vector2:
 	return _clamp_to_arena(predicted, 20.0)
 
 
-func _launch_fireball(aim_at: Vector2, angle_offset_degrees: float = 0.0) -> void:
+func _launch_fireball(aim_at: Vector2, angle_offset_degrees: float = 0.0, speed_scale: float = 1.0, damage_scale: float = 1.0) -> void:
 	var muzzle := Vector2(fireball_muzzle.x * _facing_x(), fireball_muzzle.y) * animated_sprite.global_scale
 	var origin: Vector2 = global_position + muzzle
 	var direction: Vector2 = origin.direction_to(aim_at).rotated(deg_to_rad(angle_offset_degrees))
@@ -1316,7 +2657,8 @@ func _launch_fireball(aim_at: Vector2, angle_offset_degrees: float = 0.0) -> voi
 	var ball := Fireball.new()
 	ball.queen = self
 	ball.direction = direction
-	ball.speed = fireball_speed
+	ball.speed = fireball_speed * speed_scale
+	ball.damage_scale = damage_scale
 	ball.hit_radius = fireball_hit_radius
 	ball.max_range = fireball_max_range
 	ball.z_index = animated_sprite.z_index + 1
@@ -1334,12 +2676,12 @@ func _launch_fireball(aim_at: Vector2, angle_offset_degrees: float = 0.0) -> voi
 
 
 # Called by the fireball when it hits someone or a wall.
-func _fireball_landed(world_pos: Vector2, victim) -> void:
+func _fireball_landed(world_pos: Vector2, victim, damage_scale: float = 1.0) -> void:
 	_spawn_effect(fireball_impact_animation, world_pos)
 
 	if victim != null and _is_valid_target(victim):
-		_hurt(victim, fireball_damage)
-		StatusEffects.apply_burn(victim, _scaled(fireball_burn_damage), fireball_burn_interval, fireball_burn_duration)
+		_hurt(victim, maxi(1, roundi(float(fireball_damage) * damage_scale)))
+		StatusEffects.apply_burn(victim, maxi(1, roundi(float(_scaled(fireball_burn_damage)) * damage_scale)), fireball_burn_interval, fireball_burn_duration)
 
 
 # =========================================================
@@ -1497,8 +2839,8 @@ func _pick_meteor_pattern(target) -> String:
 
 
 # Meteors on the players and around them (a little ahead of anyone running).
-func _meteor_aimed(id: int) -> void:
-	for i in meteor_count:
+func _meteor_aimed(id: int, count: int = -1) -> void:
+	for i in (meteor_count if count < 0 else count):
 		if _aborted(id):
 			return
 
@@ -1601,28 +2943,45 @@ func _pick_meteor_spot(index: int) -> Vector2:
 
 
 func _launch_meteor(world_pos: Vector2) -> void:
+	_launch_meteor_with_size(world_pos, meteor_radius, meteor_damage)
+
+
+func _launch_meteor_with_size(world_pos: Vector2, impact_radius: float, impact_damage: int) -> void:
 	var meteor := Meteor.new()
 	meteor.queen = self
 	meteor.warning_time = meteor_warning_time
 	meteor.fall_time = meteor_fall_time
 	meteor.fall_offset = meteor_fall_offset
-	meteor.radius = meteor_radius
+	meteor.radius = impact_radius
+	meteor.damage = impact_damage
+	meteor.squash = warning_squash
 
 	get_parent().add_child(meteor)
 	meteor.global_position = world_pos
 
 
 # Called by a meteor when it lands.
-func _meteor_landed(world_pos: Vector2) -> void:
-	_spawn_effect(meteor_impact_animation, world_pos)
+func _meteor_landed(world_pos: Vector2, impact_radius: float = -1.0, impact_damage: int = -1, fire_radius: float = -1.0, fire_duration: float = -1.0, fx_scale: float = 1.0, shake_strength: float = 0.0) -> void:
+	var impact_fx: AnimatedSprite2D = _spawn_effect(meteor_impact_animation, world_pos)
 
-	for victim in _hit_circle(world_pos, meteor_radius, meteor_damage):
+	if impact_fx != null and fx_scale != 1.0:
+		impact_fx.global_scale *= fx_scale
+
+	if shake_strength > 0.0:
+		_shake_camera(get_viewport().get_camera_2d(), shake_strength, 0.35)
+
+	if impact_radius < 0.0:
+		impact_radius = meteor_radius
+	if impact_damage < 0:
+		impact_damage = meteor_damage
+
+	for victim in _hit_circle(world_pos, impact_radius, _scaled(impact_damage)):
 		StatusEffects.apply_burn(victim, _scaled(meteor_burn_damage), meteor_burn_interval, meteor_burn_duration)
 
 	var fire := BurningGround.new()
 	fire.queen = self
-	fire.radius = burning_ground_radius
-	fire.duration = burning_ground_duration
+	fire.radius = burning_ground_radius if fire_radius < 0.0 else fire_radius
+	fire.duration = burning_ground_duration if fire_duration < 0.0 else fire_duration
 	fire.tick = burning_ground_tick
 	fire.damage = _scaled(burning_ground_damage)
 	fire.burn_duration = burning_ground_burn_duration

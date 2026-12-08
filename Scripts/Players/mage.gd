@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const PartyShield = preload("res://Scripts/Players/party_shield.gd")
+
 # Emitted for HUDs, cameras and score keeping.
 signal health_changed(current: int, maximum: int)
 signal died(character)
@@ -781,6 +783,10 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 	if dead:
 		return
 
+	damage = PartyShield.absorb(self, damage)
+	if damage <= 0:
+		return
+
 	health = max(health - damage, 0)
 
 	_log(
@@ -804,7 +810,7 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 
 
 func stagger(duration: float = 0.0) -> void:
-	if dead or stagger_immune:
+	if dead or PartyShield.active(self) or stagger_immune:
 		return
 
 	hurt = true

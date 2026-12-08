@@ -3,6 +3,9 @@ extends CharacterBody2D
 # Emitted for HUDs, cameras and score keeping.
 signal health_changed(current: int, maximum: int)
 signal died(character)
+# War Cry (attack3): for HUDs, sound and effects.
+signal buff_started(duration: float)
+signal buff_ended
 
 # --- Movement ---
 @export var speed: float = 180.0
@@ -26,9 +29,30 @@ signal died(character)
 @export var slash_scene: PackedScene
 @export var slash_release_frame: int = 8
 
-# --- Block ---
-@export var block_duration: float = 1.5
-@export var block_damage_reduction: float = 0.8  # 0.8 = take 20%, 1.0 = take none
+# --- War Cry (attack3): a self buff ---
+# Press attack3 to roar: for a few seconds he hits harder, moves and swings
+# faster, takes less damage and cannot be staggered. Then it has a cooldown.
+# Frame of the attack3 animation where the buff starts.
+@export var buff_cast_frame: int = 2
+@export var buff_duration: float = 8.0
+# Counted from the moment the buff starts (so it includes the buff itself).
+@export var buff_cooldown: float = 20.0
+# Melee and the slash projectile: 1.5 = 50% more damage.
+@export var buff_damage_multiplier: float = 1.5
+@export var buff_speed_multiplier: float = 1.3
+# Speed of all his animations while buffed (also makes the swings quicker).
+@export var buff_animation_speed: float = 1.25
+# 0.25 = takes 25% less damage while buffed.
+@export_range(0.0, 1.0) var buff_damage_reduction: float = 0.25
+# While buffed, enemy attacks cannot stagger him.
+@export var buff_stagger_immune: bool = true
+# The glow around him while the buff lasts (uses the Barrier sprite).
+@export var buff_aura_color: Color = Color(1.0, 0.8, 0.3, 0.9)
+@export var buff_text: String = "WAR CRY!"
+# Only for the code-drawn glow (when the scene has no Barrier node):
+# size and height of the ring around him.
+@export var aura_radius: float = 34.0
+@export var aura_height: float = 18.0
 
 # --- Attack area ---
 @export var attack_area_distance: float = 35.0
@@ -62,7 +86,11 @@ var _death_ticket: int = 0
 var hurt: bool = false
 var hurt_id: int = 0
 var attacking: bool = false
+# No longer used (attack3 is a buff now). Kept so other scripts do not break.
 var blocking: bool = false
+var buffed: bool = false
+var buff_time_left: float = 0.0
+var buff_cd_left: float = 0.0
 var current_attack: String = ""
 var attack_id: int = 0
 var hit_targets: Array = []
@@ -82,7 +110,9 @@ var act_attack3: String
 # --- Nodes ---
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_area: Area2D = $AttackArea
-@onready var barrier: AnimatedSprite2D = $Barrier
+# The War Cry glow. Uses a "Barrier" AnimatedSprite2D child if the scene has one;
+# otherwise a ring is drawn by code, so no extra node is needed.
+var barrier: Node2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var healthbar: Node = get_node_or_null("Healthbar")  # optional
 
@@ -111,6 +141,15 @@ func _ready() -> void:
 	attacking = false
 	blocking = false
 
+	barrier = get_node_or_null("Barrier") as Node2D
+
+	if barrier == null:
+		barrier = WarCryAura.new()
+		barrier.name = "WarCryAura"
+		barrier.position = Vector2(0.0, -aura_height)
+		barrier.z_index = -1
+		add_child(barrier)
+
 	if healthbar != null:
 		healthbar.init_health(health)
 
@@ -119,6 +158,13 @@ func _ready() -> void:
 	attack_area.monitoring = false
 	barrier.visible = false
 	collision_shape.set_deferred("disabled", false)
+
+	# The aura repeats for as long as the buff lasts.
+	if barrier is AnimatedSprite2D:
+		var aura_sprite := barrier as AnimatedSprite2D
+
+		if aura_sprite.sprite_frames != null and aura_sprite.sprite_frames.has_animation(aura_sprite.animation):
+			aura_sprite.sprite_frames.set_animation_loop(aura_sprite.animation, true)
 
 	update_attack_area_direction()
 
@@ -175,8 +221,6 @@ func _clear_combat_state() -> void:
 	current_attack = ""
 	velocity = Vector2.ZERO
 	attack_area.monitoring = false
-	barrier.visible = false
-	barrier.stop()
 
 
 func update_attack_area_direction() -> void:
@@ -211,12 +255,14 @@ func flash_red() -> void:
 # PHYSICS
 # =========================================================
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_update_buff(delta)
+
 	if dead or hurt:
 		velocity = Vector2.ZERO
 		return
 
-	if blocking or attacking:
+	if attacking:
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -230,7 +276,7 @@ func _physics_process(_delta: float) -> void:
 
 	var direction := Input.get_vector(act_left, act_right, act_up, act_down)
 
-	velocity = direction * speed
+	velocity = direction * speed * (buff_speed_multiplier if buffed else 1.0)
 	move_and_slide()
 
 	if direction.x != 0:
@@ -246,7 +292,7 @@ func _physics_process(_delta: float) -> void:
 	elif Input.is_action_just_pressed(act_attack2):
 		start_attack("attack2")
 	elif Input.is_action_just_pressed(act_attack3):
-		start_block()
+		start_buff()
 
 
 # =========================================================
@@ -258,7 +304,7 @@ func _attack_alive(id: int) -> bool:
 
 
 func start_attack(attack_name: String) -> void:
-	if attacking or blocking or hurt or dead:
+	if attacking or hurt or dead:
 		return
 
 	attack_id += 1
@@ -354,7 +400,7 @@ func do_melee_damage() -> void:
 			continue
 
 		hit_targets.append(body)
-		body.take_damage(attack1_damage)
+		body.take_damage(roundi(float(attack1_damage) * _damage_multiplier()))
 
 
 func _in_melee_box(enemy) -> bool:
@@ -398,48 +444,140 @@ func fire_slash() -> void:
 	slash.global_position = global_position + Vector2(facing_direction * 35.0, 0)
 	slash.direction = Vector2(facing_direction, 0)
 
+	if buffed and "damage" in slash:
+		slash.damage = roundi(float(slash.damage) * buff_damage_multiplier)
+
 	if facing_direction < 0:
 		slash.scale.x = -1
 
 
 # =========================================================
-# BLOCK
+# WAR CRY (attack3): a self buff
 # =========================================================
 
-func start_block() -> void:
-	if attacking or blocking or hurt or dead:
+func start_buff() -> void:
+	if attacking or hurt or dead or buffed or buff_cd_left > 0.0:
 		return
 
 	attack_id += 1
 	var my_id: int = attack_id
 
-	blocking = true
+	attacking = true
+	current_attack = "attack3"
 	velocity = Vector2.ZERO
 	attack_area.monitoring = false
 
 	_restart_animation("attack3")
 
-	barrier.visible = true
-	barrier.play()
+	# The buff starts on the cast frame of the animation.
+	var last_frame: int = animated_sprite.sprite_frames.get_frame_count("attack3") - 1
+	var target_frame: int = mini(buff_cast_frame, last_frame)
+
+	while animated_sprite.frame < target_frame:
+		await animated_sprite.frame_changed
+
+		if not _attack_alive(my_id):
+			return
+
+	_begin_buff()
 
 	await animated_sprite.animation_finished
 
 	if not _attack_alive(my_id):
 		return
 
-	# Hold the last frame of the block animation
-	animated_sprite.stop()
-	animated_sprite.frame = animated_sprite.sprite_frames.get_frame_count("attack3") - 1
+	attacking = false
+	current_attack = ""
+	animated_sprite.play("idle")
 
-	await get_tree().create_timer(block_duration).timeout
 
-	if not _attack_alive(my_id):
+func _begin_buff() -> void:
+	buffed = true
+	buff_time_left = buff_duration
+	buff_cd_left = buff_cooldown
+	animated_sprite.speed_scale = buff_animation_speed
+
+	barrier.visible = true
+	barrier.modulate = buff_aura_color
+
+	if barrier is AnimatedSprite2D:
+		(barrier as AnimatedSprite2D).play()
+
+	if buff_text != "":
+		_float_text(buff_text, buff_aura_color)
+
+	print("KNIGHT WAR CRY | %.1fs | DAMAGE x%.2f | SPEED x%.2f" % [buff_duration, buff_damage_multiplier, buff_speed_multiplier])
+	buff_started.emit(buff_duration)
+
+
+func _end_buff() -> void:
+	if not buffed:
 		return
 
-	blocking = false
+	buffed = false
+	buff_time_left = 0.0
+	animated_sprite.speed_scale = 1.0
+
 	barrier.visible = false
-	barrier.stop()
-	animated_sprite.play("idle")
+
+	if barrier is AnimatedSprite2D:
+		(barrier as AnimatedSprite2D).stop()
+
+	print("KNIGHT WAR CRY ENDED")
+	buff_ended.emit()
+
+
+func _update_buff(delta: float) -> void:
+	buff_cd_left = maxf(buff_cd_left - delta, 0.0)
+
+	if not buffed:
+		return
+
+	buff_time_left -= delta
+
+	if buff_time_left <= 0.0:
+		_end_buff()
+		return
+
+	# The aura blinks during the last 2 seconds as a warning.
+	if buff_time_left < 2.0:
+		barrier.modulate.a = buff_aura_color.a * (0.45 + 0.55 * absf(sin(buff_time_left * 10.0)))
+	else:
+		barrier.modulate.a = buff_aura_color.a
+
+
+func _damage_multiplier() -> float:
+	return buff_damage_multiplier if buffed else 1.0
+
+
+# For HUDs: is the buff on, for how long, and when can it be used again.
+func get_buff_status() -> Dictionary:
+	return {
+		"active": buffed,
+		"remaining": buff_time_left,
+		"duration": buff_duration,
+		"cooldown_left": buff_cd_left,
+		"cooldown": buff_cooldown,
+		"ready": not buffed and buff_cd_left <= 0.0
+	}
+
+
+func _float_text(text: String, color: Color) -> void:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 4)
+	label.add_theme_font_size_override("font_size", 14)
+	label.position = Vector2(-34.0, -46.0)
+	label.z_index = 100
+	add_child(label)
+
+	var rise: Tween = label.create_tween()
+	rise.set_parallel(true)
+	rise.tween_property(label, "position:y", label.position.y - 22.0, 1.2)
+	rise.tween_property(label, "modulate:a", 0.0, 0.6).set_delay(0.6)
+	rise.chain().tween_callback(label.queue_free)
 
 
 # =========================================================
@@ -472,17 +610,14 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 	if dead:
 		return
 
-	var was_blocking := blocking
-
-	if was_blocking:
-		damage = int(damage * (1.0 - block_damage_reduction))
-		print("KNIGHT BLOCKED! REDUCED DAMAGE: ", damage)
+	if buffed:
+		damage = roundi(float(damage) * (1.0 - buff_damage_reduction))
 
 	health = max(health - damage, 0)
 	print("KNIGHT HP: ", health, "/", max_health)
 	_update_healthbar()
 
-	# Red flash, even while attacking or blocking (skipped if fully blocked)
+	# Red flash, even while attacking
 	if damage > 0:
 		flash_red()
 
@@ -490,13 +625,13 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 		die()
 		return
 
-	# The shield absorbs stagger too
-	if do_stagger and not was_blocking:
+	if do_stagger:
 		stagger()
 
 
 func stagger(duration: float = 0.0) -> void:
-	if dead or stagger_immune or blocking:
+	# The War Cry makes him unstoppable while it lasts.
+	if dead or stagger_immune or (buffed and buff_stagger_immune):
 		return
 
 	hurt = true
@@ -529,6 +664,7 @@ func die() -> void:
 	hurt = false
 	hurt_id += 1
 	_clear_combat_state()
+	_end_buff()
 
 	collision_shape.set_deferred("disabled", true)
 	_restart_animation("death")
@@ -574,6 +710,8 @@ func respawn() -> void:
 	hurt = false
 	hurt_id += 1
 	_clear_combat_state()
+	_end_buff()
+	buff_cd_left = 0.0
 
 	if flash_tween:
 		flash_tween.kill()
@@ -588,3 +726,30 @@ func respawn() -> void:
 func get_respawn_hud_status() -> Dictionary:
 	var counting: bool = dead and not _retry_respawn_held and _hud_respawn_timer != null and _hud_respawn_timer.time_left > 0.0
 	return {"dead": dead, "counting": counting, "remaining": _hud_respawn_timer.time_left if counting else 0.0, "duration": _hud_respawn_duration if counting else 0.0}
+
+
+# =========================================================
+# GLOW (used when the Knight scene has no Barrier sprite)
+# =========================================================
+
+class WarCryAura extends Node2D:
+	func _ready() -> void:
+		visible = false
+
+	func _process(_delta: float) -> void:
+		if visible:
+			queue_redraw()
+
+	func _draw() -> void:
+		var knight = get_parent()
+		var radius: float = knight.aura_radius if knight != null and "aura_radius" in knight else 34.0
+		var t: float = Time.get_ticks_msec() / 1000.0
+		var pulse: float = 0.5 + 0.5 * sin(t * 6.0)
+
+		draw_circle(Vector2.ZERO, radius, Color(1.0, 1.0, 1.0, 0.10 + 0.08 * pulse))
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 40, Color(1.0, 1.0, 1.0, 0.8), 2.0)
+		draw_arc(Vector2.ZERO, radius * (0.7 + 0.15 * pulse), 0.0, TAU, 32, Color(1.0, 1.0, 1.0, 0.45), 1.5)
+
+		for i in 6:
+			var angle: float = t * 2.0 + TAU * float(i) / 6.0
+			draw_line(Vector2.from_angle(angle) * radius * 0.8, Vector2.from_angle(angle) * radius * 1.15, Color(1.0, 1.0, 1.0, 0.7), 2.0)

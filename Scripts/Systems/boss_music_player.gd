@@ -1,7 +1,7 @@
 class_name BossMusicPlayer
 extends Node
 
-# Plays ONE song as two parts and crossfades everything:
+# Plays boss themes with crossfades between tracks or song segments:
 #   - the start of the fight fades in
 #   - each part loops by crossfading into its own beginning (no click, no gap)
 #   - the jump to phase two is a crossfade, not a cut
@@ -102,6 +102,17 @@ func go_phase_two(fade_seconds: float = 1.2) -> void:
 	unduck(fade_seconds)
 
 
+# Switch to a full-length track and loop it from the beginning.
+func change_track(song: AudioStream, fade_seconds: float) -> void:
+	if song == null or song == stream or _players.is_empty() or _stopping:
+		return
+
+	stream = song
+	_phase = 2
+	_crossfade_to(0.0, 0.0, fade_seconds)
+	unduck(fade_seconds)
+
+
 # Makes the music quieter (db is relative to the normal volume, e.g. -24).
 func duck(db: float, seconds: float = 0.7) -> void:
 	_duck_ramp = {"from": _duck_db, "to": db, "total": maxf(seconds, 0.01), "left": maxf(seconds, 0.01)}
@@ -130,6 +141,7 @@ func is_phase_two() -> bool:
 # --- internals ---
 
 func _play_on(index: int, from_seconds: float) -> void:
+	_players[index].stream = stream
 	_players[index].play(from_seconds)
 
 

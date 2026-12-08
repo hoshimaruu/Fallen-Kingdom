@@ -203,6 +203,10 @@ func switch_character(human_id: int) -> bool:
 	var new_character = next_scene.instantiate()
 
 	# Remove the old one first so the new one can take its node name.
+	var shield = old.get_node_or_null("PartyShield")
+	if shield != null:
+		old.remove_child(shield)
+		new_character.add_child(shield)
 	_remove_character(old)
 	new_character.name = old_name
 

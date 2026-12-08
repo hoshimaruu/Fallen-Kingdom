@@ -5,7 +5,7 @@ extends CanvasLayer
 const KeyLabel = preload("res://Scripts/UI/input_key_label.gd")
 const PixelFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font.gd")
 const SKILLS := {
-	"knight": ["Aurelian", "Sword", "Slash", "Block"],
+	"knight": ["Aurelian", "Sword", "Slash", "Party Shield"],
 	"archer": ["Vaelis", "Arrow", "Heavy Shot", "Dash"],
 	"mage": ["Elarith", "Fireball", "Ice", "Summon"],
 	"healer": ["Sera", "Area Hit", "Heal", "Paladin"]
