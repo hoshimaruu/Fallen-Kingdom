@@ -8,7 +8,7 @@ const RetryPopup = preload("res://Scenes/UI/StageRetryPopup.tscn")
 const FadeScene = preload("res://Scenes/UI/Fade.tscn")
 const LoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
 const TransformSheet = preload("res://Assets/VFX/DarkTransformation/dark_transform_8bit.png")
-const Env = "res://Assets/Environments/Map_3/QueenStage/"
+const CursedEnvironmentScene = preload("res://Scenes/Map_3/CursedEnvironment.tscn")
 const IDS = ["knight", "archer", "mage", "healer"]
 const SPEAKERS = {"Aurelian":"knight", "Vaelis":"archer", "Elarith":"mage", "Sera":"healer"}
 enum State { SETUP, DA1, TRANSFORM, DA2, LOADING, COMBAT, DEFEAT, RETRY, VICTORY, COMPLETE }
@@ -323,106 +323,18 @@ func _spawn_queen(at: Vector2) -> void:
 	room.enemy_spawned.emit(queen)
 
 func _build_cursed_environment() -> void:
-	# All art is map-local and visual only. Cover the original Stage 3 viewport,
-	# but preserve physical walls, navigation and the camera's actual room rect.
-	cursed = Node2D.new()
-	cursed.name = "CursedEnvironment"
-	cursed.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# Original map art is before Functions in the scene tree. Insert the
-	# cursed art between them, not at the end of the root's children.
-	# Functions is Z=1; several skill telegraphs are relative Z=-1 and
-	# therefore draw at effective Z=0, just like this floor. Tree order
-	# must put the floor first so those indicators stay visible.
+	# The editable scene is instanced before Functions in Map_3.tscn so
+	# the floor draws before world-space skill telegraphs at effective Z=0.
 	var map_root: Node = stage.get_parent()
-	cursed.z_index = 0
-	map_root.add_child(cursed)
-	map_root.move_child(cursed, stage.get_index())
-	var arena := room.get_global_rect()
-	var width := arena.size.x
-	var center := arena.get_center()
-	# The dirt and vignette replace only the former flat backdrop. Keep this
-	# behind the existing arena art, world indicators, characters and HUD.
-	_build_exterior_background(arena)
-	# Modular flooring. The tile texture has no baked collision.
-	var tiles: Array[Texture2D] = []
-	for i in range(1,5):
-		tiles.append(load(Env + "floor_tile_%02d.png" % i) as Texture2D)
-	var unit := 32.0
-	for y in range(ceili(arena.size.y / unit)):
-		for x in range(ceili(arena.size.x / unit)):
-			var at := arena.position + Vector2(x,y)*unit
-			var size := Vector2(minf(unit,arena.end.x-at.x),minf(unit,arena.end.y-at.y))
-			_add_texture(tiles[(x*7+y*3)%4],at,size)
-	# Keep masonry proportions: resize by one uniform factor, not stretching
-	# the floor and castle together as a single screenshot.
-	var art_scale := width / 1500.0
-	var top_size := Vector2(1648,436) * art_scale
-	_add_art("back_wall_and_sky.png",Vector2(center.x-top_size.x/2.0,arena.position.y-top_size.y),top_size)
-	var front_size := Vector2(1648,174)*art_scale
-	_add_art("foreground_parapet.png",Vector2(center.x-front_size.x/2.0,arena.end.y),front_size)
-	_add_art("left_boundary.png",Vector2(arena.position.x-45,arena.position.y),Vector2(45,arena.size.y))
-	_add_art("right_boundary.png",Vector2(arena.end.x,arena.position.y),Vector2(30,arena.size.y))
-	var positions := [Vector2(.12,.18),Vector2(.31,.03),Vector2(.34,.68),Vector2(.65,.72),Vector2(.78,.18)]
-	for i in range(5):
-		var t: Texture2D = load(Env + "crack_%02d.png" % (i+1))
-		_add_texture(t,arena.position+arena.size*positions[i],t.get_size()*art_scale)
-	_add_art("ritual_sigil.png",arena.position+arena.size*Vector2(.68,.34),Vector2(175,138))
+	cursed = map_root.get_node_or_null("CursedEnvironment") as Node2D
+	if not is_instance_valid(cursed):
+		# Compatibility with direct tests or older Map 3 scene variants.
+		cursed = CursedEnvironmentScene.instantiate() as Node2D
+		map_root.add_child(cursed)
+		cursed.global_position = room.get_global_rect().get_center()
+		map_root.move_child(cursed, stage.get_index())
 	cursed.hide()
-
-func _build_exterior_background(arena: Rect2) -> void:
-	var folder := Env + "Background/"
-	var ground_texture := load(folder + "dirt_seamless.png") as Texture2D
-	# Same world-space coverage as the previous sky backdrop, but tiled at
-	# native size rather than stretching a small dirt patch across the map.
-	var ground_size := Vector2(2800.0, 1800.0)
-	var ground := Sprite2D.new()
-	ground.name = "CursedDirt"
-	ground.texture = ground_texture
-	ground.centered = false
-	ground.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	ground.region_enabled = true
-	ground.region_rect = Rect2(Vector2.ZERO, ground_size)
-	ground.region_filter_clip_enabled = false
-	cursed.add_child(ground)
-	ground.global_position = arena.get_center() - ground_size * 0.5
-
-	# Decorative, non-colliding props. Coordinates are relative to the
-	# physical combat rectangle; none are placed inside its playable area.
-	# The side areas stay sparse, with the existing castle as the focal point.
-	var placements: Array = [
-		["dead_grass_01.png", Vector2(-278, 12), 1.0],
-		["rock_single.png", Vector2(-105, 38), 0.9],
-		["dead_grass_02.png", Vector2(-234, 116), 0.85],
-		["rock_cluster_01.png", Vector2(-285, 235), 1.0],
-		["dead_grass_03.png", Vector2(-153, 330), 1.05],
-		["rock_single.png", Vector2(-255, 414), 0.8],
-		["dead_grass_01.png", Vector2(-286, 530), 0.9],
-		["rock_cluster_02.png", Vector2(arena.size.x + 205, 20), 0.9],
-		["dead_grass_03.png", Vector2(arena.size.x + 288, 120), 1.0],
-		["rock_cluster_01.png", Vector2(arena.size.x + 126, 270), 0.9],
-		["dead_grass_02.png", Vector2(arena.size.x + 278, 355), 1.0],
-		["rock_single.png", Vector2(arena.size.x + 190, 490), 0.85],
-		["dead_grass_01.png", Vector2(arena.size.x + 95, 536), 0.9],
-		["rock_single.png", Vector2(106, arena.size.y + 165), 0.85],
-		["dead_grass_03.png", Vector2(arena.size.x - 126, arena.size.y + 155), 0.9],
-	]
-	for item in placements:
-		var texture := load(folder + String(item[0])) as Texture2D
-		if texture == null:
-			continue
-		var offset: Vector2 = item[1]
-		_add_texture(texture, arena.position + offset, texture.get_size() * float(item[2]))
-
-	# Draw after exterior props, before the arena floor and architecture.
-	# This is deliberately not a CanvasLayer or screen-wide post-process:
-	# the existing gameplay, outlines and HUD remain unaffected.
-	background_vignette = Sprite2D.new()
-	background_vignette.name = "ExteriorVignette"
-	background_vignette.texture = load(folder + "vignette_1152x648.png") as Texture2D
-	background_vignette.centered = false
-	background_vignette.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
-	background_vignette.modulate.a = 0.9
-	cursed.add_child(background_vignette)
+	background_vignette = cursed.get_node_or_null("ExteriorVignette") as Sprite2D
 	_fit_exterior_vignette()
 
 func _fit_exterior_vignette() -> void:
@@ -445,19 +357,6 @@ func _fit_exterior_vignette() -> void:
 func _process(_delta: float) -> void:
 	if is_instance_valid(cursed) and cursed.is_visible_in_tree():
 		_fit_exterior_vignette()
-
-func _add_art(file: String, at: Vector2, dimensions: Vector2) -> void:
-	_add_texture(load(Env+file) as Texture2D,at,dimensions)
-
-func _add_texture(texture: Texture2D, at: Vector2, dimensions: Vector2) -> void:
-	if texture == null:
-		return
-	var sprite := Sprite2D.new()
-	sprite.texture = texture
-	sprite.centered = false
-	sprite.scale = dimensions / texture.get_size()
-	cursed.add_child(sprite)
-	sprite.global_position = at
 
 func _load_combat(retrying: bool) -> void:
 	state = State.LOADING

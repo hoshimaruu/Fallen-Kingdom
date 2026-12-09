@@ -5,6 +5,7 @@ extends RefCounted
 # Needs no changes to the target's script:
 #   StatusEffects.apply_poison(target, 3, 1.0, 5.0)   # 3 dmg every 1 s for 5 s
 #   StatusEffects.apply_root(target, 2.0)             # cannot move for 2 s
+#   StatusEffects.apply_slow(target, 0.5, 4.0)        # half speed for 4 s
 #   StatusEffects.apply_burn(target, 3, 0.5, 3.0)     # 3 dmg every 0.5 s for 3 s
 # Applying the same effect again only refreshes it, it never stacks.
 
@@ -47,7 +48,7 @@ static func apply_burn(target, damage: int, interval: float, duration: float) ->
 
 # Zeroes the target's "speed" (and the archer's "dash_speed") for a while.
 # Attacks still work; only movement is blocked.
-static func apply_root(target, duration: float) -> void:
+static func apply_root(target, duration: float, ring_color: Color = Color(0.65, 0.3, 0.95, 0.9)) -> void:
 	if not is_instance_valid(target) or duration <= 0.0:
 		return
 
@@ -57,8 +58,36 @@ static func apply_root(target, duration: float) -> void:
 		existing.time_left = maxf(existing.time_left, duration)
 		return
 
+	# A slow is removed first, so its speed is given back before the root starts.
+	var slow = target.get_node_or_null("StatusSlow")
+
+	if slow != null:
+		slow.free()
+
 	var node := RootNode.new()
 	node.name = "StatusRoot"
+	node.time_left = duration
+	node.ring_color = ring_color
+	target.add_child(node)
+
+
+# multiplier 0.5 = half speed. Does nothing while the target is rooted.
+static func apply_slow(target, multiplier: float, duration: float) -> void:
+	if not is_instance_valid(target) or duration <= 0.0:
+		return
+
+	if target.get_node_or_null("StatusRoot") != null:
+		return
+
+	var existing = target.get_node_or_null("StatusSlow")
+
+	if existing != null:
+		existing.time_left = maxf(existing.time_left, duration)
+		return
+
+	var node := SlowNode.new()
+	node.name = "StatusSlow"
+	node.multiplier = clampf(multiplier, 0.05, 1.0)
 	node.time_left = duration
 	target.add_child(node)
 
@@ -146,8 +175,50 @@ class BurnNode extends Node2D:
 			draw_circle(pos, size, Color(1.0, 0.45 + 0.4 * phase, 0.1, 0.9 * (1.0 - phase)))
 
 
+class SlowNode extends Node2D:
+	var time_left: float = 3.0
+	var multiplier: float = 0.5
+	var _saved: Dictionary = {}
+
+	func _ready() -> void:
+		var host = get_parent()
+
+		for property_name in ["speed", "dash_speed"]:
+			var value = host.get(property_name)
+
+			if value == null:
+				continue
+
+			_saved[property_name] = value
+			var slowed = float(value) * multiplier
+			host.set(property_name, roundi(slowed) if typeof(value) == TYPE_INT else slowed)
+
+	func _exit_tree() -> void:
+		var host = get_parent()
+
+		if not is_instance_valid(host):
+			return
+
+		for property_name in _saved.keys():
+			host.set(property_name, _saved[property_name])
+
+	func _process(delta: float) -> void:
+		time_left -= delta
+
+		if time_left <= 0.0:
+			queue_free()
+			return
+
+		queue_redraw()
+
+	# A pale blue ring on the ground.
+	func _draw() -> void:
+		draw_arc(Vector2(0.0, 8.0), 13.0, 0.0, TAU, 24, Color(0.5, 0.8, 1.0, 0.8), 2.0)
+
+
 class RootNode extends Node2D:
 	var time_left: float = 2.0
+	var ring_color: Color = Color(0.65, 0.3, 0.95, 0.9)
 	var _saved: Dictionary = {}
 
 	func _ready() -> void:
@@ -182,4 +253,4 @@ class RootNode extends Node2D:
 
 	# A purple ring on the ground.
 	func _draw() -> void:
-		draw_arc(Vector2(0.0, 8.0), 15.0, 0.0, TAU, 24, Color(0.65, 0.3, 0.95, 0.9), 2.0)
+		draw_arc(Vector2(0.0, 8.0), 15.0, 0.0, TAU, 24, ring_color, 2.0)

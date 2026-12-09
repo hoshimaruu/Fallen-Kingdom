@@ -116,6 +116,8 @@
 [ext_resource type="Texture2D" uid="uid://cn8pnk8nh6a2a" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_worn.png" id="m3_worn"]
 [ext_resource type="Script" path="res://Scripts/Levels/Map_3/avarion_boss_room.gd" id="fk_avarion_room"]
 
+[ext_resource type="PackedScene" path="res://Scenes/Map_3/CursedEnvironment.tscn" id="fk_cursed_environment"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_top"]
 atlas = ExtResource("1_t2470")
 region = Rect2(0, 0, 3843, 1)
@@ -14939,6 +14941,10 @@ debug_color = Color(0.608981, 0.53992033, 7.70092e-07, 0.41960785)
 [node name="Boundary_bottom" type="CollisionShape2D" parent="Hidden_boundary2" unique_id=1614325868]
 scale = Vector2(1.5, 1.5)
 shape = SubResource("SegmentShape2D_tywht")
+
+[node name="CursedEnvironment" parent="." instance=ExtResource("fk_cursed_environment")]
+visible = false
+position = Vector2(2016, 336)
 
 [node name="Functions" type="Node2D" parent="." unique_id=2029713258 node_paths=PackedStringArray("character_switcher")]
 z_index = 1

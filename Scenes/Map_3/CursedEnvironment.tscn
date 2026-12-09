@@ -1,0 +1,2196 @@
+[gd_scene format=3 uid="uid://b163o3ev406q0"]
+
+[ext_resource type="Texture2D" uid="uid://cx075hy73jtx6" path="res://Assets/Environments/Map_3/QueenStage/Background/cursed_world_full_floor.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://b1xyd52ksjtn1" path="res://Assets/Environments/Map_3/QueenStage/Background/dead_grass_01.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://rxo7tebt0o7f" path="res://Assets/Environments/Map_3/QueenStage/Background/rock_single.png" id="3_tex"]
+[ext_resource type="Texture2D" uid="uid://b6sujdw88ixde" path="res://Assets/Environments/Map_3/QueenStage/Background/dead_grass_02.png" id="4_tex"]
+[ext_resource type="Texture2D" uid="uid://b1lway8p0xtm1" path="res://Assets/Environments/Map_3/QueenStage/Background/rock_cluster_01.png" id="5_tex"]
+[ext_resource type="Texture2D" uid="uid://e3y4w6ntw2n" path="res://Assets/Environments/Map_3/QueenStage/Background/dead_grass_03.png" id="6_tex"]
+[ext_resource type="Texture2D" uid="uid://bjn1oem7rtp3v" path="res://Assets/Environments/Map_3/QueenStage/Background/rock_cluster_02.png" id="7_tex"]
+[ext_resource type="Texture2D" uid="uid://02o6yiy05vko" path="res://Assets/Environments/Map_3/QueenStage/Background/vignette_1152x648.png" id="8_tex"]
+[ext_resource type="Texture2D" uid="uid://ccejbth7yvwr1" path="res://Assets/Environments/Map_3/QueenStage/floor_tile_01.png" id="9_tex"]
+[ext_resource type="Texture2D" uid="uid://bwgle0p4v5i65" path="res://Assets/Environments/Map_3/QueenStage/floor_tile_04.png" id="10_tex"]
+[ext_resource type="Texture2D" uid="uid://d3yn02d4te7r1" path="res://Assets/Environments/Map_3/QueenStage/floor_tile_03.png" id="11_tex"]
+[ext_resource type="Texture2D" uid="uid://bt30d8tgxmt7d" path="res://Assets/Environments/Map_3/QueenStage/floor_tile_02.png" id="12_tex"]
+[ext_resource type="Texture2D" uid="uid://r880aa4napmj" path="res://Assets/Environments/Map_3/QueenStage/right_boundary.png" id="15_tex"]
+[ext_resource type="Texture2D" uid="uid://btuji0u07lgyx" path="res://Assets/Environments/Map_3/QueenStage/crack_01.png" id="16_tex"]
+[ext_resource type="Texture2D" uid="uid://dmeul2qiaaqch" path="res://Assets/Environments/Map_3/QueenStage/crack_02.png" id="17_tex"]
+[ext_resource type="Texture2D" uid="uid://cn0g7vn2x8yyd" path="res://Assets/Environments/Map_3/QueenStage/crack_03.png" id="18_tex"]
+[ext_resource type="Texture2D" uid="uid://cen4q3vye2lkh" path="res://Assets/Environments/Map_3/QueenStage/crack_04.png" id="19_tex"]
+[ext_resource type="Texture2D" uid="uid://cdyt0uve1q54q" path="res://Assets/Environments/Map_3/QueenStage/crack_05.png" id="20_tex"]
+[ext_resource type="Texture2D" uid="uid://bvhncfbpxrel3" path="res://Assets/Environments/Map_3/QueenStage/ritual_sigil.png" id="21_tex"]
+
+[node name="CursedEnvironment" type="Node2D" unique_id=1617959848]
+texture_filter = 1
+
+[node name="Background" type="Node2D" parent="." unique_id=1506191709]
+
+[node name="CursedWorldFullFloor" type="Sprite2D" parent="Background" unique_id=1597154534]
+texture_repeat = 1
+position = Vector2(-1424, -924)
+texture = ExtResource("1_tex")
+centered = false
+
+[node name="Decorations" type="Node2D" parent="." unique_id=547149431]
+
+[node name="dead_grass_01_01" type="Sprite2D" parent="Decorations" unique_id=427860470]
+position = Vector2(-710, -208)
+texture = ExtResource("2_tex")
+centered = false
+
+[node name="rock_single_02" type="Sprite2D" parent="Decorations" unique_id=1089299536]
+position = Vector2(-537, -182)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_tex")
+centered = false
+
+[node name="dead_grass_02_03" type="Sprite2D" parent="Decorations" unique_id=311840800]
+position = Vector2(-666, -104)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("4_tex")
+centered = false
+
+[node name="rock_cluster_01_04" type="Sprite2D" parent="Decorations" unique_id=1909036332]
+position = Vector2(-717, 15)
+texture = ExtResource("5_tex")
+centered = false
+
+[node name="dead_grass_03_05" type="Sprite2D" parent="Decorations" unique_id=1524032541]
+position = Vector2(-585, 110)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("6_tex")
+centered = false
+
+[node name="rock_single_06" type="Sprite2D" parent="Decorations" unique_id=420613878]
+position = Vector2(-687, 194)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_tex")
+centered = false
+
+[node name="dead_grass_01_07" type="Sprite2D" parent="Decorations" unique_id=1323945741]
+position = Vector2(-718, 310)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_tex")
+centered = false
+
+[node name="rock_cluster_02_08" type="Sprite2D" parent="Decorations" unique_id=1145102711]
+position = Vector2(637, -200)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("7_tex")
+centered = false
+
+[node name="dead_grass_03_09" type="Sprite2D" parent="Decorations" unique_id=343538816]
+position = Vector2(720, -100)
+texture = ExtResource("6_tex")
+centered = false
+
+[node name="rock_cluster_01_10" type="Sprite2D" parent="Decorations" unique_id=1002495106]
+position = Vector2(558, 50)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("5_tex")
+centered = false
+
+[node name="dead_grass_02_11" type="Sprite2D" parent="Decorations" unique_id=1507645771]
+position = Vector2(710, 135)
+texture = ExtResource("4_tex")
+centered = false
+
+[node name="rock_single_12" type="Sprite2D" parent="Decorations" unique_id=1875945960]
+position = Vector2(622, 270)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("3_tex")
+centered = false
+
+[node name="dead_grass_01_13" type="Sprite2D" parent="Decorations" unique_id=655494775]
+position = Vector2(527, 316)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_tex")
+centered = false
+
+[node name="rock_single_14" type="Sprite2D" parent="Decorations" unique_id=1344675470]
+position = Vector2(-326, 385)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("3_tex")
+centered = false
+
+[node name="dead_grass_03_15" type="Sprite2D" parent="Decorations" unique_id=1537100865]
+position = Vector2(306, 375)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6_tex")
+centered = false
+
+[node name="ExteriorVignette" type="Sprite2D" parent="." unique_id=1693311833]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette2" type="Sprite2D" parent="." unique_id=996070779]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette3" type="Sprite2D" parent="." unique_id=2138709417]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette4" type="Sprite2D" parent="." unique_id=110848698]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette5" type="Sprite2D" parent="." unique_id=650856265]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette6" type="Sprite2D" parent="." unique_id=29837081]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette7" type="Sprite2D" parent="." unique_id=140333947]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette8" type="Sprite2D" parent="." unique_id=1666950864]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette9" type="Sprite2D" parent="." unique_id=950039715]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette10" type="Sprite2D" parent="." unique_id=1406528736]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette11" type="Sprite2D" parent="." unique_id=1532595178]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette12" type="Sprite2D" parent="." unique_id=1289856312]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="ExteriorVignette13" type="Sprite2D" parent="." unique_id=643972997]
+modulate = Color(1, 1, 1, 0.55)
+texture_repeat = 1
+position = Vector2(-1424, -924)
+scale = Vector2(2.4722223, 2.8148148)
+texture = ExtResource("8_tex")
+centered = false
+
+[node name="FloorTiles" type="Node2D" parent="." unique_id=717557858]
+
+[node name="Tile_00_00" type="Sprite2D" parent="FloorTiles" unique_id=1162341262]
+position = Vector2(-432, -220)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_00_01" type="Sprite2D" parent="FloorTiles" unique_id=1046132644]
+position = Vector2(-400, -220)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_00_02" type="Sprite2D" parent="FloorTiles" unique_id=925668639]
+position = Vector2(-368, -220)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_00_03" type="Sprite2D" parent="FloorTiles" unique_id=536011849]
+position = Vector2(-336, -220)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_00_04" type="Sprite2D" parent="FloorTiles" unique_id=1056908172]
+position = Vector2(-304, -220)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_00_05" type="Sprite2D" parent="FloorTiles" unique_id=996442563]
+position = Vector2(-272, -220)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_00_06" type="Sprite2D" parent="FloorTiles" unique_id=127857776]
+position = Vector2(-240, -220)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_00_07" type="Sprite2D" parent="FloorTiles" unique_id=375198734]
+position = Vector2(-208, -220)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_00_08" type="Sprite2D" parent="FloorTiles" unique_id=1154569553]
+position = Vector2(-176, -220)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_00_09" type="Sprite2D" parent="FloorTiles" unique_id=320651432]
+position = Vector2(-144, -220)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_00_10" type="Sprite2D" parent="FloorTiles" unique_id=290708876]
+position = Vector2(-112, -220)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_00_11" type="Sprite2D" parent="FloorTiles" unique_id=574573793]
+position = Vector2(-80, -220)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_00_12" type="Sprite2D" parent="FloorTiles" unique_id=1991334857]
+position = Vector2(-48, -220)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_00_13" type="Sprite2D" parent="FloorTiles" unique_id=722670161]
+position = Vector2(-16, -220)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_00_14" type="Sprite2D" parent="FloorTiles" unique_id=1000624279]
+position = Vector2(16, -220)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_00_15" type="Sprite2D" parent="FloorTiles" unique_id=77437774]
+position = Vector2(48, -220)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_00_16" type="Sprite2D" parent="FloorTiles" unique_id=1584049071]
+position = Vector2(80, -220)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_00_17" type="Sprite2D" parent="FloorTiles" unique_id=49011348]
+position = Vector2(112, -220)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_00_18" type="Sprite2D" parent="FloorTiles" unique_id=1448679936]
+position = Vector2(144, -220)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_00_19" type="Sprite2D" parent="FloorTiles" unique_id=517735701]
+position = Vector2(176, -220)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_00_20" type="Sprite2D" parent="FloorTiles" unique_id=1295348103]
+position = Vector2(208, -220)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_00_21" type="Sprite2D" parent="FloorTiles" unique_id=1668306083]
+position = Vector2(240, -220)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_00_22" type="Sprite2D" parent="FloorTiles" unique_id=431644554]
+position = Vector2(272, -220)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_00_23" type="Sprite2D" parent="FloorTiles" unique_id=1798463299]
+position = Vector2(304, -220)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_00_24" type="Sprite2D" parent="FloorTiles" unique_id=1386430974]
+position = Vector2(336, -220)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_00_25" type="Sprite2D" parent="FloorTiles" unique_id=200119686]
+position = Vector2(368, -220)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_00_26" type="Sprite2D" parent="FloorTiles" unique_id=498949534]
+position = Vector2(400, -220)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_00" type="Sprite2D" parent="FloorTiles" unique_id=405840]
+position = Vector2(-432, -188)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_01_01" type="Sprite2D" parent="FloorTiles" unique_id=328087599]
+position = Vector2(-400, -188)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_02" type="Sprite2D" parent="FloorTiles" unique_id=1214542970]
+position = Vector2(-368, -188)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_01_03" type="Sprite2D" parent="FloorTiles" unique_id=128805523]
+position = Vector2(-336, -188)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_01_04" type="Sprite2D" parent="FloorTiles" unique_id=290633171]
+position = Vector2(-304, -188)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_01_05" type="Sprite2D" parent="FloorTiles" unique_id=1584304276]
+position = Vector2(-272, -188)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_06" type="Sprite2D" parent="FloorTiles" unique_id=1134808033]
+position = Vector2(-240, -188)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_01_07" type="Sprite2D" parent="FloorTiles" unique_id=1225949777]
+position = Vector2(-208, -188)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_01_08" type="Sprite2D" parent="FloorTiles" unique_id=1244975248]
+position = Vector2(-176, -188)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_01_09" type="Sprite2D" parent="FloorTiles" unique_id=2035528831]
+position = Vector2(-144, -188)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_10" type="Sprite2D" parent="FloorTiles" unique_id=1199453679]
+position = Vector2(-112, -188)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_01_11" type="Sprite2D" parent="FloorTiles" unique_id=713070957]
+position = Vector2(-80, -188)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_01_12" type="Sprite2D" parent="FloorTiles" unique_id=1954647742]
+position = Vector2(-48, -188)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_01_13" type="Sprite2D" parent="FloorTiles" unique_id=747232143]
+position = Vector2(-16, -188)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_14" type="Sprite2D" parent="FloorTiles" unique_id=1260037727]
+position = Vector2(16, -188)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_01_15" type="Sprite2D" parent="FloorTiles" unique_id=1610922071]
+position = Vector2(48, -188)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_01_16" type="Sprite2D" parent="FloorTiles" unique_id=1736956887]
+position = Vector2(80, -188)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_01_17" type="Sprite2D" parent="FloorTiles" unique_id=140717087]
+position = Vector2(112, -188)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_18" type="Sprite2D" parent="FloorTiles" unique_id=1060572663]
+position = Vector2(144, -188)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_01_19" type="Sprite2D" parent="FloorTiles" unique_id=621308986]
+position = Vector2(176, -188)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_01_20" type="Sprite2D" parent="FloorTiles" unique_id=1106160794]
+position = Vector2(208, -188)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_01_21" type="Sprite2D" parent="FloorTiles" unique_id=1147021071]
+position = Vector2(240, -188)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_22" type="Sprite2D" parent="FloorTiles" unique_id=761561204]
+position = Vector2(272, -188)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_01_23" type="Sprite2D" parent="FloorTiles" unique_id=1279503016]
+position = Vector2(304, -188)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_01_24" type="Sprite2D" parent="FloorTiles" unique_id=1888699419]
+position = Vector2(336, -188)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_01_25" type="Sprite2D" parent="FloorTiles" unique_id=503500015]
+position = Vector2(368, -188)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_01_26" type="Sprite2D" parent="FloorTiles" unique_id=1307679403]
+position = Vector2(400, -188)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_00" type="Sprite2D" parent="FloorTiles" unique_id=1969184509]
+position = Vector2(-432, -156)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_02_01" type="Sprite2D" parent="FloorTiles" unique_id=1449321043]
+position = Vector2(-400, -156)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_02" type="Sprite2D" parent="FloorTiles" unique_id=547291751]
+position = Vector2(-368, -156)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_02_03" type="Sprite2D" parent="FloorTiles" unique_id=108522492]
+position = Vector2(-336, -156)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_02_04" type="Sprite2D" parent="FloorTiles" unique_id=1744149064]
+position = Vector2(-304, -156)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_02_05" type="Sprite2D" parent="FloorTiles" unique_id=1424687501]
+position = Vector2(-272, -156)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_06" type="Sprite2D" parent="FloorTiles" unique_id=46146418]
+position = Vector2(-240, -156)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_02_07" type="Sprite2D" parent="FloorTiles" unique_id=598532610]
+position = Vector2(-208, -156)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_02_08" type="Sprite2D" parent="FloorTiles" unique_id=2086128759]
+position = Vector2(-176, -156)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_02_09" type="Sprite2D" parent="FloorTiles" unique_id=1711771626]
+position = Vector2(-144, -156)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_10" type="Sprite2D" parent="FloorTiles" unique_id=1313018388]
+position = Vector2(-112, -156)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_02_11" type="Sprite2D" parent="FloorTiles" unique_id=947198315]
+position = Vector2(-80, -156)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_02_12" type="Sprite2D" parent="FloorTiles" unique_id=686970661]
+position = Vector2(-48, -156)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_02_13" type="Sprite2D" parent="FloorTiles" unique_id=1165144969]
+position = Vector2(-16, -156)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_14" type="Sprite2D" parent="FloorTiles" unique_id=734637862]
+position = Vector2(16, -156)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_02_15" type="Sprite2D" parent="FloorTiles" unique_id=725287692]
+position = Vector2(48, -156)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_02_16" type="Sprite2D" parent="FloorTiles" unique_id=1980931508]
+position = Vector2(80, -156)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_02_17" type="Sprite2D" parent="FloorTiles" unique_id=75026232]
+position = Vector2(112, -156)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_18" type="Sprite2D" parent="FloorTiles" unique_id=286772445]
+position = Vector2(144, -156)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_02_19" type="Sprite2D" parent="FloorTiles" unique_id=65063894]
+position = Vector2(176, -156)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_02_20" type="Sprite2D" parent="FloorTiles" unique_id=472526890]
+position = Vector2(208, -156)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_02_21" type="Sprite2D" parent="FloorTiles" unique_id=613946886]
+position = Vector2(240, -156)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_22" type="Sprite2D" parent="FloorTiles" unique_id=780252759]
+position = Vector2(272, -156)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_02_23" type="Sprite2D" parent="FloorTiles" unique_id=1599968209]
+position = Vector2(304, -156)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_02_24" type="Sprite2D" parent="FloorTiles" unique_id=1683664435]
+position = Vector2(336, -156)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_02_25" type="Sprite2D" parent="FloorTiles" unique_id=942645656]
+position = Vector2(368, -156)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_02_26" type="Sprite2D" parent="FloorTiles" unique_id=1119536378]
+position = Vector2(400, -156)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_00" type="Sprite2D" parent="FloorTiles" unique_id=1276828094]
+position = Vector2(-432, -124)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_03_01" type="Sprite2D" parent="FloorTiles" unique_id=983205640]
+position = Vector2(-400, -124)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_02" type="Sprite2D" parent="FloorTiles" unique_id=1019571377]
+position = Vector2(-368, -124)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_03_03" type="Sprite2D" parent="FloorTiles" unique_id=960033528]
+position = Vector2(-336, -124)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_03_04" type="Sprite2D" parent="FloorTiles" unique_id=741914710]
+position = Vector2(-304, -124)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_03_05" type="Sprite2D" parent="FloorTiles" unique_id=136133987]
+position = Vector2(-272, -124)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_06" type="Sprite2D" parent="FloorTiles" unique_id=126904454]
+position = Vector2(-240, -124)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_03_07" type="Sprite2D" parent="FloorTiles" unique_id=483917892]
+position = Vector2(-208, -124)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_03_08" type="Sprite2D" parent="FloorTiles" unique_id=1668482281]
+position = Vector2(-176, -124)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_03_09" type="Sprite2D" parent="FloorTiles" unique_id=1767192158]
+position = Vector2(-144, -124)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_10" type="Sprite2D" parent="FloorTiles" unique_id=987635551]
+position = Vector2(-112, -124)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_03_11" type="Sprite2D" parent="FloorTiles" unique_id=2065904075]
+position = Vector2(-80, -124)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_03_12" type="Sprite2D" parent="FloorTiles" unique_id=482875271]
+position = Vector2(-48, -124)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_03_13" type="Sprite2D" parent="FloorTiles" unique_id=1193098770]
+position = Vector2(-16, -124)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_14" type="Sprite2D" parent="FloorTiles" unique_id=560497280]
+position = Vector2(16, -124)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_03_15" type="Sprite2D" parent="FloorTiles" unique_id=994197094]
+position = Vector2(48, -124)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_03_16" type="Sprite2D" parent="FloorTiles" unique_id=1818934531]
+position = Vector2(80, -124)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_03_17" type="Sprite2D" parent="FloorTiles" unique_id=1349220108]
+position = Vector2(112, -124)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_18" type="Sprite2D" parent="FloorTiles" unique_id=673464406]
+position = Vector2(144, -124)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_03_19" type="Sprite2D" parent="FloorTiles" unique_id=6685988]
+position = Vector2(176, -124)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_03_20" type="Sprite2D" parent="FloorTiles" unique_id=242555672]
+position = Vector2(208, -124)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_03_21" type="Sprite2D" parent="FloorTiles" unique_id=880541624]
+position = Vector2(240, -124)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_22" type="Sprite2D" parent="FloorTiles" unique_id=1649411916]
+position = Vector2(272, -124)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_03_23" type="Sprite2D" parent="FloorTiles" unique_id=922543938]
+position = Vector2(304, -124)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_03_24" type="Sprite2D" parent="FloorTiles" unique_id=2020968202]
+position = Vector2(336, -124)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_03_25" type="Sprite2D" parent="FloorTiles" unique_id=2029565373]
+position = Vector2(368, -124)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_03_26" type="Sprite2D" parent="FloorTiles" unique_id=999309321]
+position = Vector2(400, -124)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_00" type="Sprite2D" parent="FloorTiles" unique_id=207085542]
+position = Vector2(-432, -92)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_04_01" type="Sprite2D" parent="FloorTiles" unique_id=862293575]
+position = Vector2(-400, -92)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_02" type="Sprite2D" parent="FloorTiles" unique_id=1739965349]
+position = Vector2(-368, -92)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_04_03" type="Sprite2D" parent="FloorTiles" unique_id=748497859]
+position = Vector2(-336, -92)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_04_04" type="Sprite2D" parent="FloorTiles" unique_id=1409131710]
+position = Vector2(-304, -92)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_04_05" type="Sprite2D" parent="FloorTiles" unique_id=1114400378]
+position = Vector2(-272, -92)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_06" type="Sprite2D" parent="FloorTiles" unique_id=1452349578]
+position = Vector2(-240, -92)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_04_07" type="Sprite2D" parent="FloorTiles" unique_id=1408343830]
+position = Vector2(-208, -92)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_04_08" type="Sprite2D" parent="FloorTiles" unique_id=1618779666]
+position = Vector2(-176, -92)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_04_09" type="Sprite2D" parent="FloorTiles" unique_id=1746864184]
+position = Vector2(-144, -92)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_10" type="Sprite2D" parent="FloorTiles" unique_id=237162661]
+position = Vector2(-112, -92)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_04_11" type="Sprite2D" parent="FloorTiles" unique_id=677205703]
+position = Vector2(-80, -92)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_04_12" type="Sprite2D" parent="FloorTiles" unique_id=1188171173]
+position = Vector2(-48, -92)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_04_13" type="Sprite2D" parent="FloorTiles" unique_id=1537489868]
+position = Vector2(-16, -92)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_14" type="Sprite2D" parent="FloorTiles" unique_id=956521050]
+position = Vector2(16, -92)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_04_15" type="Sprite2D" parent="FloorTiles" unique_id=1753547487]
+position = Vector2(48, -92)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_04_16" type="Sprite2D" parent="FloorTiles" unique_id=1161081249]
+position = Vector2(80, -92)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_04_17" type="Sprite2D" parent="FloorTiles" unique_id=10718845]
+position = Vector2(112, -92)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_18" type="Sprite2D" parent="FloorTiles" unique_id=1985107298]
+position = Vector2(144, -92)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_04_19" type="Sprite2D" parent="FloorTiles" unique_id=97232266]
+position = Vector2(176, -92)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_04_20" type="Sprite2D" parent="FloorTiles" unique_id=29734529]
+position = Vector2(208, -92)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_04_21" type="Sprite2D" parent="FloorTiles" unique_id=1763358699]
+position = Vector2(240, -92)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_22" type="Sprite2D" parent="FloorTiles" unique_id=1192990152]
+position = Vector2(272, -92)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_04_23" type="Sprite2D" parent="FloorTiles" unique_id=482654560]
+position = Vector2(304, -92)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_04_24" type="Sprite2D" parent="FloorTiles" unique_id=1962362164]
+position = Vector2(336, -92)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_04_25" type="Sprite2D" parent="FloorTiles" unique_id=1066366352]
+position = Vector2(368, -92)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_04_26" type="Sprite2D" parent="FloorTiles" unique_id=1426117105]
+position = Vector2(400, -92)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_00" type="Sprite2D" parent="FloorTiles" unique_id=1450256190]
+position = Vector2(-432, -60)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_05_01" type="Sprite2D" parent="FloorTiles" unique_id=256343574]
+position = Vector2(-400, -60)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_02" type="Sprite2D" parent="FloorTiles" unique_id=1227323029]
+position = Vector2(-368, -60)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_05_03" type="Sprite2D" parent="FloorTiles" unique_id=706600959]
+position = Vector2(-336, -60)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_05_04" type="Sprite2D" parent="FloorTiles" unique_id=1751137328]
+position = Vector2(-304, -60)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_05_05" type="Sprite2D" parent="FloorTiles" unique_id=552944399]
+position = Vector2(-272, -60)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_06" type="Sprite2D" parent="FloorTiles" unique_id=2096878012]
+position = Vector2(-240, -60)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_05_07" type="Sprite2D" parent="FloorTiles" unique_id=552566871]
+position = Vector2(-208, -60)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_05_08" type="Sprite2D" parent="FloorTiles" unique_id=408991299]
+position = Vector2(-176, -60)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_05_09" type="Sprite2D" parent="FloorTiles" unique_id=346427362]
+position = Vector2(-144, -60)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_10" type="Sprite2D" parent="FloorTiles" unique_id=1303791892]
+position = Vector2(-112, -60)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_05_11" type="Sprite2D" parent="FloorTiles" unique_id=2028835471]
+position = Vector2(-80, -60)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_05_12" type="Sprite2D" parent="FloorTiles" unique_id=1315714998]
+position = Vector2(-48, -60)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_05_13" type="Sprite2D" parent="FloorTiles" unique_id=1759099560]
+position = Vector2(-16, -60)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_14" type="Sprite2D" parent="FloorTiles" unique_id=197940456]
+position = Vector2(16, -60)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_05_15" type="Sprite2D" parent="FloorTiles" unique_id=1904449595]
+position = Vector2(48, -60)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_05_16" type="Sprite2D" parent="FloorTiles" unique_id=705929836]
+position = Vector2(80, -60)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_05_17" type="Sprite2D" parent="FloorTiles" unique_id=1263691430]
+position = Vector2(112, -60)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_18" type="Sprite2D" parent="FloorTiles" unique_id=1562408680]
+position = Vector2(144, -60)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_05_19" type="Sprite2D" parent="FloorTiles" unique_id=1841183156]
+position = Vector2(176, -60)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_05_20" type="Sprite2D" parent="FloorTiles" unique_id=53444953]
+position = Vector2(208, -60)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_05_21" type="Sprite2D" parent="FloorTiles" unique_id=1678504033]
+position = Vector2(240, -60)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_22" type="Sprite2D" parent="FloorTiles" unique_id=1435266077]
+position = Vector2(272, -60)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_05_23" type="Sprite2D" parent="FloorTiles" unique_id=901170293]
+position = Vector2(304, -60)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_05_24" type="Sprite2D" parent="FloorTiles" unique_id=800611058]
+position = Vector2(336, -60)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_05_25" type="Sprite2D" parent="FloorTiles" unique_id=205445048]
+position = Vector2(368, -60)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_05_26" type="Sprite2D" parent="FloorTiles" unique_id=1487836521]
+position = Vector2(400, -60)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_00" type="Sprite2D" parent="FloorTiles" unique_id=306032301]
+position = Vector2(-432, -28)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_06_01" type="Sprite2D" parent="FloorTiles" unique_id=800631979]
+position = Vector2(-400, -28)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_02" type="Sprite2D" parent="FloorTiles" unique_id=890028130]
+position = Vector2(-368, -28)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_06_03" type="Sprite2D" parent="FloorTiles" unique_id=1073489777]
+position = Vector2(-336, -28)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_06_04" type="Sprite2D" parent="FloorTiles" unique_id=69862505]
+position = Vector2(-304, -28)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_06_05" type="Sprite2D" parent="FloorTiles" unique_id=1235123316]
+position = Vector2(-272, -28)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_06" type="Sprite2D" parent="FloorTiles" unique_id=1787676010]
+position = Vector2(-240, -28)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_06_07" type="Sprite2D" parent="FloorTiles" unique_id=1742594784]
+position = Vector2(-208, -28)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_06_08" type="Sprite2D" parent="FloorTiles" unique_id=2078613686]
+position = Vector2(-176, -28)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_06_09" type="Sprite2D" parent="FloorTiles" unique_id=276755876]
+position = Vector2(-144, -28)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_10" type="Sprite2D" parent="FloorTiles" unique_id=1963569762]
+position = Vector2(-112, -28)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_06_11" type="Sprite2D" parent="FloorTiles" unique_id=127817685]
+position = Vector2(-80, -28)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_06_12" type="Sprite2D" parent="FloorTiles" unique_id=1517636908]
+position = Vector2(-48, -28)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_06_13" type="Sprite2D" parent="FloorTiles" unique_id=1533568089]
+position = Vector2(-16, -28)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_14" type="Sprite2D" parent="FloorTiles" unique_id=1299815072]
+position = Vector2(16, -28)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_06_15" type="Sprite2D" parent="FloorTiles" unique_id=271818825]
+position = Vector2(48, -28)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_06_16" type="Sprite2D" parent="FloorTiles" unique_id=1919263213]
+position = Vector2(80, -28)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_06_17" type="Sprite2D" parent="FloorTiles" unique_id=345612170]
+position = Vector2(112, -28)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_18" type="Sprite2D" parent="FloorTiles" unique_id=915668462]
+position = Vector2(144, -28)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_06_19" type="Sprite2D" parent="FloorTiles" unique_id=937291946]
+position = Vector2(176, -28)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_06_20" type="Sprite2D" parent="FloorTiles" unique_id=1154071911]
+position = Vector2(208, -28)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_06_21" type="Sprite2D" parent="FloorTiles" unique_id=410768617]
+position = Vector2(240, -28)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_22" type="Sprite2D" parent="FloorTiles" unique_id=1419286740]
+position = Vector2(272, -28)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_06_23" type="Sprite2D" parent="FloorTiles" unique_id=1572233718]
+position = Vector2(304, -28)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_06_24" type="Sprite2D" parent="FloorTiles" unique_id=48154607]
+position = Vector2(336, -28)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_06_25" type="Sprite2D" parent="FloorTiles" unique_id=1821597623]
+position = Vector2(368, -28)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_06_26" type="Sprite2D" parent="FloorTiles" unique_id=959753214]
+position = Vector2(400, -28)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_00" type="Sprite2D" parent="FloorTiles" unique_id=592060927]
+position = Vector2(-432, 4)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_07_01" type="Sprite2D" parent="FloorTiles" unique_id=98839637]
+position = Vector2(-400, 4)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_02" type="Sprite2D" parent="FloorTiles" unique_id=566958924]
+position = Vector2(-368, 4)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_07_03" type="Sprite2D" parent="FloorTiles" unique_id=1646446347]
+position = Vector2(-336, 4)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_07_04" type="Sprite2D" parent="FloorTiles" unique_id=1965203057]
+position = Vector2(-304, 4)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_07_05" type="Sprite2D" parent="FloorTiles" unique_id=397359699]
+position = Vector2(-272, 4)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_06" type="Sprite2D" parent="FloorTiles" unique_id=721478494]
+position = Vector2(-240, 4)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_07_07" type="Sprite2D" parent="FloorTiles" unique_id=541247877]
+position = Vector2(-208, 4)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_07_08" type="Sprite2D" parent="FloorTiles" unique_id=1566886858]
+position = Vector2(-176, 4)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_07_09" type="Sprite2D" parent="FloorTiles" unique_id=2030385739]
+position = Vector2(-144, 4)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_10" type="Sprite2D" parent="FloorTiles" unique_id=1116168817]
+position = Vector2(-112, 4)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_07_11" type="Sprite2D" parent="FloorTiles" unique_id=1686415747]
+position = Vector2(-80, 4)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_07_12" type="Sprite2D" parent="FloorTiles" unique_id=897322037]
+position = Vector2(-48, 4)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_07_13" type="Sprite2D" parent="FloorTiles" unique_id=2001045616]
+position = Vector2(-16, 4)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_14" type="Sprite2D" parent="FloorTiles" unique_id=1629628592]
+position = Vector2(16, 4)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_07_15" type="Sprite2D" parent="FloorTiles" unique_id=442572817]
+position = Vector2(48, 4)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_07_16" type="Sprite2D" parent="FloorTiles" unique_id=341137193]
+position = Vector2(80, 4)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_07_17" type="Sprite2D" parent="FloorTiles" unique_id=407063905]
+position = Vector2(112, 4)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_18" type="Sprite2D" parent="FloorTiles" unique_id=1759419433]
+position = Vector2(144, 4)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_07_19" type="Sprite2D" parent="FloorTiles" unique_id=712207887]
+position = Vector2(176, 4)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_07_20" type="Sprite2D" parent="FloorTiles" unique_id=127016280]
+position = Vector2(208, 4)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_07_21" type="Sprite2D" parent="FloorTiles" unique_id=1852448277]
+position = Vector2(240, 4)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_22" type="Sprite2D" parent="FloorTiles" unique_id=1361825426]
+position = Vector2(272, 4)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_07_23" type="Sprite2D" parent="FloorTiles" unique_id=1171562699]
+position = Vector2(304, 4)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_07_24" type="Sprite2D" parent="FloorTiles" unique_id=769394615]
+position = Vector2(336, 4)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_07_25" type="Sprite2D" parent="FloorTiles" unique_id=866315691]
+position = Vector2(368, 4)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_07_26" type="Sprite2D" parent="FloorTiles" unique_id=76211194]
+position = Vector2(400, 4)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_00" type="Sprite2D" parent="FloorTiles" unique_id=1150166475]
+position = Vector2(-432, 36)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_08_01" type="Sprite2D" parent="FloorTiles" unique_id=702228962]
+position = Vector2(-400, 36)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_02" type="Sprite2D" parent="FloorTiles" unique_id=1609426617]
+position = Vector2(-368, 36)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_08_03" type="Sprite2D" parent="FloorTiles" unique_id=1157006988]
+position = Vector2(-336, 36)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_08_04" type="Sprite2D" parent="FloorTiles" unique_id=1410114534]
+position = Vector2(-304, 36)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_08_05" type="Sprite2D" parent="FloorTiles" unique_id=1387752706]
+position = Vector2(-272, 36)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_06" type="Sprite2D" parent="FloorTiles" unique_id=583574598]
+position = Vector2(-240, 36)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_08_07" type="Sprite2D" parent="FloorTiles" unique_id=1801830854]
+position = Vector2(-208, 36)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_08_08" type="Sprite2D" parent="FloorTiles" unique_id=786268953]
+position = Vector2(-176, 36)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_08_09" type="Sprite2D" parent="FloorTiles" unique_id=852337061]
+position = Vector2(-144, 36)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_10" type="Sprite2D" parent="FloorTiles" unique_id=1543396225]
+position = Vector2(-112, 36)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_08_11" type="Sprite2D" parent="FloorTiles" unique_id=1868763136]
+position = Vector2(-80, 36)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_08_12" type="Sprite2D" parent="FloorTiles" unique_id=1454226236]
+position = Vector2(-48, 36)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_08_13" type="Sprite2D" parent="FloorTiles" unique_id=1161200110]
+position = Vector2(-16, 36)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_14" type="Sprite2D" parent="FloorTiles" unique_id=890058515]
+position = Vector2(16, 36)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_08_15" type="Sprite2D" parent="FloorTiles" unique_id=890851461]
+position = Vector2(48, 36)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_08_16" type="Sprite2D" parent="FloorTiles" unique_id=963276659]
+position = Vector2(80, 36)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_08_17" type="Sprite2D" parent="FloorTiles" unique_id=1963183841]
+position = Vector2(112, 36)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_18" type="Sprite2D" parent="FloorTiles" unique_id=1641779692]
+position = Vector2(144, 36)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_08_19" type="Sprite2D" parent="FloorTiles" unique_id=121500379]
+position = Vector2(176, 36)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_08_20" type="Sprite2D" parent="FloorTiles" unique_id=1230356234]
+position = Vector2(208, 36)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_08_21" type="Sprite2D" parent="FloorTiles" unique_id=874057093]
+position = Vector2(240, 36)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_22" type="Sprite2D" parent="FloorTiles" unique_id=595370978]
+position = Vector2(272, 36)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_08_23" type="Sprite2D" parent="FloorTiles" unique_id=1568665225]
+position = Vector2(304, 36)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_08_24" type="Sprite2D" parent="FloorTiles" unique_id=128933306]
+position = Vector2(336, 36)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_08_25" type="Sprite2D" parent="FloorTiles" unique_id=1114615774]
+position = Vector2(368, 36)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_08_26" type="Sprite2D" parent="FloorTiles" unique_id=2126363242]
+position = Vector2(400, 36)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_00" type="Sprite2D" parent="FloorTiles" unique_id=1358423586]
+position = Vector2(-432, 68)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_09_01" type="Sprite2D" parent="FloorTiles" unique_id=64642955]
+position = Vector2(-400, 68)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_02" type="Sprite2D" parent="FloorTiles" unique_id=501074286]
+position = Vector2(-368, 68)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_09_03" type="Sprite2D" parent="FloorTiles" unique_id=2065755207]
+position = Vector2(-336, 68)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_09_04" type="Sprite2D" parent="FloorTiles" unique_id=256668716]
+position = Vector2(-304, 68)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_09_05" type="Sprite2D" parent="FloorTiles" unique_id=1711189205]
+position = Vector2(-272, 68)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_06" type="Sprite2D" parent="FloorTiles" unique_id=1595447373]
+position = Vector2(-240, 68)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_09_07" type="Sprite2D" parent="FloorTiles" unique_id=1263409120]
+position = Vector2(-208, 68)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_09_08" type="Sprite2D" parent="FloorTiles" unique_id=1287811249]
+position = Vector2(-176, 68)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_09_09" type="Sprite2D" parent="FloorTiles" unique_id=1765560210]
+position = Vector2(-144, 68)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_10" type="Sprite2D" parent="FloorTiles" unique_id=1630452417]
+position = Vector2(-112, 68)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_09_11" type="Sprite2D" parent="FloorTiles" unique_id=2026006028]
+position = Vector2(-80, 68)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_09_12" type="Sprite2D" parent="FloorTiles" unique_id=1387347422]
+position = Vector2(-48, 68)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_09_13" type="Sprite2D" parent="FloorTiles" unique_id=358026174]
+position = Vector2(-16, 68)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_14" type="Sprite2D" parent="FloorTiles" unique_id=911670687]
+position = Vector2(16, 68)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_09_15" type="Sprite2D" parent="FloorTiles" unique_id=136285268]
+position = Vector2(48, 68)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_09_16" type="Sprite2D" parent="FloorTiles" unique_id=440826741]
+position = Vector2(80, 68)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_09_17" type="Sprite2D" parent="FloorTiles" unique_id=1851706428]
+position = Vector2(112, 68)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_18" type="Sprite2D" parent="FloorTiles" unique_id=764297254]
+position = Vector2(144, 68)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_09_19" type="Sprite2D" parent="FloorTiles" unique_id=606203397]
+position = Vector2(176, 68)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_09_20" type="Sprite2D" parent="FloorTiles" unique_id=111951719]
+position = Vector2(208, 68)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_09_21" type="Sprite2D" parent="FloorTiles" unique_id=302887711]
+position = Vector2(240, 68)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_22" type="Sprite2D" parent="FloorTiles" unique_id=416535457]
+position = Vector2(272, 68)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_09_23" type="Sprite2D" parent="FloorTiles" unique_id=1145161107]
+position = Vector2(304, 68)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_09_24" type="Sprite2D" parent="FloorTiles" unique_id=1949363298]
+position = Vector2(336, 68)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_09_25" type="Sprite2D" parent="FloorTiles" unique_id=1802631738]
+position = Vector2(368, 68)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_09_26" type="Sprite2D" parent="FloorTiles" unique_id=464133577]
+position = Vector2(400, 68)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_00" type="Sprite2D" parent="FloorTiles" unique_id=1117567353]
+position = Vector2(-432, 100)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_10_01" type="Sprite2D" parent="FloorTiles" unique_id=2139456553]
+position = Vector2(-400, 100)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_02" type="Sprite2D" parent="FloorTiles" unique_id=292393229]
+position = Vector2(-368, 100)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_10_03" type="Sprite2D" parent="FloorTiles" unique_id=1398102647]
+position = Vector2(-336, 100)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_10_04" type="Sprite2D" parent="FloorTiles" unique_id=211031538]
+position = Vector2(-304, 100)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_10_05" type="Sprite2D" parent="FloorTiles" unique_id=190508942]
+position = Vector2(-272, 100)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_06" type="Sprite2D" parent="FloorTiles" unique_id=1264925088]
+position = Vector2(-240, 100)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_10_07" type="Sprite2D" parent="FloorTiles" unique_id=1981801962]
+position = Vector2(-208, 100)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_10_08" type="Sprite2D" parent="FloorTiles" unique_id=1878970644]
+position = Vector2(-176, 100)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_10_09" type="Sprite2D" parent="FloorTiles" unique_id=525356699]
+position = Vector2(-144, 100)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_10" type="Sprite2D" parent="FloorTiles" unique_id=418961887]
+position = Vector2(-112, 100)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_10_11" type="Sprite2D" parent="FloorTiles" unique_id=323077900]
+position = Vector2(-80, 100)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_10_12" type="Sprite2D" parent="FloorTiles" unique_id=330577064]
+position = Vector2(-48, 100)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_10_13" type="Sprite2D" parent="FloorTiles" unique_id=884212551]
+position = Vector2(-16, 100)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_14" type="Sprite2D" parent="FloorTiles" unique_id=796582062]
+position = Vector2(16, 100)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_10_15" type="Sprite2D" parent="FloorTiles" unique_id=1138201582]
+position = Vector2(48, 100)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_10_16" type="Sprite2D" parent="FloorTiles" unique_id=1010551271]
+position = Vector2(80, 100)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_10_17" type="Sprite2D" parent="FloorTiles" unique_id=2147426730]
+position = Vector2(112, 100)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_18" type="Sprite2D" parent="FloorTiles" unique_id=365378031]
+position = Vector2(144, 100)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_10_19" type="Sprite2D" parent="FloorTiles" unique_id=1085144851]
+position = Vector2(176, 100)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_10_20" type="Sprite2D" parent="FloorTiles" unique_id=1012279618]
+position = Vector2(208, 100)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_10_21" type="Sprite2D" parent="FloorTiles" unique_id=1228702335]
+position = Vector2(240, 100)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_22" type="Sprite2D" parent="FloorTiles" unique_id=696841552]
+position = Vector2(272, 100)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_10_23" type="Sprite2D" parent="FloorTiles" unique_id=1382386925]
+position = Vector2(304, 100)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_10_24" type="Sprite2D" parent="FloorTiles" unique_id=1798117438]
+position = Vector2(336, 100)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_10_25" type="Sprite2D" parent="FloorTiles" unique_id=1101176732]
+position = Vector2(368, 100)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_10_26" type="Sprite2D" parent="FloorTiles" unique_id=608404092]
+position = Vector2(400, 100)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_00" type="Sprite2D" parent="FloorTiles" unique_id=456881287]
+position = Vector2(-432, 132)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_11_01" type="Sprite2D" parent="FloorTiles" unique_id=1178700377]
+position = Vector2(-400, 132)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_02" type="Sprite2D" parent="FloorTiles" unique_id=1757033395]
+position = Vector2(-368, 132)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_11_03" type="Sprite2D" parent="FloorTiles" unique_id=1327569717]
+position = Vector2(-336, 132)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_11_04" type="Sprite2D" parent="FloorTiles" unique_id=1186448305]
+position = Vector2(-304, 132)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_11_05" type="Sprite2D" parent="FloorTiles" unique_id=1603213170]
+position = Vector2(-272, 132)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_06" type="Sprite2D" parent="FloorTiles" unique_id=314197424]
+position = Vector2(-240, 132)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_11_07" type="Sprite2D" parent="FloorTiles" unique_id=1634392163]
+position = Vector2(-208, 132)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_11_08" type="Sprite2D" parent="FloorTiles" unique_id=562898985]
+position = Vector2(-176, 132)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_11_09" type="Sprite2D" parent="FloorTiles" unique_id=1942082760]
+position = Vector2(-144, 132)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_10" type="Sprite2D" parent="FloorTiles" unique_id=655352511]
+position = Vector2(-112, 132)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_11_11" type="Sprite2D" parent="FloorTiles" unique_id=1424681525]
+position = Vector2(-80, 132)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_11_12" type="Sprite2D" parent="FloorTiles" unique_id=1440594278]
+position = Vector2(-48, 132)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_11_13" type="Sprite2D" parent="FloorTiles" unique_id=97226032]
+position = Vector2(-16, 132)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_14" type="Sprite2D" parent="FloorTiles" unique_id=1808109205]
+position = Vector2(16, 132)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_11_15" type="Sprite2D" parent="FloorTiles" unique_id=211125532]
+position = Vector2(48, 132)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_11_16" type="Sprite2D" parent="FloorTiles" unique_id=1096833303]
+position = Vector2(80, 132)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_11_17" type="Sprite2D" parent="FloorTiles" unique_id=392998513]
+position = Vector2(112, 132)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_18" type="Sprite2D" parent="FloorTiles" unique_id=830480163]
+position = Vector2(144, 132)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_11_19" type="Sprite2D" parent="FloorTiles" unique_id=802603946]
+position = Vector2(176, 132)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_11_20" type="Sprite2D" parent="FloorTiles" unique_id=1776068476]
+position = Vector2(208, 132)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_11_21" type="Sprite2D" parent="FloorTiles" unique_id=913885484]
+position = Vector2(240, 132)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_22" type="Sprite2D" parent="FloorTiles" unique_id=139850260]
+position = Vector2(272, 132)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_11_23" type="Sprite2D" parent="FloorTiles" unique_id=2075567918]
+position = Vector2(304, 132)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_11_24" type="Sprite2D" parent="FloorTiles" unique_id=179000928]
+position = Vector2(336, 132)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_11_25" type="Sprite2D" parent="FloorTiles" unique_id=265248807]
+position = Vector2(368, 132)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_11_26" type="Sprite2D" parent="FloorTiles" unique_id=733481392]
+position = Vector2(400, 132)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_00" type="Sprite2D" parent="FloorTiles" unique_id=1460563740]
+position = Vector2(-432, 164)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_12_01" type="Sprite2D" parent="FloorTiles" unique_id=809130819]
+position = Vector2(-400, 164)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_02" type="Sprite2D" parent="FloorTiles" unique_id=819310206]
+position = Vector2(-368, 164)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_12_03" type="Sprite2D" parent="FloorTiles" unique_id=1469739438]
+position = Vector2(-336, 164)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_12_04" type="Sprite2D" parent="FloorTiles" unique_id=680476934]
+position = Vector2(-304, 164)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_12_05" type="Sprite2D" parent="FloorTiles" unique_id=1802604143]
+position = Vector2(-272, 164)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_06" type="Sprite2D" parent="FloorTiles" unique_id=1235695181]
+position = Vector2(-240, 164)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_12_07" type="Sprite2D" parent="FloorTiles" unique_id=1782145888]
+position = Vector2(-208, 164)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_12_08" type="Sprite2D" parent="FloorTiles" unique_id=450590636]
+position = Vector2(-176, 164)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_12_09" type="Sprite2D" parent="FloorTiles" unique_id=1828524620]
+position = Vector2(-144, 164)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_10" type="Sprite2D" parent="FloorTiles" unique_id=619858]
+position = Vector2(-112, 164)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_12_11" type="Sprite2D" parent="FloorTiles" unique_id=455137063]
+position = Vector2(-80, 164)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_12_12" type="Sprite2D" parent="FloorTiles" unique_id=933153987]
+position = Vector2(-48, 164)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_12_13" type="Sprite2D" parent="FloorTiles" unique_id=502578460]
+position = Vector2(-16, 164)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_14" type="Sprite2D" parent="FloorTiles" unique_id=1864641941]
+position = Vector2(16, 164)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_12_15" type="Sprite2D" parent="FloorTiles" unique_id=1993907965]
+position = Vector2(48, 164)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_12_16" type="Sprite2D" parent="FloorTiles" unique_id=34889742]
+position = Vector2(80, 164)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_12_17" type="Sprite2D" parent="FloorTiles" unique_id=667363197]
+position = Vector2(112, 164)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_18" type="Sprite2D" parent="FloorTiles" unique_id=1823340579]
+position = Vector2(144, 164)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_12_19" type="Sprite2D" parent="FloorTiles" unique_id=1782293647]
+position = Vector2(176, 164)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_12_20" type="Sprite2D" parent="FloorTiles" unique_id=393771148]
+position = Vector2(208, 164)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_12_21" type="Sprite2D" parent="FloorTiles" unique_id=1347129145]
+position = Vector2(240, 164)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_22" type="Sprite2D" parent="FloorTiles" unique_id=1715931143]
+position = Vector2(272, 164)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_12_23" type="Sprite2D" parent="FloorTiles" unique_id=483755428]
+position = Vector2(304, 164)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_12_24" type="Sprite2D" parent="FloorTiles" unique_id=42240148]
+position = Vector2(336, 164)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_12_25" type="Sprite2D" parent="FloorTiles" unique_id=490092983]
+position = Vector2(368, 164)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_12_26" type="Sprite2D" parent="FloorTiles" unique_id=177479685]
+position = Vector2(400, 164)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_00" type="Sprite2D" parent="FloorTiles" unique_id=1734030109]
+position = Vector2(-432, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_13_01" type="Sprite2D" parent="FloorTiles" unique_id=1462802214]
+position = Vector2(-400, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_02" type="Sprite2D" parent="FloorTiles" unique_id=93126460]
+position = Vector2(-368, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_13_03" type="Sprite2D" parent="FloorTiles" unique_id=1183925956]
+position = Vector2(-336, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_13_04" type="Sprite2D" parent="FloorTiles" unique_id=1223864249]
+position = Vector2(-304, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_13_05" type="Sprite2D" parent="FloorTiles" unique_id=760575251]
+position = Vector2(-272, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_06" type="Sprite2D" parent="FloorTiles" unique_id=1723774655]
+position = Vector2(-240, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_13_07" type="Sprite2D" parent="FloorTiles" unique_id=673997070]
+position = Vector2(-208, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_13_08" type="Sprite2D" parent="FloorTiles" unique_id=1545030124]
+position = Vector2(-176, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_13_09" type="Sprite2D" parent="FloorTiles" unique_id=1037567212]
+position = Vector2(-144, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_10" type="Sprite2D" parent="FloorTiles" unique_id=1012684084]
+position = Vector2(-112, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_13_11" type="Sprite2D" parent="FloorTiles" unique_id=1630119014]
+position = Vector2(-80, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_13_12" type="Sprite2D" parent="FloorTiles" unique_id=63001698]
+position = Vector2(-48, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_13_13" type="Sprite2D" parent="FloorTiles" unique_id=2130790132]
+position = Vector2(-16, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_14" type="Sprite2D" parent="FloorTiles" unique_id=761998765]
+position = Vector2(16, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_13_15" type="Sprite2D" parent="FloorTiles" unique_id=1269076538]
+position = Vector2(48, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_13_16" type="Sprite2D" parent="FloorTiles" unique_id=182201912]
+position = Vector2(80, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_13_17" type="Sprite2D" parent="FloorTiles" unique_id=1985180842]
+position = Vector2(112, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_18" type="Sprite2D" parent="FloorTiles" unique_id=2031623767]
+position = Vector2(144, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_13_19" type="Sprite2D" parent="FloorTiles" unique_id=1622674804]
+position = Vector2(176, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_13_20" type="Sprite2D" parent="FloorTiles" unique_id=211426946]
+position = Vector2(208, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_13_21" type="Sprite2D" parent="FloorTiles" unique_id=227601552]
+position = Vector2(240, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_22" type="Sprite2D" parent="FloorTiles" unique_id=1779186550]
+position = Vector2(272, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Tile_13_23" type="Sprite2D" parent="FloorTiles" unique_id=647501738]
+position = Vector2(304, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("9_tex")
+centered = false
+
+[node name="Tile_13_24" type="Sprite2D" parent="FloorTiles" unique_id=1433755677]
+position = Vector2(336, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("10_tex")
+centered = false
+
+[node name="Tile_13_25" type="Sprite2D" parent="FloorTiles" unique_id=1589325910]
+position = Vector2(368, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("11_tex")
+centered = false
+
+[node name="Tile_13_26" type="Sprite2D" parent="FloorTiles" unique_id=1949629297]
+position = Vector2(400, 196)
+scale = Vector2(1, 0.75)
+texture = ExtResource("12_tex")
+centered = false
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=1181826979]
+
+[node name="RightBoundary" type="Sprite2D" parent="Boundaries" unique_id=958409028]
+position = Vector2(432, -220)
+scale = Vector2(0.6, 0.95652175)
+texture = ExtResource("15_tex")
+centered = false
+
+[node name="RightBoundary" type="Sprite2D" parent="Boundaries/RightBoundary" unique_id=1452888680]
+position = Vector2(-1439.9999, 470.1373)
+rotation = 3.1415927
+scale = Vector2(0.6, 1.0211825)
+texture = ExtResource("15_tex")
+centered = false
+
+[node name="Corruption" type="Node2D" parent="." unique_id=59312708]
+
+[node name="GroundCrack_01" type="Sprite2D" parent="Corruption" unique_id=1880967854]
+position = Vector2(-328.32, -140.8)
+scale = Vector2(0.576, 0.576)
+texture = ExtResource("16_tex")
+centered = false
+
+[node name="GroundCrack_02" type="Sprite2D" parent="Corruption" unique_id=1707741757]
+position = Vector2(-164.16, -206.8)
+scale = Vector2(0.576, 0.576)
+texture = ExtResource("17_tex")
+centered = false
+
+[node name="GroundCrack_03" type="Sprite2D" parent="Corruption" unique_id=1174725846]
+position = Vector2(-138.24, 79.2)
+scale = Vector2(0.576, 0.576)
+texture = ExtResource("18_tex")
+centered = false
+
+[node name="GroundCrack_04" type="Sprite2D" parent="Corruption" unique_id=1431071999]
+position = Vector2(129.6, 96.8)
+scale = Vector2(0.576, 0.576)
+texture = ExtResource("19_tex")
+centered = false
+
+[node name="GroundCrack_05" type="Sprite2D" parent="Corruption" unique_id=1702383894]
+position = Vector2(241.92, -140.8)
+scale = Vector2(0.576, 0.576)
+texture = ExtResource("20_tex")
+centered = false
+
+[node name="RitualSigil" type="Sprite2D" parent="Corruption" unique_id=860639240]
+position = Vector2(155.52, -70.4)
+scale = Vector2(0.50287354, 0.50364965)
+texture = ExtResource("21_tex")
+centered = false
