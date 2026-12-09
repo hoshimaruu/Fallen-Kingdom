@@ -10,8 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b1rjqthah3qo7" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Wizard/Wizard/Wizard_Hurt.png" id="8_xnw4f"]
 [ext_resource type="Texture2D" uid="uid://dfmdnr2ogerpd" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Wizard/Wizard/Wizard_Idle.png" id="9_a26ww"]
 [ext_resource type="Texture2D" uid="uid://0stgt3ywqbhk" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Wizard/Wizard/Wizard_Walk.png" id="10_yusx3"]
-
-[ext_resource type="PackedScene" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
+[ext_resource type="PackedScene" uid="uid://diwkf2knayiu1" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_plhin"]
 atlas = ExtResource("5_lrcl3")
@@ -356,7 +355,7 @@ animations = [{
 radius = 9.0
 
 [node name="Mage" type="CharacterBody2D" unique_id=1924222060]
-scale = Vector2(2, 2)
+scale = Vector2(2.5, 2.5)
 script = ExtResource("1_j1n4o")
 max_health = 100
 fireball_scene = ExtResource("2_xol05")
@@ -371,11 +370,8 @@ frame_progress = 0.6624187
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=111677453]
 shape = SubResource("CircleShape2D_hp4ji")
 
-[node name="HealthBarAnchor" type="Marker2D" parent="."]
+[node name="HealthBarAnchor" type="Marker2D" parent="." unique_id=814839196]
 position = Vector2(0, -17)
 
-[node name="Healthbar" parent="." instance=ExtResource("fk_overhead_hp")]
-variant = 0
+[node name="Healthbar" parent="." unique_id=1085900208 instance=ExtResource("fk_overhead_hp")]
 character_name = "Elarith"
-world_scale = 0.75
-

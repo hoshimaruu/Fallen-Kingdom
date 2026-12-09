@@ -376,7 +376,7 @@ animations = [{
 radius = 9.0
 
 [node name="healer" type="CharacterBody2D" unique_id=2078450527]
-scale = Vector2(2, 2)
+scale = Vector2(2.5, 2.5)
 script = ExtResource("1_h6o2u")
 max_health = 120
 aoe_effect_scene = ExtResource("2_smwrd")
@@ -391,11 +391,8 @@ frame_progress = 0.6322765
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1660289662]
 shape = SubResource("CircleShape2D_i6bpt")
 
-[node name="HealthBarAnchor" type="Marker2D" parent="."]
+[node name="HealthBarAnchor" type="Marker2D" parent="." unique_id=1103227128]
 position = Vector2(0, -18)
 
 [node name="Healthbar" parent="." unique_id=754082656 instance=ExtResource("11_t63cr")]
-variant = 0
 character_name = "Sera"
-world_scale = 0.75
-

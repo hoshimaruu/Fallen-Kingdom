@@ -358,8 +358,33 @@ func _show_immune() -> void:
 			_float_text("SHIELDED", shield_color)
 
 
+# The font for every piece of text she shows.
+func _ui_font() -> Font:
+	if ui_font != null:
+		return ui_font
+
+	if not _ui_font_tried:
+		_ui_font_tried = true
+
+		if ui_font_path != "" and ResourceLoader.exists(ui_font_path):
+			var loaded = load(ui_font_path)
+
+			if loaded is Font:
+				_ui_font_cache = loaded
+
+	return _ui_font_cache
+
+
+func _style_label(label: Label) -> void:
+	var font: Font = _ui_font()
+
+	if font != null:
+		label.add_theme_font_override("font", font)
+
+
 func _float_text(text: String, color: Color, start_y: float = -92.0) -> void:
 	var label := Label.new()
+	_style_label(label)
 	label.text = text
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -395,7 +420,7 @@ func _start_music() -> void:
 	player.start(music_fade_in)
 	_music = player
 
-	if final_stand or _last_stand_survived:
+	if (final_stand or _last_stand_survived) and final_stand_music != null:
 		_music.change_track(final_stand_music, music_switch_fade)
 	elif phase_two:
 		_music_phase_two()
@@ -408,7 +433,7 @@ func _music_duck() -> void:
 
 
 func _music_phase_two() -> void:
-	if is_instance_valid(_music):
+	if is_instance_valid(_music) and phase_two_music != null:
 		_music.change_track(phase_two_music, music_switch_fade)
 
 
@@ -463,8 +488,9 @@ func _begin_false_death() -> void:
 
 const FINAL_POOLS: Array = [
 	["big_meteor", "spiral", "fire_nova", "blink"],
-	["twin_meteor", "spiral", "fire_nova", "blink", "meteor_ring", "meteor_sweep", "frost_wail"],
-	["triple_meteor", "big_meteor", "spiral_storm", "double_nova", "blink", "meteor_ring", "meteor_rain", "frost_wail"],
+	["big_meteor", "spiral", "fire_nova", "blink", "meteor_ring", "frost_wail"],
+	["twin_meteor", "spiral", "fire_nova", "blink", "meteor_ring", "meteor_sweep", "meteor_rain", "frost_wail"],
+	["triple_meteor", "spiral_storm", "double_nova", "blink", "meteor_ring", "meteor_rain", "doom"],
 ]
 
 
@@ -531,6 +557,7 @@ func _start_last_stand(id: int) -> void:
 	_final_rest_left = 1.6 / maxf(final_stand_intensity, 0.1)
 	_final_since_big = 0
 	_final_since_teleport = 0
+	_final_stage = 0
 	_final_last_move = ""
 	_final_move_count = 0
 	_final_extra_rest = 0.0
@@ -544,7 +571,10 @@ func _start_last_stand(id: int) -> void:
 	_play_if_not(idle_animation)
 
 	if is_instance_valid(_music):
-		_music.change_track(final_stand_music, music_switch_fade)
+		if final_stand_music != null:
+			_music.change_track(final_stand_music, music_switch_fade)
+		else:
+			_music.unduck(0.6)
 
 	_create_final_stand_timer()
 	_announce_final_move("SURVIVE!")
@@ -866,19 +896,81 @@ func _final_stand_tick(delta: float) -> void:
 	final_stand_time_left = maxf(0.0, final_stand_time_left - delta)
 	_final_rest_left = maxf(_final_rest_left - delta, 0.0)
 	_update_final_stand_timer_visual()
+	_update_final_desperation()
 
 	if final_stand_time_left <= 0.0:
 		_finish_final_stand()
 
 
-# 0 = first third of the timer, 1 = second third, 2 = the desperate end.
-func _final_tier() -> int:
-	var progress: float = 1.0 - final_stand_time_left / maxf(final_stand_duration, 1.0)
+# She glows redder, her aura swells, and at 25 / 50 / 75% she snaps a little more.
+func _update_final_desperation() -> void:
+	var progress: float = _final_progress()
 
-	if progress < 0.34:
+	base_modulate = final_stand_tint.lerp(final_stand_end_tint, progress)
+	_refresh_color()
+
+	if is_instance_valid(_final_aura):
+		var pulse: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * lerpf(3.0, 9.0, progress))
+		_final_aura.scale = Vector2.ONE * (lerpf(1.0, 1.7, progress) + 0.08 * pulse)
+
+	var stage: int = _final_tier()
+
+	if stage > _final_stage:
+		_final_stage = stage
+		_final_stage_up(stage)
+
+
+func _final_stage_up(stage: int) -> void:
+	var line: String = ""
+
+	_log("LAST STAND STAGE %d | %.0fs left" % [stage + 1, final_stand_time_left])
+
+	if stage - 1 < final_stand_stage_lines.size():
+		line = final_stand_stage_lines[stage - 1]
+
+	if line != "":
+		_float_text(line, Color(1.0, 0.35, 0.25), -128.0)
+		_announce_final_move(line)
+
+	_spawn_shockwave(global_position, final_stand_shield_color, 480.0 + 60.0 * float(stage), 0.9)
+	_shake_camera(get_viewport().get_camera_2d(), 3.0 + float(stage), 0.5)
+
+	# A short breath so the shout never lands in the middle of a move.
+	_final_rest_left += 0.6
+
+	if is_instance_valid(_final_heading_label):
+		_final_heading_label.text = "DESPERATION  " + ["I", "II", "III", "IV"][clampi(stage, 0, 3)]
+
+	if _final_panel_box != null:
+		_final_panel_box.border_color = Color(1.0, maxf(0.3 - 0.07 * float(stage), 0.05), 0.2, 1.0)
+		_final_panel_box.set_border_width_all(2 + stage)
+
+
+# 0.0 when the Last Stand starts, 1.0 when the timer runs out.
+func _final_progress() -> float:
+	return clampf(1.0 - final_stand_time_left / maxf(final_stand_duration, 1.0), 0.0, 1.0)
+
+
+# Four stages of desperation, a quarter of the timer each (0, 1, 2, 3).
+func _final_tier() -> int:
+	var progress: float = _final_progress()
+
+	if progress < 0.25:
 		return 0
 
-	return 1 if progress < 0.67 else 2
+	if progress < 0.5:
+		return 1
+
+	return 2 if progress < 0.75 else 3
+
+
+# How fast her casts are right now.
+func _final_cast_speed() -> float:
+	return lerpf(1.0, final_stand_desperation_speedup, _final_progress())
+
+
+func _final_meteor_warning() -> float:
+	return final_stand_meteor_warning * lerpf(1.0, 0.75, _final_progress())
 
 
 func _final_alive(token: int) -> bool:
@@ -909,7 +1001,7 @@ func _pick_final_move(target) -> String:
 
 	# Her big meteor is the signature move: never too long without it.
 	if _final_since_big >= 3 and _final_last_move.find("meteor") == -1:
-		return ["big_meteor", "twin_meteor", "triple_meteor"][tier]
+		return ["big_meteor", "big_meteor", "twin_meteor", "triple_meteor"][tier]
 
 	var pool: Array = FINAL_POOLS[tier].duplicate()
 	pool.erase(_final_last_move)
@@ -940,24 +1032,31 @@ func _run_final_move(target) -> void:
 			await _do_teleport(target)
 		"big_meteor":
 			_final_since_big = 0
-			await _final_big_meteor(token, 1, "ARMAGEDDON!")
+			await _final_big_meteor(token, 1 if _final_progress() < 0.5 else 2)
 		"twin_meteor":
 			_final_since_big = 0
-			await _final_big_meteor(token, 2, "TWIN METEORS!")
+			await _final_big_meteor(token, 2 if _final_progress() < 0.8 else 3)
 		"triple_meteor":
 			_final_since_big = 0
-			await _final_big_meteor(token, 3, "THE HEAVENS FALL!")
+			await _final_big_meteor(token, 3 if _final_progress() < 0.9 else 4)
 		"spiral":
-			await _final_spiral(token, 2, 3.0, "FIRE STORM")
+			await _final_spiral(token, 2 if _final_progress() < 0.55 else 3, 3.0 + _final_progress(), "FIRE STORM")
 		"spiral_storm":
-			await _final_spiral(token, 3, 4.0, "FIRE TEMPEST")
+			await _final_spiral(token, 3 if _final_progress() < 0.85 else 4, 4.0 + _final_progress(), "FIRE TEMPEST")
 		"fire_nova":
-			await _final_fire_nova(token, 1, "FIRE NOVA")
+			await _final_fire_nova(token, 1 if _final_progress() < 0.6 else 2, "FIRE NOVA")
 		"double_nova":
-			await _final_fire_nova(token, 2, "TWIN NOVA")
+			await _final_fire_nova(token, 2 if _final_progress() < 0.85 else 3, "TWIN NOVA")
 		"blink":
 			_final_since_teleport = 0
-			await _final_blink(token, 2 if _final_tier() < 2 else 3)
+			await _final_blink(token, 2 + int(_final_progress() * 2.5))
+		"doom":
+			# Her most desperate move: a storm, straight into falling stars.
+			await _final_spiral(token, 2, 2.2, "DESPERATE BARRAGE")
+
+			if _final_alive(token):
+				_final_since_big = 0
+				await _final_big_meteor(token, 2)
 		"meteor_ring":
 			await _final_meteor_pattern(token, "ring", "JUDGMENT")
 		"meteor_sweep":
@@ -987,10 +1086,14 @@ func _announce_final_move(text: String) -> void:
 
 
 # ARMAGEDDON: a huge warning circle on a player, then a huge meteor.
-func _final_big_meteor(token: int, count: int, shout: String) -> void:
+func _final_big_meteor(token: int, count: int, shout: String = "") -> void:
+	if shout == "":
+		shout = ["ARMAGEDDON!", "TWIN METEORS!", "THE HEAVENS FALL!", "THE SKY BURNS!"][clampi(count - 1, 0, 3)]
+
 	var target = find_nearest_target()
 	var id: int = _begin_action(target)
 	var has_anim: bool = _start_anim(meteor_animation)
+	animated_sprite.speed_scale = _final_cast_speed()
 
 	_announce_final_move(shout)
 	meteor_shower_started.emit()
@@ -1001,7 +1104,7 @@ func _final_big_meteor(token: int, count: int, shout: String) -> void:
 		return
 
 	var players: Array = _player_targets()
-	var hold: float = final_stand_meteor_warning + final_stand_meteor_fall
+	var hold: float = _final_meteor_warning() + final_stand_meteor_fall
 
 	for i in count:
 		var spot: Vector2 = _pick_meteor_spot(0)
@@ -1017,7 +1120,7 @@ func _final_big_meteor(token: int, count: int, shout: String) -> void:
 		_launch_big_meteor(_clamp_to_arena(spot, 40.0))
 
 		if i < count - 1:
-			await get_tree().create_timer(final_stand_meteor_gap).timeout
+			await get_tree().create_timer(final_stand_meteor_gap * lerpf(1.0, 0.65, _final_progress())).timeout
 
 			if _aborted(id) or not _final_alive(token):
 				return
@@ -1036,7 +1139,7 @@ func _final_big_meteor(token: int, count: int, shout: String) -> void:
 func _launch_big_meteor(world_pos: Vector2) -> void:
 	var meteor := Meteor.new()
 	meteor.queen = self
-	meteor.warning_time = final_stand_meteor_warning
+	meteor.warning_time = _final_meteor_warning()
 	meteor.fall_time = final_stand_meteor_fall
 	meteor.fall_offset = meteor_fall_offset * 1.8
 	meteor.radius = final_stand_meteor_radius
@@ -1057,6 +1160,7 @@ func _final_spiral(token: int, arms: int, seconds: float, shout: String) -> void
 	var target = find_nearest_target()
 	var id: int = _begin_action(target)
 	var has_anim: bool = _start_anim(fireball_animation)
+	animated_sprite.speed_scale = _final_cast_speed()
 
 	_announce_final_move(shout)
 
@@ -1067,7 +1171,8 @@ func _final_spiral(token: int, arms: int, seconds: float, shout: String) -> void
 
 	var muzzle := Vector2(fireball_muzzle.x * _facing_x(), fireball_muzzle.y) * animated_sprite.global_scale
 	var origin: Vector2 = global_position + muzzle
-	var interval: float = 0.14
+	var interval: float = lerpf(0.14, 0.11, _final_progress())
+	var spiral_speed: float = final_stand_spiral_speed * lerpf(1.0, 1.3, _final_progress())
 	var steps: int = int(seconds / interval)
 	var angle: float = randf() * TAU
 	var turn: float = 0.42 * (1.0 if randf() < 0.5 else -1.0)
@@ -1078,7 +1183,7 @@ func _final_spiral(token: int, arms: int, seconds: float, shout: String) -> void
 
 		for arm in arms:
 			var direction: Vector2 = Vector2.from_angle(angle + TAU * float(arm) / float(arms))
-			_launch_fireball(origin + direction * 100.0, 0.0, final_stand_spiral_speed, final_stand_spiral_damage)
+			_launch_fireball(origin + direction * 100.0, 0.0, spiral_speed, final_stand_spiral_damage)
 
 		angle += turn
 
@@ -1104,6 +1209,7 @@ func _final_fire_nova(token: int, rings: int, shout: String) -> void:
 	var target = find_nearest_target()
 	var id: int = _begin_action(target)
 	var has_anim: bool = _start_anim(how_cold_animation if _has_animation(how_cold_animation) else fireball_animation)
+	animated_sprite.speed_scale = _final_cast_speed()
 
 	_announce_final_move(shout)
 
@@ -1122,10 +1228,10 @@ func _final_fire_nova(token: int, rings: int, shout: String) -> void:
 		var nova := FireNova.new()
 		nova.queen = self
 		nova.gap_angles = [first, first + PI]
-		nova.gap_half = deg_to_rad(final_stand_nova_gap_degrees * 0.5)
-		nova.speed = final_stand_nova_speed
+		nova.gap_half = deg_to_rad(final_stand_nova_gap_degrees * lerpf(0.5, 0.42, _final_progress()))
+		nova.speed = final_stand_nova_speed * lerpf(1.0, 1.25, _final_progress())
 		nova.damage = roundi(float(final_stand_nova_damage) * final_stand_damage_scale)
-		nova.telegraph = final_stand_nova_warning
+		nova.telegraph = final_stand_nova_warning * lerpf(1.0, 0.8, _final_progress())
 		nova.slack = target_hit_slack
 
 		get_parent().add_child(nova)
@@ -1180,6 +1286,7 @@ func _final_meteor_pattern(token: int, pattern: String, shout: String) -> void:
 	var target = find_nearest_target()
 	var id: int = _begin_action(target)
 	var has_anim: bool = _start_anim(meteor_animation)
+	animated_sprite.speed_scale = _final_cast_speed()
 
 	_announce_final_move(shout)
 
@@ -1194,7 +1301,7 @@ func _final_meteor_pattern(token: int, pattern: String, shout: String) -> void:
 		"sweep":
 			await _meteor_sweep(id, target)
 		_:
-			await _meteor_aimed(id, final_stand_rain_count)
+			await _meteor_aimed(id, roundi(float(final_stand_rain_count) * lerpf(0.7, 1.4, _final_progress())))
 
 	if _aborted(id) or not _final_alive(token):
 		return
@@ -1213,6 +1320,7 @@ func _final_frost_wail(token: int) -> void:
 	var target = find_nearest_target()
 	var id: int = _begin_action(target)
 	var has_anim: bool = _start_anim(how_cold_animation if _has_animation(how_cold_animation) else fireball_animation)
+	animated_sprite.speed_scale = _final_cast_speed()
 
 	_announce_final_move("HOW COLD...")
 
@@ -1296,7 +1404,7 @@ func _finish_final_stand() -> void:
 
 
 func _show_end_title() -> void:
-	if final_stand_end_title.is_empty() or not _last_stand_survived:
+	if final_stand_end_title.is_empty() or not _last_stand_survived or _end_title_shown:
 		return
 
 	var layer := CanvasLayer.new()
@@ -1306,6 +1414,7 @@ func _show_end_title() -> void:
 
 	var size: Vector2 = get_viewport().get_visible_rect().size
 	var label := Label.new()
+	_style_label(label)
 	label.text = final_stand_end_title
 	label.size = Vector2(size.x, 80.0)
 	label.position = Vector2(0.0, size.y * 0.3)
@@ -1355,6 +1464,7 @@ func _create_final_stand_timer() -> void:
 	box.content_margin_top = 6.0
 	box.content_margin_bottom = 8.0
 	panel.add_theme_stylebox_override("panel", box)
+	_final_panel_box = box
 	_final_timer_layer.add_child(panel)
 
 	var layout := VBoxContainer.new()
@@ -1362,13 +1472,16 @@ func _create_final_stand_timer() -> void:
 	panel.add_child(layout)
 
 	var heading := Label.new()
+	_style_label(heading)
 	heading.text = "HER LAST STAND  -  SURVIVE"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 13)
+	_final_heading_label = heading
 	heading.add_theme_color_override("font_color", Color(1.0, 0.65, 0.5))
 	layout.add_child(heading)
 
 	_final_timer_label = Label.new()
+	_style_label(_final_timer_label)
 	_final_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_final_timer_label.add_theme_font_size_override("font_size", 34)
 	_final_timer_label.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -1389,6 +1502,7 @@ func _create_final_stand_timer() -> void:
 	layout.add_child(_final_timer_bar)
 
 	_final_move_label = Label.new()
+	_style_label(_final_move_label)
 	_final_move_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_final_move_label.add_theme_font_size_override("font_size", 20)
 	_final_move_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
@@ -1426,6 +1540,8 @@ func _remove_final_stand_timer() -> void:
 	_final_timer_label = null
 	_final_timer_bar = null
 	_final_move_label = null
+	_final_heading_label = null
+	_final_panel_box = null
 
 
 # Removes everything she left in the arena, and her bats.
@@ -1442,6 +1558,9 @@ func _clear_hazards() -> void:
 
 	for node in get_parent().get_children():
 		if node is Fireball or node is Meteor or node is GroundWarning or node is BurningGround or node is FireNova:
+			node.queue_free()
+		# Her one-shot effects (frost, impacts) use her own sprite sheet.
+		elif node is AnimatedSprite2D and node != animated_sprite and node.sprite_frames != null and node.sprite_frames.has_animation(frost_wave_animation):
 			node.queue_free()
 
 
@@ -1578,6 +1697,7 @@ func _build_cinematic_ui() -> Dictionary:
 	layer.add_child(flash)
 
 	var caption := Label.new()
+	_style_label(caption)
 	caption.size = Vector2(size.x, 40.0)
 	caption.position = Vector2(0.0, size.y - bar_height * 0.72)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1587,6 +1707,7 @@ func _build_cinematic_ui() -> Dictionary:
 	layer.add_child(caption)
 
 	var title := Label.new()
+	_style_label(title)
 	title.size = Vector2(size.x, 80.0)
 	title.position = Vector2(0.0, size.y * 0.2)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1690,8 +1811,16 @@ func _exit_tree() -> void:
 	if is_instance_valid(_cinematic_layer):
 		_cinematic_layer.queue_free()
 
+	for drift in _death_drifts:
+		if is_instance_valid(drift):
+			drift.queue_free()
+
+	_death_drifts.clear()
+
 	# Never leave the game paused or in slow motion if she disappears mid-scene.
 	if cinematic_active:
+		Engine.time_scale = 1.0
+
 		if dead:
 			_restore_final_shot()
 			return
@@ -1775,18 +1904,30 @@ func _exit_tree() -> void:
 @export var phase_two_exposed_after_meteor: float = 3.5
 @export var phase_two_exposed_after_bats: float = 4.0
 @export var phase_two_exposed_after_burst: float = 2.0
+@export_group("Font")
+# A pixel font for all her text (timer, captions, titles). Drop a Minecraft-style
+# .ttf (for example Monocraft) into res://Assets/Fonts/Monocraft.ttf and it is used
+# automatically, or drag any font into ui_font. Empty = the default font.
+@export var ui_font: Font
+@export_file("*.ttf", "*.otf", "*.woff2") var ui_font_path: String = "res://Assets/Fonts/Monocraft.ttf"
 @export_group("Last Stand")
 # Turn it off and her last blow simply kills her.
 @export var final_stand_enabled: bool = true
-# Seconds the players must survive. 150 = 2:30.
-@export_range(10.0, 600.0, 1.0) var final_stand_duration: float = 150.0
+# Seconds the players must survive. 90 = 1:30.
+@export_range(10.0, 600.0, 1.0) var final_stand_duration: float = 90.0
 # 1.0 = as designed. Lower = longer rests between moves (easier), higher = shorter (harder).
 @export_range(0.4, 2.5) var final_stand_intensity: float = 1.0
 # Multiplies the damage of every Last Stand move (not her old attacks).
 @export_range(0.1, 3.0) var final_stand_damage_scale: float = 1.0
 # Pause between moves: at the start of the timer, and at the very end of it.
-@export var final_stand_rest_start: float = 2.6
-@export var final_stand_rest_end: float = 1.3
+@export var final_stand_rest_start: float = 2.2
+@export var final_stand_rest_end: float = 0.8
+# She gets more desperate every few seconds: her casting speeds up to this much
+# (1.0 = never), she glows redder, and each stage adds bigger versions of her moves.
+@export_range(1.0, 2.0) var final_stand_desperation_speedup: float = 1.3
+@export var final_stand_end_tint: Color = Color(1.0, 0.3, 0.25, 1.0)
+# Shouted when she reaches stage 2, 3 and 4 (at 25%, 50% and 75% of the timer).
+@export var final_stand_stage_lines: Array[String] = ["SHE GROWS DESPERATE...", "SHE IS LOSING CONTROL!", "FINAL DESPERATION!"]
 # Her health after the timer ends (share of max). The players then finish her.
 @export_range(0.02, 1.0) var final_stand_end_health_ratio: float = 0.2
 # How long she is EXPOSED (extra damage, indicator) once the timer ends.
@@ -1850,6 +1991,15 @@ func _exit_tree() -> void:
 	"The curse took the trees in blossom. Then it took me.",
 	"If any roots are still alive... water them for me.",
 ]
+# How long each line stays on screen: seconds per letter (at least 1.6 s).
+@export var death_words_seconds_per_char: float = 0.038
+# Slow motion on the killing blow.
+@export_range(0.05, 1.0) var death_slow_motion_speed: float = 0.2
+@export var death_slow_motion_time: float = 1.1
+# Falling blossoms over her last words (the apple trees she remembers).
+@export var death_blossoms: bool = true
+# After she falls her body turns to golden light (off = the body stays).
+@export var death_dissolve: bool = true
 @export var title_text: String = "THE QUEEN RISES"
 @export var title_color: Color = Color(1.0, 0.85, 0.35, 1.0)
 @export_group("Music")
@@ -1893,6 +2043,13 @@ var _final_timer_label: Label
 var _final_timer_bar: ProgressBar
 var _final_timer_layer: CanvasLayer
 var _final_move_label: Label
+var _final_heading_label: Label
+var _final_panel_box: StyleBoxFlat
+var _final_stage: int = 0
+var _end_title_shown: bool = false
+var _death_drifts: Array = []
+var _ui_font_cache: Font = null
+var _ui_font_tried: bool = false
 var _music = null
 var _music_started: bool = false
 var cinematic_active: bool = false
@@ -2112,6 +2269,54 @@ class Meteor extends Node2D:
 			draw_arc(Vector2.ZERO, reach * (1.0 - progress * 0.85), 0.0, TAU, 40, Color(1.0, 0.8, 0.4, 0.35 + 0.3 * pulse), 2.0)
 
 
+# Drifting pixel specks: blossoms falling, curse smoke rising, golden light.
+class Drift extends Node2D:
+	var colors: Array = [Color.WHITE]
+	var rate: float = 20.0
+	var emitting: bool = false
+	var area: Rect2 = Rect2(-100.0, -100.0, 200.0, 200.0)
+	var velocity: Vector2 = Vector2(0.0, 40.0)
+	var sway: float = 20.0
+	var life: float = 4.0
+	var speck: float = 5.0
+	var _items: Array = []
+	var _accum: float = 0.0
+
+	func _ready() -> void:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+
+	func _process(delta: float) -> void:
+		if emitting:
+			_accum += rate * delta
+
+			while _accum >= 1.0:
+				_accum -= 1.0
+				_items.append({
+					"pos": area.position + Vector2(randf() * area.size.x, randf() * area.size.y),
+					"vel": velocity * randf_range(0.7, 1.3),
+					"age": 0.0,
+					"life": life * randf_range(0.7, 1.2),
+					"phase": randf() * TAU,
+					"color": colors[randi() % colors.size()],
+					"size": speck * randf_range(0.6, 1.4)
+				})
+
+		for item in _items:
+			item["age"] += delta
+			item["pos"] += item["vel"] * delta + Vector2(sin(item["age"] * 2.2 + item["phase"]) * sway * delta, 0.0)
+
+		_items = _items.filter(func(item) -> bool: return item["age"] < item["life"])
+		queue_redraw()
+
+	func _draw() -> void:
+		for item in _items:
+			var k: float = item["age"] / item["life"]
+			var fade: float = minf(k * 6.0, 1.0) * minf((1.0 - k) * 2.5, 1.0)
+			var color: Color = item["color"]
+			var size: float = item["size"]
+			draw_rect(Rect2(item["pos"] - Vector2(size, size) * 0.5, Vector2(size, size)), Color(color.r, color.g, color.b, color.a * fade))
+
+
 class Shockwave extends Node2D:
 	var color: Color = Color(1.0, 0.4, 0.2)
 	var max_radius: float = 600.0
@@ -2324,14 +2529,17 @@ func _on_interrupted() -> void:
 	_restore_after_teleport()
 
 
-# Her last words. The fighting stops, the curse fades, and she falls just once.
+# Her death (about 18 seconds): the blow in slow motion, the curse leaving her,
+# her last words over falling blossoms, the fall, and she turns to golden light.
 func _play_death_cinematic() -> bool:
 	if not cinematic_enabled:
 		return false
 
 	cinematic_active = true
+	_end_title_shown = false
 	_music_duck()
 	exposed_left = 0.0
+
 	if is_instance_valid(_indicator):
 		_indicator.hide()
 	if is_instance_valid(_enrage_sprite):
@@ -2339,13 +2547,25 @@ func _play_death_cinematic() -> bool:
 	if is_instance_valid(_enrage_aura):
 		_enrage_aura.hide()
 
+	# Her bats fall apart while everything else is paused: let them finish falling.
+	for bat in bats:
+		if is_instance_valid(bat):
+			bat.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	# Whatever she left burning in the arena goes out.
+	_clear_hazards()
+
 	var ui: Dictionary = _build_cinematic_ui()
 	var layer: CanvasLayer = ui["layer"]
+	var flash: ColorRect = ui["flash"]
 	_cinematic_layer = layer
 	var old_mode: Node.ProcessMode = animated_sprite.process_mode
 	animated_sprite.process_mode = Node.PROCESS_MODE_ALWAYS
 	animated_sprite.speed_scale = 1.0
 	_play_if_not(idle_animation)
+
+	var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
+	var screen: Vector2 = get_viewport().get_visible_rect().size
 
 	_gameplay_camera = get_viewport().get_camera_2d()
 	var shot: Camera2D
@@ -2358,6 +2578,36 @@ func _play_death_cinematic() -> bool:
 		shot.zoom = _gameplay_camera.zoom
 		shot.make_current()
 
+	var base_zoom: Vector2 = shot.zoom if shot != null else Vector2.ONE
+
+	# 1) THE BLOW: a white flash, slow motion, everything leans in.
+	Engine.time_scale = death_slow_motion_speed
+	flash.color = Color(1.0, 1.0, 1.0, 0.0)
+
+	var hit: Tween = layer.create_tween().set_ignore_time_scale(true)
+	hit.tween_property(flash, "color:a", 0.9, 0.05)
+	hit.tween_property(flash, "color:a", 0.0, 0.9)
+
+	animated_sprite.modulate = Color(3.0, 3.0, 3.0, 1.0)
+
+	if shot != null:
+		var lean: Tween = layer.create_tween().set_parallel(true).set_ignore_time_scale(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		lean.tween_property(shot, "global_position", focus, death_slow_motion_time)
+		lean.tween_property(shot, "zoom", base_zoom * cinematic_zoom_factor, death_slow_motion_time)
+
+	_shake_camera(shot, 9.0, 0.7)
+	_spawn_shockwave(global_position, Color(1.0, 0.92, 0.75), 560.0, 1.0)
+	await _real_wait(0.25)
+	_spawn_shockwave(global_position, Color(1.0, 0.45, 0.3), 420.0, 0.9)
+	await _real_wait(maxf(death_slow_motion_time - 0.25, 0.1))
+
+	Engine.time_scale = 1.0
+
+	if not is_inside_tree():
+		layer.queue_free()
+		return false
+
+	# 2) SILENCE: the game stops, the bars close in, the curse leaves her.
 	_paused_for_final_shot = pause_game_during_cinematic and not get_tree().paused
 	if _paused_for_final_shot:
 		get_tree().paused = true
@@ -2365,24 +2615,126 @@ func _play_death_cinematic() -> bool:
 	var enter: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 	enter.tween_property(ui["top"], "position:y", 0.0, 0.7)
 	enter.tween_property(ui["bottom"], "position:y", ui["bottom_y"], 0.7)
-	if shot != null:
-		var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
-		enter.tween_property(shot, "global_position", focus, 1.1)
-		enter.tween_property(shot, "zoom", shot.zoom * cinematic_zoom_factor, 1.1)
-	await enter.finished
 
+	if is_instance_valid(_music):
+		_music.duck(-36.0, 0.8)
+
+	var curse := Drift.new()
+	curse.colors = [Color(0.85, 0.12, 0.15, 0.9), Color(0.45, 0.1, 0.35, 0.9), Color(0.15, 0.05, 0.15, 0.9)]
+	curse.area = Rect2(focus.x - 40.0, focus.y - 40.0, 80.0, 110.0)
+	curse.velocity = Vector2(0.0, -55.0)
+	curse.rate = 48.0
+	curse.life = 3.0
+	curse.speck = 6.0
+	curse.emitting = true
+	curse.z_index = 60
+	get_parent().add_child(curse)
+	_death_drifts.append(curse)
+
+	# The red curse drains out of her colour.
 	_reset_color()
 	var release: Tween = layer.create_tween().set_parallel(true)
-	release.tween_property(animated_sprite, "modulate", Color.WHITE, 1.2)
-	release.tween_property(animated_sprite, "self_modulate", Color.WHITE, 1.2)
-	for line in final_words:
-		await _show_caption(ui["caption"], line, maxf(2.0, line.length() * 0.06))
+	release.tween_property(animated_sprite, "modulate", Color.WHITE, 2.6)
+	release.tween_property(animated_sprite, "self_modulate", Color.WHITE, 2.6)
 
+	_shake_camera(shot, 2.0, 1.4)
+	await _real_wait(1.0)
+
+	# 3) HER LAST WORDS, over blossoms that start to fall.
+	var petals := Drift.new()
+	petals.colors = [Color(1.0, 0.86, 0.9, 1.0), Color(1.0, 0.72, 0.82, 1.0), Color(1.0, 0.95, 0.95, 1.0)]
+	petals.area = Rect2(-40.0, -20.0, screen.x + 80.0, 10.0)
+	petals.velocity = Vector2(18.0, 62.0)
+	petals.rate = 16.0
+	petals.life = 11.0
+	petals.speck = 6.0
+	petals.z_index = 0
+	layer.add_child(petals)
+	layer.move_child(petals, 0)
+
+	var total: float = 0.0
+	for line in final_words:
+		total += maxf(1.6, line.length() * death_words_seconds_per_char) + 0.45
+
+	if shot != null:
+		var push: Tween = layer.create_tween()
+		push.tween_property(shot, "zoom", base_zoom * cinematic_zoom_factor * 1.12, total).set_trans(Tween.TRANS_SINE)
+
+	var bloom_from: int = final_words.size() / 2
+
+	for i in final_words.size():
+		if i == 1:
+			curse.emitting = false
+
+		if i == bloom_from and death_blossoms:
+			petals.emitting = true
+
+		await _show_caption(ui["caption"], final_words[i], maxf(1.6, final_words[i].length() * death_words_seconds_per_char))
+
+	curse.emitting = false
+
+	# 4) THE FALL, and a held moment.
 	var played_fall: bool = _has_animation(death_animation)
 	if played_fall:
 		_restart_animation(death_animation)
 		await animated_sprite.animation_finished
-	await _real_wait(0.8)
+
+	_shake_camera(shot, 3.5, 0.4)
+	await _real_wait(0.9)
+
+	# 5) INTO LIGHT: she glows, rises as golden specks, and is gone.
+	if death_dissolve:
+		var light := Drift.new()
+		light.colors = [Color(1.0, 0.9, 0.5, 1.0), Color(1.0, 1.0, 0.85, 1.0), Color(1.0, 0.75, 0.35, 1.0)]
+		light.area = Rect2(focus.x - 45.0, focus.y - 10.0, 90.0, 80.0)
+		light.velocity = Vector2(0.0, -85.0)
+		light.rate = 70.0
+		light.life = 2.6
+		light.speck = 5.0
+		light.emitting = true
+		light.z_index = 60
+		get_parent().add_child(light)
+		_death_drifts.append(light)
+
+		var vanish: Tween = layer.create_tween()
+		vanish.tween_property(animated_sprite, "modulate", Color(2.2, 1.9, 1.4, 1.0), 1.0)
+		vanish.tween_property(animated_sprite, "modulate", Color(2.2, 1.9, 1.4, 0.0), 1.5)
+
+		await _real_wait(1.8)
+		light.emitting = false
+
+		_spawn_shockwave(global_position, Color(1.0, 0.9, 0.55), 640.0, 1.4)
+		flash.color = Color(1.0, 0.93, 0.7, 0.0)
+		var pulse: Tween = layer.create_tween()
+		pulse.tween_property(flash, "color:a", 0.65, 0.12)
+		pulse.tween_property(flash, "color:a", 0.0, 0.9)
+		_shake_camera(shot, 4.0, 0.4)
+		await _real_wait(0.6)
+	else:
+		await _real_wait(1.0)
+
+	# 6) THE TITLE.
+	if not final_stand_end_title.is_empty():
+		_end_title_shown = true
+		var title: Label = ui["title"]
+		title.text = final_stand_end_title
+		title.pivot_offset = title.size * 0.5
+		title.scale = Vector2(1.5, 1.5)
+
+		var title_in: Tween = layer.create_tween().set_parallel(true)
+		title_in.tween_property(title, "modulate:a", 1.0, 0.6)
+		title_in.tween_property(title, "scale", Vector2.ONE, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		await _real_wait(2.2)
+
+		var title_out: Tween = layer.create_tween()
+		title_out.tween_property(title, "modulate:a", 0.0, 0.6)
+		await _real_wait(0.6)
+
+	petals.emitting = false
+
+	# 7) BACK TO THE GAME.
+	if is_instance_valid(_music):
+		_music.unduck(1.0)
 
 	var leave: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 	leave.tween_property(ui["top"], "position:y", -ui["bar_height"], 0.7)
@@ -2397,6 +2749,12 @@ func _play_death_cinematic() -> bool:
 		shot.queue_free()
 	layer.queue_free()
 	_cinematic_layer = null
+
+	for drift in _death_drifts:
+		if is_instance_valid(drift):
+			drift.queue_free()
+
+	_death_drifts.clear()
 	animated_sprite.process_mode = old_mode
 	cinematic_active = false
 	return played_fall
@@ -2419,7 +2777,8 @@ func _on_death() -> void:
 		victory_player.stream = victory_music
 		victory_player.bus = music_bus
 		victory_player.volume_db = music_volume_db
-		get_parent().add_child(victory_player)
+		# On the root, so it keeps playing if the room is removed.
+		get_tree().root.add_child(victory_player)
 		victory_player.finished.connect(victory_player.queue_free)
 		victory_player.play()
 
