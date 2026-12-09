@@ -21,6 +21,7 @@ var queen: Queen
 var hostiles: Node2D
 var staging: Node2D
 var cursed: Node2D
+var background_vignette: Sprite2D
 var actors: Dictionary = {}
 var active_classes: Dictionary = {}
 var start_points: Dictionary = {}
@@ -59,14 +60,12 @@ func begin(previous: Node) -> void:
 	await _dark_transformation()
 	if not is_inside_tree() or not is_instance_valid(queen):
 		return
-	# Queen faces right; survivors walk to their confrontation points and turn left.
-	# Stagger the turn so the Archer and Healer do not cross through each other.
+	# Queue the whole formation before awaiting movement. All three heroes
+	# start on the same physics tick and turn toward Tomyris together.
+	var goals: Dictionary = {}
 	for id in ["knight", "healer", "archer"]:
-		var goals: Dictionary = {}
 		goals[id] = _formation_c(id)
-		await _walk_visuals(goals, true)
-		if not is_inside_tree():
-			return
+	await _walk_visuals(goals, true)
 	if not is_inside_tree():
 		return
 	queen._face(room.global_position.x + 200.0)
@@ -176,8 +175,22 @@ func _party_staging() -> void:
 	await _walk_visuals(goals, false)
 
 func _walk_visuals(goals: Dictionary, face_left: bool) -> void:
+	# A shared travel duration synchronizes both the start and arrival of
+	# the visual actors. Each covers its own distance without teleporting.
+	var longest_distance := 0.0
+	var distances: Dictionary = {}
+	for id in goals:
+		var actor = actors.get(id)
+		if not is_instance_valid(actor):
+			continue
+		var goal: Vector2 = goals[id]
+		var distance: float = actor.global_position.distance_to(goal)
+		distances[id] = distance
+		longest_distance = maxf(longest_distance, distance)
+	var duration := maxf(longest_distance / 125.0, 0.001)
 	var elapsed := 0.0
-	# Only non-colliding visual stand-ins move here, inside the existing clear arena.
+	# Only visual stand-ins move here; their targets are inside the arena.
+	# Paused time is excluded, and a timeout never snaps actor positions.
 	while is_inside_tree() and elapsed < 8.0:
 		await get_tree().physics_frame
 		if not is_inside_tree():
@@ -194,21 +207,18 @@ func _walk_visuals(goals: Dictionary, face_left: bool) -> void:
 			var goal: Vector2 = goals[id]
 			var motion: Vector2 = goal - actor.global_position
 			var sprite = actor.get_node_or_null("IdleVisual")
-			if motion.length() > 1.0:
+			if motion.length() > 0.01:
 				all_arrived = false
-				actor.global_position = actor.global_position.move_toward(goal, 125.0 * delta)
+				var speed := float(distances.get(id, 0.0)) / duration
+				actor.global_position = actor.global_position.move_toward(goal, speed * delta)
 				if sprite != null:
-					if absf(motion.x) > 1.0:
+					if absf(motion.x) > 0.01:
 						sprite.flip_h = motion.x < 0.0
 					if sprite.sprite_frames.has_animation(&"walk") and sprite.animation != &"walk":
 						sprite.play(&"walk")
-			else:
-				if sprite != null:
-					sprite.flip_h = face_left
-					if sprite.sprite_frames.has_animation(&"idle") and sprite.animation != &"idle":
-						sprite.play(&"idle")
 		if all_arrived:
 			break
+	# Only turn the party toward its next speaker once group movement ends.
 	for id in goals:
 		var actor = actors.get(id)
 		if is_instance_valid(actor):
@@ -277,6 +287,7 @@ func _reveal(at: Vector2) -> void:
 		if active_classes.get(id) == "mage":
 			active_classes[id] = "knight" if id == 1 else "archer"
 	cursed.show()
+	_fit_exterior_vignette()
 	_spawn_queen(at)
 	print("[TOMYRIS] Betrayal revealed; Mage permanently removed.")
 
@@ -317,14 +328,21 @@ func _build_cursed_environment() -> void:
 	cursed = Node2D.new()
 	cursed.name = "CursedEnvironment"
 	cursed.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	stage.get_parent().add_child(cursed)
+	# Original map art is before Functions in the scene tree. Insert the
+	# cursed art between them, not at the end of the root's children.
+	# Functions is Z=1; several skill telegraphs are relative Z=-1 and
+	# therefore draw at effective Z=0, just like this floor. Tree order
+	# must put the floor first so those indicators stay visible.
+	var map_root: Node = stage.get_parent()
 	cursed.z_index = 0
+	map_root.add_child(cursed)
+	map_root.move_child(cursed, stage.get_index())
 	var arena := room.get_global_rect()
 	var width := arena.size.x
 	var center := arena.get_center()
-	# A solid backdrop avoids seams when the original map extends past the arena.
-	var sky_size := Vector2(2800,1800)
-	_add_art("sky_simple.png",center - sky_size * 0.5,sky_size)
+	# The dirt and vignette replace only the former flat backdrop. Keep this
+	# behind the existing arena art, world indicators, characters and HUD.
+	_build_exterior_background(arena)
 	# Modular flooring. The tile texture has no baked collision.
 	var tiles: Array[Texture2D] = []
 	for i in range(1,5):
@@ -350,6 +368,83 @@ func _build_cursed_environment() -> void:
 		_add_texture(t,arena.position+arena.size*positions[i],t.get_size()*art_scale)
 	_add_art("ritual_sigil.png",arena.position+arena.size*Vector2(.68,.34),Vector2(175,138))
 	cursed.hide()
+
+func _build_exterior_background(arena: Rect2) -> void:
+	var folder := Env + "Background/"
+	var ground_texture := load(folder + "dirt_seamless.png") as Texture2D
+	# Same world-space coverage as the previous sky backdrop, but tiled at
+	# native size rather than stretching a small dirt patch across the map.
+	var ground_size := Vector2(2800.0, 1800.0)
+	var ground := Sprite2D.new()
+	ground.name = "CursedDirt"
+	ground.texture = ground_texture
+	ground.centered = false
+	ground.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	ground.region_enabled = true
+	ground.region_rect = Rect2(Vector2.ZERO, ground_size)
+	ground.region_filter_clip_enabled = false
+	cursed.add_child(ground)
+	ground.global_position = arena.get_center() - ground_size * 0.5
+
+	# Decorative, non-colliding props. Coordinates are relative to the
+	# physical combat rectangle; none are placed inside its playable area.
+	# The side areas stay sparse, with the existing castle as the focal point.
+	var placements: Array = [
+		["dead_grass_01.png", Vector2(-278, 12), 1.0],
+		["rock_single.png", Vector2(-105, 38), 0.9],
+		["dead_grass_02.png", Vector2(-234, 116), 0.85],
+		["rock_cluster_01.png", Vector2(-285, 235), 1.0],
+		["dead_grass_03.png", Vector2(-153, 330), 1.05],
+		["rock_single.png", Vector2(-255, 414), 0.8],
+		["dead_grass_01.png", Vector2(-286, 530), 0.9],
+		["rock_cluster_02.png", Vector2(arena.size.x + 205, 20), 0.9],
+		["dead_grass_03.png", Vector2(arena.size.x + 288, 120), 1.0],
+		["rock_cluster_01.png", Vector2(arena.size.x + 126, 270), 0.9],
+		["dead_grass_02.png", Vector2(arena.size.x + 278, 355), 1.0],
+		["rock_single.png", Vector2(arena.size.x + 190, 490), 0.85],
+		["dead_grass_01.png", Vector2(arena.size.x + 95, 536), 0.9],
+		["rock_single.png", Vector2(106, arena.size.y + 165), 0.85],
+		["dead_grass_03.png", Vector2(arena.size.x - 126, arena.size.y + 155), 0.9],
+	]
+	for item in placements:
+		var texture := load(folder + String(item[0])) as Texture2D
+		if texture == null:
+			continue
+		var offset: Vector2 = item[1]
+		_add_texture(texture, arena.position + offset, texture.get_size() * float(item[2]))
+
+	# Draw after exterior props, before the arena floor and architecture.
+	# This is deliberately not a CanvasLayer or screen-wide post-process:
+	# the existing gameplay, outlines and HUD remain unaffected.
+	background_vignette = Sprite2D.new()
+	background_vignette.name = "ExteriorVignette"
+	background_vignette.texture = load(folder + "vignette_1152x648.png") as Texture2D
+	background_vignette.centered = false
+	background_vignette.texture_repeat = CanvasItem.TEXTURE_REPEAT_DISABLED
+	background_vignette.modulate.a = 0.9
+	cursed.add_child(background_vignette)
+	_fit_exterior_vignette()
+
+func _fit_exterior_vignette() -> void:
+	if not is_instance_valid(background_vignette) or background_vignette.texture == null:
+		return
+	var viewport := get_viewport()
+	if viewport == null:
+		return
+	var view := viewport.get_visible_rect()
+	var texture_size := background_vignette.texture.get_size()
+	# Map logical viewport pixels back into the world. This keeps the
+	# vignette pinned to screen edges during camera moves, zoom and resize.
+	var screen_transform := Transform2D(
+		Vector2(view.size.x / texture_size.x, 0.0),
+		Vector2(0.0, view.size.y / texture_size.y),
+		view.position
+	)
+	background_vignette.global_transform = viewport.get_canvas_transform().affine_inverse() * screen_transform
+
+func _process(_delta: float) -> void:
+	if is_instance_valid(cursed) and cursed.is_visible_in_tree():
+		_fit_exterior_vignette()
 
 func _add_art(file: String, at: Vector2, dimensions: Vector2) -> void:
 	_add_texture(load(Env+file) as Texture2D,at,dimensions)
