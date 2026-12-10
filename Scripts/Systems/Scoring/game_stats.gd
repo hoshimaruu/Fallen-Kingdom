@@ -1,5 +1,6 @@
 extends Node
 ## Single run, in memory. IDs are human controllers, never character instances.
+const LeaderboardStore = preload("res://Scripts/Systems/Scoring/leaderboard_store.gd")
 const ScoreCalculator = preload("res://Scripts/Systems/Scoring/score_calculator.gd")
 const RankCalculator = preload("res://Scripts/Systems/Scoring/rank_calculator.gd")
 const SOURCE_KEY: StringName = &"fk_stats_owner"
@@ -14,6 +15,7 @@ var completed: bool = false
 var clock_stopped: bool = false
 var direct_test_run: bool = false
 var run_id: int = 0
+var leaderboard_run_id: String = ""
 var team_name: String = ""
 var players: Dictionary = {}
 var stages: Dictionary = {}
@@ -32,6 +34,7 @@ func _blank_player() -> Dictionary:
 
 func begin_run(name_value: String, direct: bool = false) -> void:
 	run_id += 1
+	leaderboard_run_id = LeaderboardStore.new_id()
 	active = true
 	completed = false
 	clock_stopped = false
@@ -107,6 +110,8 @@ func _process(delta: float) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if debug_enabled and event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed and event.shift_pressed and event.physical_keycode == KEY_P:
 		print_report("Manual debug")
+		if active or completed:
+			save_leaderboard_snapshot()
 		get_viewport().set_input_as_handled()
 
 func _add(id: int, key: String, value: int) -> void:
@@ -259,3 +264,13 @@ func finish_run() -> void:
 	clock_stopped = true
 	active = false
 	print_report("FINAL RESULTS")
+	save_leaderboard_snapshot()
+
+## Manual debug saves and final saves share one ID, so the final report
+## replaces provisional data from the same run rather than duplicating it.
+func save_leaderboard_snapshot() -> bool:
+	if leaderboard_run_id.is_empty() or not (active or completed):
+		return false
+	var report: Dictionary = snapshot()
+	var source: String = "campaign" if completed and not direct_test_run and stages.size() == 9 and bosses.size() == 4 else "debug"
+	return LeaderboardStore.save_report(report, leaderboard_run_id, source, LeaderboardStore.historical_parties(get_tree().root))

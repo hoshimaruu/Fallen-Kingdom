@@ -1,0 +1,1080 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Results/final_results.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Results/royal_frame.png" id="frame"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Results/panel_frame.png" id="panel"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Results/plaque_frame.png" id="plaque"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Results/portrait_frame.png" id="portrait"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Results/rank_emblem.png" id="rank"]
+
+[node name="FinalResults" type="CanvasLayer"]
+layer = 12
+script = ExtResource("script")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture_filter = 1
+
+[node name="Black" type="ColorRect" parent="Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
+
+[node name="Design" type="Control" parent="Screen"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="RoyalFrame" type="TextureRect" parent="Screen/Design"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Brand" type="Label" parent="Screen/Design"]
+offset_left = 346.0
+offset_top = 24.0
+offset_right = 806.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.66275, 0.54902, 0.32941, 1)
+theme_override_font_sizes/font_size = 16
+text = "FALLEN KINGDOM"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Heading" type="Label" parent="Screen/Design"]
+offset_left = 386.0
+offset_top = 49.0
+offset_right = 766.0
+offset_bottom = 97.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88627, 0.80000, 0.62745, 1)
+theme_override_font_sizes/font_size = 40
+text = "THE END"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Subtitle" type="Label" parent="Screen/Design"]
+offset_left = 350.0
+offset_top = 96.0
+offset_right = 802.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.66275, 0.60784, 0.50980, 1)
+theme_override_font_sizes/font_size = 16
+text = "Chronicles of the Fallen"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Center" type="Control" parent="Screen/Design"]
+offset_left = 352.0
+offset_top = 124.0
+offset_right = 800.0
+offset_bottom = 502.0
+mouse_filter = 2
+
+[node name="TeamCaption" type="Label" parent="Screen/Design/Center"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 448.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.66275, 0.54902, 0.32941, 1)
+theme_override_font_sizes/font_size = 16
+text = "TEAM NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="TeamName" type="Label" parent="Screen/Design/Center"]
+offset_left = 0.0
+offset_top = 27.0
+offset_right = 448.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 24
+text = "Team Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="RankGroup" type="Control" parent="Screen/Design/Center"]
+offset_left = 0.0
+offset_top = 62.0
+offset_right = 448.0
+offset_bottom = 202.0
+mouse_filter = 2
+
+[node name="Emblem" type="TextureRect" parent="Screen/Design/Center/RankGroup"]
+offset_left = 134.0
+offset_top = 0.0
+offset_right = 314.0
+offset_bottom = 120.0
+mouse_filter = 2
+texture = ExtResource("rank")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Rank" type="Label" parent="Screen/Design/Center/RankGroup"]
+offset_left = 178.5
+offset_top = 8.5
+offset_right = 278.5
+offset_bottom = 110.5
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86275, 0.75686, 0.54118, 1)
+theme_override_font_sizes/font_size = 72
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="RankTitle" type="Label" parent="Screen/Design/Center/RankGroup"]
+offset_left = 0.0
+offset_top = 119.0
+offset_right = 448.0
+offset_bottom = 141.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.80784, 0.70588, 0.48627, 1)
+theme_override_font_sizes/font_size = 16
+text = "Legends of the Kingdom"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Score" type="Label" parent="Screen/Design/Center"]
+offset_left = 0.0
+offset_top = 203.0
+offset_right = 448.0
+offset_bottom = 243.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 32
+text = "0 / 10,000"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="TeamTitle" type="Label" parent="Screen/Design/Center"]
+offset_left = 0.0
+offset_top = 247.0
+offset_right = 448.0
+offset_bottom = 269.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68235, 0.57647, 0.36863, 1)
+theme_override_font_sizes/font_size = 16
+text = "The Saviors"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Divider" type="ColorRect" parent="Screen/Design/Center"]
+offset_left = 20.0
+offset_top = 276.0
+offset_right = 428.0
+offset_bottom = 277.0
+mouse_filter = 2
+color = Color(0.33333, 0.26275, 0.17255, 1)
+
+[node name="StagesCaption" type="Label" parent="Screen/Design/Center"]
+offset_left = 30.0
+offset_top = 284.0
+offset_right = 280.0
+offset_bottom = 308.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Stages cleared"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Stages" type="Label" parent="Screen/Design/Center"]
+offset_left = 278.0
+offset_top = 284.0
+offset_right = 418.0
+offset_bottom = 308.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="BossesCaption" type="Label" parent="Screen/Design/Center"]
+offset_left = 30.0
+offset_top = 310.0
+offset_right = 280.0
+offset_bottom = 334.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Bosses defeated"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Bosses" type="Label" parent="Screen/Design/Center"]
+offset_left = 278.0
+offset_top = 310.0
+offset_right = 418.0
+offset_bottom = 334.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="TimeCaption" type="Label" parent="Screen/Design/Center"]
+offset_left = 30.0
+offset_top = 336.0
+offset_right = 280.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Completion time"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Time" type="Label" parent="Screen/Design/Center"]
+offset_left = 278.0
+offset_top = 336.0
+offset_right = 418.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="Player1" type="Control" parent="Screen/Design"]
+offset_left = 40.0
+offset_top = 126.0
+offset_right = 344.0
+offset_bottom = 504.0
+mouse_filter = 2
+
+[node name="Panel" type="NinePatchRect" parent="Screen/Design/Player1"]
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 304.0
+offset_bottom = 378.0
+mouse_filter = 2
+texture = ExtResource("panel")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+
+[node name="Plaque" type="NinePatchRect" parent="Screen/Design/Player1"]
+offset_left = 52.0
+offset_top = 0.0
+offset_right = 252.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("plaque")
+patch_margin_left = 15
+patch_margin_top = 12
+patch_margin_right = 15
+patch_margin_bottom = 12
+
+[node name="PlayerHeading" type="Label" parent="Screen/Design/Player1"]
+offset_left = 52.0
+offset_top = 0.0
+offset_right = 252.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.83922, 0.74118, 0.52941, 1)
+theme_override_font_sizes/font_size = 16
+text = "PLAYER 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="PortraitFrame0" type="NinePatchRect" parent="Screen/Design/Player1"]
+offset_left = 20.0
+offset_top = 42.0
+offset_right = 144.0
+offset_bottom = 142.0
+mouse_filter = 2
+texture = ExtResource("portrait")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Portrait0" type="TextureRect" parent="Screen/Design/Player1"]
+offset_left = 25.0
+offset_top = 45.0
+offset_right = 139.0
+offset_bottom = 123.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Class0" type="Label" parent="Screen/Design/Player1"]
+offset_left = 20.0
+offset_top = 122.0
+offset_right = 144.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="PortraitFrame1" type="NinePatchRect" parent="Screen/Design/Player1"]
+offset_left = 156.0
+offset_top = 42.0
+offset_right = 280.0
+offset_bottom = 142.0
+mouse_filter = 2
+texture = ExtResource("portrait")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Portrait1" type="TextureRect" parent="Screen/Design/Player1"]
+offset_left = 161.0
+offset_top = 45.0
+offset_right = 275.0
+offset_bottom = 123.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Class1" type="Label" parent="Screen/Design/Player1"]
+offset_left = 156.0
+offset_top = 122.0
+offset_right = 280.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageDealtCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 151.0
+offset_right = 214.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Damage dealt"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageDealt" type="Label" parent="Screen/Design/Player1"]
+offset_left = 199.0
+offset_top = 151.0
+offset_right = 283.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageReceivedCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 172.0
+offset_right = 214.0
+offset_bottom = 193.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Damage received"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageReceived" type="Label" parent="Screen/Design/Player1"]
+offset_left = 199.0
+offset_top = 172.0
+offset_right = 283.0
+offset_bottom = 193.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="KillsCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 193.0
+offset_right = 214.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Kills"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Kills" type="Label" parent="Screen/Design/Player1"]
+offset_left = 199.0
+offset_top = 193.0
+offset_right = 283.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="HealingCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 214.0
+offset_right = 214.0
+offset_bottom = 235.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "HP restored"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Healing" type="Label" parent="Screen/Design/Player1"]
+offset_left = 199.0
+offset_top = 214.0
+offset_right = 283.0
+offset_bottom = 235.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="BlocksCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 235.0
+offset_right = 214.0
+offset_bottom = 256.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Damage blocked"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Blocks" type="Label" parent="Screen/Design/Player1"]
+offset_left = 199.0
+offset_top = 235.0
+offset_right = 283.0
+offset_bottom = 256.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="SkillsCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 256.0
+offset_right = 214.0
+offset_bottom = 277.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Skills used"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Skills" type="Label" parent="Screen/Design/Player1"]
+offset_left = 199.0
+offset_top = 256.0
+offset_right = 283.0
+offset_bottom = 277.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="DeathsCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 277.0
+offset_right = 214.0
+offset_bottom = 298.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Deaths"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Deaths" type="Label" parent="Screen/Design/Player1"]
+offset_left = 199.0
+offset_top = 277.0
+offset_right = 283.0
+offset_bottom = 298.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="TitleDivider" type="ColorRect" parent="Screen/Design/Player1"]
+offset_left = 22.0
+offset_top = 303.0
+offset_right = 282.0
+offset_bottom = 304.0
+mouse_filter = 2
+color = Color(0.33333, 0.26275, 0.17255, 1)
+
+[node name="TitleCaption" type="Label" parent="Screen/Design/Player1"]
+offset_left = 20.0
+offset_top = 306.0
+offset_right = 284.0
+offset_bottom = 327.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.58431, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = "TITLE EARNED"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Title" type="Label" parent="Screen/Design/Player1"]
+offset_left = 12.0
+offset_top = 329.0
+offset_right = 292.0
+offset_bottom = 351.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84314, 0.73725, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = "No title earned"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ExtraTitles" type="Label" parent="Screen/Design/Player1"]
+offset_left = 12.0
+offset_top = 350.0
+offset_right = 292.0
+offset_bottom = 370.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.58431, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Player2" type="Control" parent="Screen/Design"]
+offset_left = 808.0
+offset_top = 126.0
+offset_right = 1112.0
+offset_bottom = 504.0
+mouse_filter = 2
+
+[node name="Panel" type="NinePatchRect" parent="Screen/Design/Player2"]
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 304.0
+offset_bottom = 378.0
+mouse_filter = 2
+texture = ExtResource("panel")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+
+[node name="Plaque" type="NinePatchRect" parent="Screen/Design/Player2"]
+offset_left = 52.0
+offset_top = 0.0
+offset_right = 252.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("plaque")
+patch_margin_left = 15
+patch_margin_top = 12
+patch_margin_right = 15
+patch_margin_bottom = 12
+
+[node name="PlayerHeading" type="Label" parent="Screen/Design/Player2"]
+offset_left = 52.0
+offset_top = 0.0
+offset_right = 252.0
+offset_bottom = 32.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.83922, 0.74118, 0.52941, 1)
+theme_override_font_sizes/font_size = 16
+text = "PLAYER 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="PortraitFrame0" type="NinePatchRect" parent="Screen/Design/Player2"]
+offset_left = 20.0
+offset_top = 42.0
+offset_right = 144.0
+offset_bottom = 142.0
+mouse_filter = 2
+texture = ExtResource("portrait")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Portrait0" type="TextureRect" parent="Screen/Design/Player2"]
+offset_left = 25.0
+offset_top = 45.0
+offset_right = 139.0
+offset_bottom = 123.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Class0" type="Label" parent="Screen/Design/Player2"]
+offset_left = 20.0
+offset_top = 122.0
+offset_right = 144.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="PortraitFrame1" type="NinePatchRect" parent="Screen/Design/Player2"]
+offset_left = 156.0
+offset_top = 42.0
+offset_right = 280.0
+offset_bottom = 142.0
+mouse_filter = 2
+texture = ExtResource("portrait")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Portrait1" type="TextureRect" parent="Screen/Design/Player2"]
+offset_left = 161.0
+offset_top = 45.0
+offset_right = 275.0
+offset_bottom = 123.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Class1" type="Label" parent="Screen/Design/Player2"]
+offset_left = 156.0
+offset_top = 122.0
+offset_right = 280.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageDealtCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 151.0
+offset_right = 214.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Damage dealt"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageDealt" type="Label" parent="Screen/Design/Player2"]
+offset_left = 199.0
+offset_top = 151.0
+offset_right = 283.0
+offset_bottom = 172.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageReceivedCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 172.0
+offset_right = 214.0
+offset_bottom = 193.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Damage received"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="DamageReceived" type="Label" parent="Screen/Design/Player2"]
+offset_left = 199.0
+offset_top = 172.0
+offset_right = 283.0
+offset_bottom = 193.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="KillsCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 193.0
+offset_right = 214.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Kills"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Kills" type="Label" parent="Screen/Design/Player2"]
+offset_left = 199.0
+offset_top = 193.0
+offset_right = 283.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="HealingCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 214.0
+offset_right = 214.0
+offset_bottom = 235.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "HP restored"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Healing" type="Label" parent="Screen/Design/Player2"]
+offset_left = 199.0
+offset_top = 214.0
+offset_right = 283.0
+offset_bottom = 235.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="BlocksCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 235.0
+offset_right = 214.0
+offset_bottom = 256.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Damage blocked"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Blocks" type="Label" parent="Screen/Design/Player2"]
+offset_left = 199.0
+offset_top = 235.0
+offset_right = 283.0
+offset_bottom = 256.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="SkillsCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 256.0
+offset_right = 214.0
+offset_bottom = 277.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Skills used"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Skills" type="Label" parent="Screen/Design/Player2"]
+offset_left = 199.0
+offset_top = 256.0
+offset_right = 283.0
+offset_bottom = 277.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="DeathsCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 277.0
+offset_right = 214.0
+offset_bottom = 298.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.71765, 0.67843, 0.71373, 1)
+theme_override_font_sizes/font_size = 16
+text = "Deaths"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Deaths" type="Label" parent="Screen/Design/Player2"]
+offset_left = 199.0
+offset_top = 277.0
+offset_right = 283.0
+offset_bottom = 298.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="TitleDivider" type="ColorRect" parent="Screen/Design/Player2"]
+offset_left = 22.0
+offset_top = 303.0
+offset_right = 282.0
+offset_bottom = 304.0
+mouse_filter = 2
+color = Color(0.33333, 0.26275, 0.17255, 1)
+
+[node name="TitleCaption" type="Label" parent="Screen/Design/Player2"]
+offset_left = 20.0
+offset_top = 306.0
+offset_right = 284.0
+offset_bottom = 327.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.58431, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = "TITLE EARNED"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Title" type="Label" parent="Screen/Design/Player2"]
+offset_left = 12.0
+offset_top = 329.0
+offset_right = 292.0
+offset_bottom = 351.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84314, 0.73725, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = "No title earned"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ExtraTitles" type="Label" parent="Screen/Design/Player2"]
+offset_left = 12.0
+offset_top = 350.0
+offset_right = 292.0
+offset_bottom = 370.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.58431, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="TeamStats" type="Control" parent="Screen/Design"]
+offset_left = 40.0
+offset_top = 517.0
+offset_right = 1112.0
+offset_bottom = 566.0
+mouse_filter = 2
+
+[node name="Panel" type="NinePatchRect" parent="Screen/Design/TeamStats"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1072.0
+offset_bottom = 49.0
+mouse_filter = 2
+texture = ExtResource("panel")
+patch_margin_left = 18
+patch_margin_top = 18
+patch_margin_right = 18
+patch_margin_bottom = 18
+
+[node name="DeathsCaption" type="Label" parent="Screen/Design/TeamStats"]
+offset_left = 1.000
+offset_top = 6.0
+offset_right = 358.333
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.58431, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = "TOTAL DEATHS"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Deaths" type="Label" parent="Screen/Design/TeamStats"]
+offset_left = 1.000
+offset_top = 25.0
+offset_right = 358.333
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="WipesCaption" type="Label" parent="Screen/Design/TeamStats"]
+offset_left = 358.333
+offset_top = 6.0
+offset_right = 715.667
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.58431, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = "TEAM WIPES"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Wipes" type="Label" parent="Screen/Design/TeamStats"]
+offset_left = 358.333
+offset_top = 25.0
+offset_right = 715.667
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Separator1" type="ColorRect" parent="Screen/Design/TeamStats"]
+offset_left = 356.833
+offset_top = 10.0
+offset_right = 357.833
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.33333, 0.26275, 0.17255, 1)
+
+[node name="RetriesCaption" type="Label" parent="Screen/Design/TeamStats"]
+offset_left = 715.667
+offset_top = 6.0
+offset_right = 1073.000
+offset_bottom = 25.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.63529, 0.58431, 0.51373, 1)
+theme_override_font_sizes/font_size = 16
+text = "RETRIES"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Retries" type="Label" parent="Screen/Design/TeamStats"]
+offset_left = 715.667
+offset_top = 25.0
+offset_right = 1073.000
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.89412, 0.84706, 0.75686, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Separator2" type="ColorRect" parent="Screen/Design/TeamStats"]
+offset_left = 714.167
+offset_top = 10.0
+offset_right = 715.167
+offset_bottom = 39.0
+mouse_filter = 2
+color = Color(0.33333, 0.26275, 0.17255, 1)
+
+[node name="ReturnButton" type="Button" parent="Screen/Design"]
+offset_left = 384.0
+offset_top = 580.0
+offset_right = 768.0
+offset_bottom = 620.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "RETURN TO MAIN MENU"

@@ -1,0 +1,285 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Leaderboard/leaderboard.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Results/royal_frame.png" id="frame"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Results/panel_frame.png" id="panel"]
+
+[sub_resource type="AtlasTexture" id="LeftTitleRule"]
+atlas = ExtResource("frame")
+region = Rect2(336, 63, 114, 10)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="RightTitleRule"]
+atlas = ExtResource("frame")
+region = Rect2(703, 63, 114, 10)
+filter_clip = true
+
+[node name="Leaderboard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+script = ExtResource("script")
+
+[node name="Black" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Design" type="Control" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="RoyalFrame" type="TextureRect" parent="Design"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("frame")
+expand_mode = 1
+
+[node name="TitleRuleMask" type="ColorRect" parent="Design"]
+offset_left = 330.0
+offset_top = 61.0
+offset_right = 823.0
+offset_bottom = 75.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LeftTitleRule" type="TextureRect" parent="Design"]
+offset_left = 258.0
+offset_top = 63.0
+offset_right = 372.0
+offset_bottom = 73.0
+mouse_filter = 2
+texture = SubResource("LeftTitleRule")
+expand_mode = 1
+
+[node name="RightTitleRule" type="TextureRect" parent="Design"]
+offset_left = 780.0
+offset_top = 63.0
+offset_right = 894.0
+offset_bottom = 73.0
+mouse_filter = 2
+texture = SubResource("RightTitleRule")
+expand_mode = 1
+
+[node name="Brand" type="Label" parent="Design"]
+offset_left = 300.0
+offset_top = 24.0
+offset_right = 852.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "FALLEN KINGDOM"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Heading" type="Label" parent="Design"]
+offset_left = 260.0
+offset_top = 47.0
+offset_right = 892.0
+offset_bottom = 95.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.90, 0.85, 0.76, 1)
+theme_override_font_sizes/font_size = 40
+text = "LEADERBOARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Subtitle" type="Label" parent="Design"]
+offset_left = 200.0
+offset_top = 99.0
+offset_right = 952.0
+offset_bottom = 123.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.66, 0.60, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+text = "Chronicles of the Fallen"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Panel" type="NinePatchRect" parent="Design"]
+offset_left = 42.0
+offset_top = 133.0
+offset_right = 1110.0
+offset_bottom = 548.0
+mouse_filter = 2
+texture = ExtResource("panel")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Place" type="Label" parent="Design"]
+offset_left = 68.0
+offset_top = 148.0
+offset_right = 144.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "NO."
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Team" type="Label" parent="Design"]
+offset_left = 148.0
+offset_top = 148.0
+offset_right = 424.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "TEAM"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Rank" type="Label" parent="Design"]
+offset_left = 428.0
+offset_top = 148.0
+offset_right = 528.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "RANK"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Score" type="Label" parent="Design"]
+offset_left = 528.0
+offset_top = 148.0
+offset_right = 688.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "SCORE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Time" type="Label" parent="Design"]
+offset_left = 688.0
+offset_top = 148.0
+offset_right = 844.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "TIME"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Source" type="Label" parent="Design"]
+offset_left = 844.0
+offset_top = 148.0
+offset_right = 956.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "SOURCE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Status" type="Label" parent="Design"]
+offset_left = 956.0
+offset_top = 148.0
+offset_right = 1068.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 16
+text = "STATUS"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Rule" type="ColorRect" parent="Design"]
+offset_left = 68.0
+offset_top = 184.0
+offset_right = 1084.0
+offset_bottom = 185.0
+mouse_filter = 2
+color = Color(0.44, 0.35, 0.23, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="Design"]
+offset_left = 68.0
+offset_top = 192.0
+offset_right = 1084.0
+offset_bottom = 529.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+follow_focus = true
+
+[node name="Rows" type="VBoxContainer" parent="Design/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Empty" type="Label" parent="Design"]
+offset_left = 90.0
+offset_top = 275.0
+offset_right = 1062.0
+offset_bottom = 365.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.66, 0.60, 0.56, 1)
+theme_override_font_sizes/font_size = 24
+text = "No saved runs yet."
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Count" type="Label" parent="Design"]
+offset_left = 48.0
+offset_top = 552.0
+offset_right = 648.0
+offset_bottom = 580.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.66, 0.60, 0.56, 1)
+theme_override_font_sizes/font_size = 16
+text = "0 saved runs"
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+
+[node name="Filter" type="Button" parent="Design"]
+offset_left = 766.0
+offset_top = 550.0
+offset_right = 1110.0
+offset_bottom = 584.0
+theme_override_font_sizes/font_size = 16
+text = "SHOWING ALL RUNS"
+toggle_mode = true
+button_pressed = true
+
+[node name="Back" type="Button" parent="Design"]
+offset_left = 402.0
+offset_top = 586.0
+offset_right = 750.0
+offset_bottom = 622.0
+theme_override_font_sizes/font_size = 16
+text = "RETURN TO MAIN MENU"

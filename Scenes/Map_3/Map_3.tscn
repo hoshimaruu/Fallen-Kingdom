@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://b24qo48nuwxfh"]
 
-[ext_resource type="Texture2D" uid="uid://brmmmfaxipulm" path="res://Assets/Environments/Sky_Background/Stage3.1-draft.png" id="1_t2470"]
 [ext_resource type="Texture2D" uid="uid://btoqsa11b0rcp" path="res://Assets/Environments/top-down-collection-pack/top-down-collection-pack/Topview Fantasy Patreon Collection/Top-Down-Forest/PNG/top-down-forest-tileset.png" id="2_1vhiw"]
 [ext_resource type="Texture2D" uid="uid://d4gy4wkvns76u" path="res://Assets/Environments/top-down-collection-pack/top-down-collection-pack/Topview Fantasy Patreon Collection/Top-Down-Forest/top-down-forest-preview.png" id="3_imsra"]
 [ext_resource type="Texture2D" uid="uid://b5y46d0ule2kq" path="res://Assets/Environments/free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/walls_floor.png" id="4_uwd7u"]
@@ -112,19 +111,27 @@
 [ext_resource type="Texture2D" uid="uid://q353o3bxeg4j" path="res://Assets/Environments/Map_3/Tilesets/RebuiltArenaFloors/arena_3_stone.png" id="m3_floor_baked_3"]
 [ext_resource type="Texture2D" uid="uid://7hu2bhe73gjt" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_missing.png" id="m3_missing"]
 [ext_resource type="Texture2D" uid="uid://1ov8bt7u4lo7" path="res://Assets/Environments/Map_3/Architecture/pillar_chipped_16x48.png" id="m3_pillar"]
+[ext_resource type="Texture2D" uid="uid://bbp85o0x4ug7x" path="res://Assets/Environments/Map_3/Redesign/Background/night_background.png" id="m3_redesign_bg"]
+[ext_resource type="PackedScene" path="res://Scenes/Map_3/Map3RoyalRedesign.tscn" id="m3_redesign_scene"]
 [ext_resource type="Texture2D" uid="uid://bmednqklaot20" path="res://Assets/Environments/Map_3/Tilesets/royal_stone_16.png" id="m3_stone"]
 [ext_resource type="Texture2D" uid="uid://c31rcjb1i6bqo" path="res://Assets/Environments/Map_3/Architecture/throne_ruined_32x48.png" id="m3_throne"]
 [ext_resource type="Texture2D" uid="uid://bb34cnfg5tfx6" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_torn.png" id="m3_torn"]
 [ext_resource type="Texture2D" uid="uid://cn8pnk8nh6a2a" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_worn.png" id="m3_worn"]
 
+[ext_resource type="Texture2D" path="res://Assets/Environments/Map_3/Redesign/Background/sky_base.png" id="m3_mod_bg_0"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Map_3/Redesign/Background/moon.png" id="m3_mod_bg_1"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Map_3/Redesign/Background/clouds.png" id="m3_mod_bg_2"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Map_3/Redesign/Background/distant_ruins.png" id="m3_mod_bg_3"]
+[ext_resource type="Texture2D" path="res://Assets/Environments/Map_3/Redesign/Background/forest_silhouette.png" id="m3_mod_bg_4"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_top"]
-atlas = ExtResource("1_t2470")
-region = Rect2(0, 0, 3843, 1)
+atlas = ExtResource("m3_redesign_bg")
+region = Rect2(0, 0, 1672, 1)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_bottom"]
-atlas = ExtResource("1_t2470")
-region = Rect2(0, 719, 3843, 1)
+atlas = ExtResource("m3_redesign_bg")
+region = Rect2(0, 940, 1672, 1)
 filter_clip = true
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_isvj2"]
@@ -13231,27 +13238,45 @@ metadata/_edit_horizontal_guides_ = [45.0]
 scroll_scale = Vector2(0.05, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1245374868]
-position = Vector2(-10, -143)
-scale = Vector2(1.5625813, 0.87291676)
-texture = ExtResource("1_t2470")
+texture_filter = 1
+position = Vector2(-310, 334.00006)
+scale = Vector2(3.7577574, 3.7577574)
+texture = ExtResource("m3_mod_bg_0")
 
 [node name="CameraSkyOverscanTop" type="Sprite2D" parent="Parallax2D/Sprite2D" unique_id=769247246]
 show_behind_parent = true
 texture_filter = 1
-position = Vector2(-1921.5, -2408)
-scale = Vector2(1, 2049)
+position = Vector2(-836, -1471)
+scale = Vector2(1, 1001)
 texture = SubResource("AtlasTexture_cam_sky_top")
 centered = false
 
 [node name="CameraSkyOverscanBottom" type="Sprite2D" parent="Parallax2D/Sprite2D" unique_id=543602187]
 show_behind_parent = true
 texture_filter = 1
-position = Vector2(-1921.5, 359)
-scale = Vector2(1, 2049)
+position = Vector2(-836, 470)
+scale = Vector2(1, 1000)
 texture = SubResource("AtlasTexture_cam_sky_bottom")
 centered = false
 
+[node name="Moon" type="Sprite2D" parent="Parallax2D/Sprite2D"]
+texture_filter = 1
+texture = ExtResource("m3_mod_bg_1")
+
+[node name="Clouds" type="Sprite2D" parent="Parallax2D/Sprite2D"]
+texture_filter = 1
+texture = ExtResource("m3_mod_bg_2")
+
+[node name="DistantRuins" type="Sprite2D" parent="Parallax2D/Sprite2D"]
+texture_filter = 1
+texture = ExtResource("m3_mod_bg_3")
+
+[node name="ForestSilhouette" type="Sprite2D" parent="Parallax2D/Sprite2D"]
+texture_filter = 1
+texture = ExtResource("m3_mod_bg_4")
+
 [node name="Node2D" type="Node2D" parent="." unique_id=752541956]
+visible = false
 
 [node name="Map3RebuiltArenaFloors" type="Node2D" parent="Node2D" unique_id=2069601396]
 texture_filter = 1
@@ -13336,6 +13361,7 @@ tile_set = SubResource("TileSet_xlls5")
 collision_enabled = false
 
 [node name="Map3CastleOverhaul" type="Node2D" parent="." unique_id=1956497522]
+visible = false
 texture_filter = 1
 
 [node name="RoyalFloorRunners" type="TileMapLayer" parent="Map3CastleOverhaul" unique_id=1745206454]
@@ -14940,6 +14966,8 @@ debug_color = Color(0.608981, 0.53992033, 7.70092e-07, 0.41960785)
 [node name="Boundary_bottom" type="CollisionShape2D" parent="Hidden_boundary2" unique_id=1614325868]
 scale = Vector2(1.5, 1.5)
 shape = SubResource("SegmentShape2D_tywht")
+
+[node name="Map3RoyalRedesign" parent="." unique_id=420905601 instance=ExtResource("m3_redesign_scene")]
 
 [node name="CursedEnvironment" parent="." unique_id=1490901614 instance=ExtResource("fk_cursed_environment")]
 visible = false

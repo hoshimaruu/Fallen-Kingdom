@@ -945,25 +945,7 @@ func _show_ending() -> void:
 	room._encounter.is_cleared = true
 	room._on_cleared()
 	GameStats.finish_run()
-	# No ending scene was supplied. A minimal ending card is the terminal
-	# presentation, and the map remains locked behind black.
-	var layer := CanvasLayer.new()
-	layer.name = "EndingCard"
-	layer.layer = 11
-	add_child(layer)
-	var center := CenterContainer.new()
-	layer.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 26)
-	center.add_child(column)
-	var title := Label.new()
-	title.text = "THE END"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var font: Font = EpilogueFont.create_font()
-	title.add_theme_font_override("font", font)
-	title.add_theme_font_size_override("font_size", 40)
-	title.add_theme_color_override("font_color", Color("#e5cda1"))
-	column.add_child(title)
-	column.modulate.a = 0.0
-	await create_tween().tween_property(column, "modulate:a", 1.0, 1.0).finished
+	# The results read the finalized snapshot without changing scoring or
+	# gameplay state. Keep the existing black fade underneath the new layer.
+	var results := preload("res://Scenes/UI/FinalResults.tscn").instantiate()
+	add_child(results)

@@ -518,6 +518,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
 gameplay_destination_scene = "res://Scenes/Map_1/Map_1.tscn"
+leaderboard_destination_scene = "res://Scenes/UI/Leaderboard.tscn"
 
 [node name="EnvironmentLayout" type="Control" parent="." unique_id=1447488745]
 anchors_preset = 0

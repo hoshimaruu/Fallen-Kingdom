@@ -1,0 +1,127 @@
+{
+  "source": "Fallen_Kingdom_Map3_Redesign_Assets.zip",
+  "baseline": "Fallen-Kingdom(20261210-131010).rar",
+  "texture_filter": "nearest",
+  "source_x_anchors": [
+    8.0,
+    27.0,
+    307.0,
+    666.0,
+    978.0,
+    1340.0,
+    1641.0,
+    1660.0
+  ],
+  "world_x_anchors": [
+    -3050.0,
+    -3000.0,
+    -2112.0,
+    -792.0,
+    168.0,
+    1536.0,
+    2496.0,
+    2550.0
+  ],
+  "source_y_anchors": [
+    0.0,
+    405.0,
+    474.0,
+    526.0,
+    606.0,
+    941.0
+  ],
+  "world_y_anchors_left": [
+    -1000.0,
+    72.0,
+    264.0,
+    480.0,
+    600.0,
+    1480.0
+  ],
+  "world_y_anchors_right": [
+    -1000.0,
+    72.0,
+    236.0,
+    452.0,
+    600.0,
+    1480.0
+  ],
+  "sections": [
+    {
+      "name": "stage_1_entrance",
+      "file": "Assets/Environments/Map_3/Redesign/Fitted/stage_1_entrance.png",
+      "position": [
+        -3050,
+        -277
+      ],
+      "size": [
+        986,
+        1153
+      ]
+    },
+    {
+      "name": "hallway_1",
+      "file": "Assets/Environments/Map_3/Redesign/Fitted/hallway_1.png",
+      "position": [
+        -2064,
+        164
+      ],
+      "size": [
+        1213,
+        436
+      ]
+    },
+    {
+      "name": "stage_2_royal_hall",
+      "file": "Assets/Environments/Map_3/Redesign/Fitted/stage_2_royal_hall.png",
+      "position": [
+        -851,
+        -238
+      ],
+      "size": [
+        1072,
+        1135
+      ]
+    },
+    {
+      "name": "hallway_2",
+      "file": "Assets/Environments/Map_3/Redesign/Fitted/hallway_2.png",
+      "position": [
+        221,
+        150
+      ],
+      "size": [
+        1277,
+        448
+      ]
+    },
+    {
+      "name": "stage_3_throne_room",
+      "file": "Assets/Environments/Map_3/Redesign/Fitted/stage_3_throne_room.png",
+      "position": [
+        1498,
+        -304
+      ],
+      "size": [
+        1052,
+        1196
+      ]
+    }
+  ],
+  "background": {
+    "path": "Assets/Environments/Map_3/Redesign/Background/night_background.png",
+    "position": [
+      0,
+      180
+    ],
+    "scale": [
+      2.2,
+      2.2
+    ],
+    "parallax_scroll_scale": [
+      0.05,
+      1
+    ]
+  },
+  "note": "Nearest-neighbor piecewise remap to existing world geometry; some proportions differ from concept. Original collision layout retained."
+}

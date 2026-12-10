@@ -1,0 +1,287 @@
+{
+  "baseline": "Fallen-Kingdom(20261210-134026).rar",
+  "source_assets": [
+    "original project Map_3 royal_stone_16 and architecture/props",
+    "Fallen_Kingdom_Map3_Redesign_Assets.zip Details and Background"
+  ],
+  "world_tile_size": [
+    24,
+    24
+  ],
+  "source_tile_size": [
+    16,
+    16
+  ],
+  "original_floor_scale": [
+    1.5,
+    1.5
+  ],
+  "new_tilemap_scale": [
+    1,
+    1
+  ],
+  "floor_cells": 3639,
+  "floor_rects": [
+    {
+      "name": "Stage1",
+      "origin": [
+        -3000,
+        72
+      ],
+      "size": [
+        888,
+        528
+      ]
+    },
+    {
+      "name": "Stage2",
+      "origin": [
+        -792,
+        72
+      ],
+      "size": [
+        960,
+        528
+      ]
+    },
+    {
+      "name": "Stage3",
+      "origin": [
+        1536,
+        72
+      ],
+      "size": [
+        960,
+        528
+      ]
+    },
+    {
+      "name": "Hallway1",
+      "origin": [
+        -2112,
+        264
+      ],
+      "size": [
+        1320,
+        216
+      ]
+    },
+    {
+      "name": "Hallway2",
+      "origin": [
+        168,
+        216
+      ],
+      "size": [
+        1368,
+        240
+      ],
+      "visible_opening_y": [
+        236,
+        452
+      ],
+      "note": "extra grid-aligned edge tiles concealed by parapets"
+    }
+  ],
+  "assets": [
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Floors/royal_stone_24_atlas.png",
+      "dimensions": [
+        288,
+        24
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Architecture/entrance_gate.png",
+      "dimensions": [
+        128,
+        135
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Architecture/ruined_arch.png",
+      "dimensions": [
+        160,
+        172
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Architecture/throne_ensemble.png",
+      "dimensions": [
+        230,
+        230
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Parapets/upper_rail.png",
+      "dimensions": [
+        120,
+        36
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Parapets/lower_rail.png",
+      "dimensions": [
+        120,
+        36
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Foundations/arch_support.png",
+      "dimensions": [
+        76,
+        85
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Parapets/side_rail.png",
+      "dimensions": [
+        24,
+        32
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Walls/wall_a.png",
+      "dimensions": [
+        144,
+        240
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Walls/wall_b.png",
+      "dimensions": [
+        144,
+        240
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Walls/wall_c.png",
+      "dimensions": [
+        144,
+        240
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Tiles/Walls/wall_ruin.png",
+      "dimensions": [
+        144,
+        240
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Banners/banner.png",
+      "dimensions": [
+        48,
+        96
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Banners/torn_banner.png",
+      "dimensions": [
+        48,
+        96
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Torches/torch.png",
+      "dimensions": [
+        30,
+        54
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Rubble/vine.png",
+      "dimensions": [
+        48,
+        96
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Rubble/rubble.png",
+      "dimensions": [
+        120,
+        54
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Architecture/Pillars/pillar.png",
+      "dimensions": [
+        36,
+        144
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Carpets/carpet_top.png",
+      "dimensions": [
+        144,
+        12
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Carpets/carpet_middle.png",
+      "dimensions": [
+        144,
+        48
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Carpets/carpet_bottom.png",
+      "dimensions": [
+        144,
+        12
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Decorations/Carpets/carpet_torn_end.png",
+      "dimensions": [
+        144,
+        48
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Background/sky_base.png",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Background/moon.png",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Background/clouds.png",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Background/distant_ruins.png",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "path": "Assets/Environments/Map_3/Redesign/Background/forest_silhouette.png",
+      "dimensions": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "background": {
+    "recomposite_pixel_exact": true,
+    "existing_parallax_transform_preserved": true
+  },
+  "notes": [
+    "Native 16px atlas normalized to 24 world units with nearest neighbor; slight purple tint.",
+    "Modular architectural assets adapted from original project and approved concept crops; some visual differences from concept.",
+    "The old scene's gameplay nodes and collision resources are unchanged. No gameplay scripts modified.",
+    "Background components can be edited in Map_3.tscn; modular foreground can be edited in Map3RoyalRedesign.tscn."
+  ]
+}
