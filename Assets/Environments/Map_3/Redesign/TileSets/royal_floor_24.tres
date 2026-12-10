@@ -1,6 +1,6 @@
-[gd_resource type="TileSet" load_steps=3 format=3]
+[gd_resource type="TileSet" format=3 uid="uid://i085pau42v5w"]
 
-[ext_resource type="Texture2D" path="res://Assets/Environments/Map_3/Redesign/Tiles/Floors/royal_stone_24_atlas.png" id="1_floor"]
+[ext_resource type="Texture2D" uid="uid://bccobgbx0u5r6" path="res://Assets/Environments/Map_3/Redesign/Tiles/Floors/royal_stone_24_atlas.png" id="1_floor"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_royal"]
 texture = ExtResource("1_floor")

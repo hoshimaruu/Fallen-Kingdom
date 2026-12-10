@@ -580,6 +580,7 @@ func _load_combat(retrying: bool) -> void:
 		_cleanup_queen(false)
 		await get_tree().process_frame
 		_spawn_queen(_formation_a("mage"))
+		queen.modulate.a = 0.0
 	# Ensure all remaining reserve snapshots are full HP, too.
 	for id in ["knight","archer","healer"]:
 		var packed := _scene_for(id)
@@ -645,6 +646,15 @@ func _load_combat(retrying: bool) -> void:
 		return
 	overlay.queue_free()
 	fade.queue_free()
+	if retrying and is_instance_valid(queen):
+		await room._encounter.play_boss_spawn_warning(queen.global_position, hostiles)
+		if not is_inside_tree() or not is_instance_valid(queen):
+			return
+		var reveal := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		reveal.tween_property(queen, "modulate:a", 1.0, 0.3)
+		await reveal.finished
+		if not is_inside_tree():
+			return
 	if enc.hud != null:
 		await enc.hud.show_gameplay_hud()
 	if not is_inside_tree():

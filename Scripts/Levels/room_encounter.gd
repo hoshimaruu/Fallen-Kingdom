@@ -331,3 +331,17 @@ func get_alive_enemies() -> Array:
 			result.append(enemy)
 
 	return result
+
+## Custom boss controllers use the same warning as the original encounter waves.
+func play_boss_spawn_warning(point: Vector2, parent_override: Node) -> void:
+	if not is_inside_tree() or not is_instance_valid(parent_override):
+		return
+	var warning := SpawnWarning.new()
+	warning.color = telegraph_color
+	warning.duration = maxf(telegraph_time, 0.01)
+	warning.z_index = 2
+	parent_override.add_child(warning)
+	warning.global_position = point
+	await get_tree().create_timer(warning.duration).timeout
+	if is_instance_valid(warning):
+		warning.queue_free()

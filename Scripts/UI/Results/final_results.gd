@@ -43,6 +43,8 @@ func _ready() -> void:
 	if _preview:
 		report = _preview_report()
 		LeaderboardStore.save_report(report, LeaderboardStore.new_id(), "preview", LeaderboardStore.historical_parties(get_tree().root, true))
+	elif GameStats.completed:
+		GameStats.ensure_final_saved()
 	var theme_resource := Theme.new()
 	theme_resource.default_font = PixelFont.create_font()
 	theme_resource.default_font_size = 16

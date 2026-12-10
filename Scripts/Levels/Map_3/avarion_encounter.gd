@@ -562,11 +562,11 @@ func _intro() -> void:
 		return
 	# One real boss, one initial placement. No visual stand-in or post-dialogue
 	# relocation; the same inactive instance becomes the combat boss.
-	_spawn_boss(_boss_dialogue_position())
-	if not is_instance_valid(boss):
-		return
 	await _lock_camera()
 	if not is_inside_tree():
+		return
+	await _spawn_boss_animated(_boss_dialogue_position())
+	if not is_inside_tree() or not is_instance_valid(boss):
 		return
 	await _walk_players_to_dialogue(false, boss.global_position)
 	if not is_inside_tree():
@@ -585,6 +585,22 @@ func _intro() -> void:
 	if not is_inside_tree():
 		return
 	_activate_combat()
+
+func _spawn_boss_animated(at: Vector2) -> void:
+	if is_instance_valid(boss):
+		return
+	await room._encounter.play_boss_spawn_warning(at, hostiles)
+	if not is_inside_tree():
+		return
+	_spawn_boss(at)
+	if not is_instance_valid(boss):
+		return
+	# The same inactive actor remains for dialogue and combat.
+	var original_alpha: float = boss.modulate.a
+	boss.modulate.a = 0.0
+	var reveal := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	reveal.tween_property(boss, "modulate:a", original_alpha, 0.3)
+	await reveal.finished
 
 func _spawn_boss(at: Vector2) -> void:
 	if is_instance_valid(boss):
@@ -882,7 +898,9 @@ func _retry() -> void:
 		return
 	# Original room walls and Stages 1/2 remain intact.
 	room._set_walls(true)
-	_spawn_boss(_boss_spawn_position())
+	await _spawn_boss_animated(_boss_spawn_position())
+	if not is_inside_tree() or not is_instance_valid(boss):
+		return
 	if hud != null:
 		await hud.show_gameplay_hud()
 	if not is_inside_tree():

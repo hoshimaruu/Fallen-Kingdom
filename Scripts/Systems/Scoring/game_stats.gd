@@ -25,6 +25,7 @@ var boss_retries: int = 0
 var active_seconds: float = 0.0
 var _last_map: String = ""
 var _wipe_latched: bool = false
+var _final_save_ok: bool = false
 
 func _blank_player() -> Dictionary:
 	var row: Dictionary = {}
@@ -35,6 +36,7 @@ func _blank_player() -> Dictionary:
 func begin_run(name_value: String, direct: bool = false) -> void:
 	run_id += 1
 	leaderboard_run_id = LeaderboardStore.new_id()
+	_final_save_ok = false
 	active = true
 	completed = false
 	clock_stopped = false
@@ -108,7 +110,7 @@ func _process(delta: float) -> void:
 			break
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if debug_enabled and event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed and event.shift_pressed and event.physical_keycode == KEY_P:
+	if debug_enabled and not _map_id().is_empty() and event is InputEventKey and event.pressed and not event.echo and event.ctrl_pressed and event.shift_pressed and event.physical_keycode == KEY_P:
 		print_report("Manual debug")
 		if active or completed:
 			save_leaderboard_snapshot()
@@ -264,7 +266,7 @@ func finish_run() -> void:
 	clock_stopped = true
 	active = false
 	print_report("FINAL RESULTS")
-	save_leaderboard_snapshot()
+	ensure_final_saved()
 
 ## Manual debug saves and final saves share one ID, so the final report
 ## replaces provisional data from the same run rather than duplicating it.
@@ -274,3 +276,13 @@ func save_leaderboard_snapshot() -> bool:
 	var report: Dictionary = snapshot()
 	var source: String = "campaign" if completed and not direct_test_run and stages.size() == 9 and bosses.size() == 4 else "debug"
 	return LeaderboardStore.save_report(report, leaderboard_run_id, source, LeaderboardStore.historical_parties(get_tree().root))
+
+## Called at the ending and again by the results screen if the first write failed.
+func ensure_final_saved() -> bool:
+	if not completed:
+		return false
+	if not _final_save_ok:
+		_final_save_ok = save_leaderboard_snapshot()
+		if not _final_save_ok:
+			push_error("[SCORE] Final leaderboard save failed: " + ProjectSettings.globalize_path(LeaderboardStore.SAVE_PATH))
+	return _final_save_ok

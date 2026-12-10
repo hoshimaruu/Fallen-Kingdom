@@ -254,15 +254,15 @@ vertical_alignment = 1
 clip_text = true
 
 [node name="Count" type="Label" parent="Design"]
-offset_left = 48.0
+offset_left = 340.0
 offset_top = 552.0
-offset_right = 648.0
+offset_right = 750.0
 offset_bottom = 580.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.66, 0.60, 0.56, 1)
 theme_override_font_sizes/font_size = 16
 text = "0 saved runs"
-horizontal_alignment = 0
+horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
@@ -283,3 +283,69 @@ offset_right = 750.0
 offset_bottom = 622.0
 theme_override_font_sizes/font_size = 16
 text = "RETURN TO MAIN MENU"
+
+[node name="ClearRecords" type="Button" parent="Design"]
+offset_left = 42.0
+offset_top = 550.0
+offset_right = 322.0
+offset_bottom = 584.0
+theme_override_font_sizes/font_size = 16
+text = "CLEAR ALL RECORDS"
+
+[node name="ClearModal" type="ColorRect" parent="Design"]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 0
+color = Color(0, 0, 0, 0.74)
+
+[node name="Panel" type="NinePatchRect" parent="Design/ClearModal"]
+offset_left = 302.0
+offset_top = 197.0
+offset_right = 850.0
+offset_bottom = 451.0
+mouse_filter = 2
+texture = ExtResource("panel")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Heading" type="Label" parent="Design/ClearModal"]
+offset_left = 322.0
+offset_top = 220.0
+offset_right = 830.0
+offset_bottom = 258.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.78, 0.67, 0.43, 1)
+theme_override_font_sizes/font_size = 24
+text = "CLEAR ALL RECORDS?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="Design/ClearModal"]
+offset_left = 334.0
+offset_top = 267.0
+offset_right = 818.0
+offset_bottom = 375.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.85, 0.76, 1)
+theme_override_font_sizes/font_size = 16
+text = "Remove all campaign, debug and preview records?\nThis cannot be undone. Other game data is safe."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Cancel" type="Button" parent="Design/ClearModal"]
+offset_left = 337.0
+offset_top = 389.0
+offset_right = 565.0
+offset_bottom = 427.0
+text = "CANCEL"
+
+[node name="Confirm" type="Button" parent="Design/ClearModal"]
+offset_left = 587.0
+offset_top = 389.0
+offset_right = 815.0
+offset_bottom = 427.0
+text = "CONFIRM CLEAR"

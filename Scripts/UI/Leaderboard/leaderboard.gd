@@ -1,5 +1,5 @@
 extends Control
-## Read-only local leaderboard; includes test runs by default.
+## Local leaderboard; includes test runs and a confirmed reset.
 const Store = preload("res://Scripts/Systems/Scoring/leaderboard_store.gd")
 const PixelFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font.gd")
 const MAIN_MENU := "res://Scenes/UI/Main_menu.tscn"
@@ -16,16 +16,29 @@ const COLUMN_WIDTHS := [76, 284, 100, 160, 156, 112, 112]
 @onready var count_label: Label = $Design/Count
 @onready var filter_button: Button = $Design/Filter
 @onready var back_button: Button = $Design/Back
+@onready var clear_button: Button = $Design/ClearRecords
+@onready var clear_modal: ColorRect = $Design/ClearModal
+@onready var clear_message: Label = $Design/ClearModal/Message
+@onready var cancel_clear: Button = $Design/ClearModal/Cancel
+@onready var confirm_clear: Button = $Design/ClearModal/Confirm
 var _leaving := false
+var _clear_tween: Tween
 
 func _ready() -> void:
 	var ui_theme := Theme.new()
 	ui_theme.default_font = PixelFont.create_font()
 	ui_theme.default_font_size = 16
 	design.theme = ui_theme
-	for button: Button in [filter_button, back_button]:
+	for button: Button in [filter_button, back_button, clear_button, cancel_clear, confirm_clear]:
 		_style_button(button)
+	for button: Button in [clear_button, confirm_clear]:
+		button.add_theme_stylebox_override("normal", _box(Color("#2a191f"), Color("#a36e65")))
+		button.add_theme_stylebox_override("hover", _box(Color("#43242b"), Color("#d39a85")))
+		button.add_theme_stylebox_override("pressed", _box(Color("#4e292e"), Color("#d39a85")))
 	_style_scrollbar()
+	clear_button.pressed.connect(_open_clear)
+	cancel_clear.pressed.connect(_close_clear)
+	confirm_clear.pressed.connect(_confirm_clear)
 	filter_button.toggled.connect(_refresh)
 	back_button.pressed.connect(_return_to_menu)
 	get_viewport().size_changed.connect(_fit)
@@ -75,12 +88,13 @@ func _refresh(include_tests: bool) -> void:
 	print("[LEADERBOARD] Loaded ", entries.size(), " runs from ", ProjectSettings.globalize_path(Store.SAVE_PATH))
 	filter_button.text = "SHOWING ALL RUNS" if include_tests else "CAMPAIGN ONLY"
 	count_label.text = "%d saved runs" % entries.size()
+	clear_button.disabled = not Store.has_clearable_data() or _leaving or clear_modal.visible
 	empty.visible = entries.is_empty()
 	if entries.is_empty():
 		if not FileAccess.file_exists(Store.SAVE_PATH):
 			empty.text = "No saved runs yet."
 		elif include_tests:
-			empty.text = "No readable saved runs."
+			empty.text = "No saved runs yet." if not Store.has_clearable_data() else "No readable saved runs."
 		else:
 			empty.text = "No completed campaign runs."
 	for i in range(entries.size()):
@@ -141,17 +155,56 @@ func _time(seconds: float) -> String:
 	var whole := maxi(0, floori(seconds))
 	return "%02d:%02d:%02d" % [floori(whole / 3600.0), floori(whole / 60.0) % 60, whole % 60]
 
+func _open_clear() -> void:
+	if _leaving or clear_modal.visible or not Store.has_clearable_data():
+		return
+	clear_message.text = "Remove all campaign, debug and preview records?\nThis cannot be undone. Other game data is safe."
+	clear_modal.modulate.a = 0.0
+	clear_modal.show()
+	clear_button.disabled = true
+	filter_button.disabled = true
+	back_button.disabled = true
+	cancel_clear.grab_focus()
+	_clear_tween = create_tween()
+	_clear_tween.tween_property(clear_modal, "modulate:a", 1.0, 0.18)
+
+func _close_clear() -> void:
+	if _clear_tween != null and _clear_tween.is_valid():
+		_clear_tween.kill()
+	clear_modal.hide()
+	filter_button.disabled = false
+	back_button.disabled = false
+	clear_button.disabled = not Store.has_clearable_data()
+	if clear_button.disabled:
+		back_button.grab_focus()
+	else:
+		clear_button.grab_focus()
+
+func _confirm_clear() -> void:
+	if not clear_modal.visible:
+		return
+	if not Store.clear_all_records():
+		clear_message.text = "Could not clear records. Existing data is preserved.\nCheck file access and try again."
+		return
+	_close_clear()
+	_refresh(filter_button.button_pressed)
+	print("[LEADERBOARD] All records cleared.")
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not _leaving:
 		get_viewport().set_input_as_handled()
-		_return_to_menu()
+		if clear_modal.visible:
+			_close_clear()
+		else:
+			_return_to_menu()
 
 func _return_to_menu() -> void:
-	if _leaving:
+	if _leaving or clear_modal.visible:
 		return
 	_leaving = true
 	back_button.disabled = true
 	filter_button.disabled = true
+	clear_button.disabled = true
 	var fade_node := get_node_or_null("/root/Fade")
 	var result: int
 	if fade_node != null and fade_node.has_method("change_scene_with_fade"):
@@ -162,5 +215,6 @@ func _return_to_menu() -> void:
 		_leaving = false
 		back_button.disabled = false
 		filter_button.disabled = false
+		clear_button.disabled = not Store.has_clearable_data()
 		back_button.grab_focus()
 		push_error("[LEADERBOARD] Return failed: %d" % result)

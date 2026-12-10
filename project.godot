@@ -17,7 +17,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Fallen-Kingdom"
 run/main_scene="res://Scenes/UI/Main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.06218896, 0.013032611, 0.002609171, 1)
+boot_splash/image="res://Golden Fallen Kingdom Title Design.png"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=3000
 
 [autoload]
 
@@ -25,6 +28,10 @@ GameStats="*res://Scripts/Systems/Scoring/game_stats.gd"
 Fade="*res://Scenes/UI/Fade.tscn"
 BetterTerrain="*res://addons/better-terrain/BetterTerrain.gd"
 DiscordRPCLoader="*uid://dlmndunqpl673"
+
+[display]
+
+window/stretch/mode="viewport"
 
 [editor_plugins]
 
