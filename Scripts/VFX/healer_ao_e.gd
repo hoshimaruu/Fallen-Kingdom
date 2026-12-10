@@ -132,7 +132,7 @@ func _try_hit(body: Node) -> void:
 
 	# Each enemy is hit once per AoE
 	hit_targets.append(body)
-	body.take_damage(damage)
+	GameStats.hit(body, damage, GameStats.source_id(self))
 
 	# Interrupt the enemy and play its hurt animation (skipped if the damage killed it)
 	if stagger and is_instance_valid(body) and body.has_method("stagger"):

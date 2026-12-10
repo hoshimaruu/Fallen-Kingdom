@@ -401,6 +401,7 @@ func _run_attack(
 	cast_frame: int,
 	on_cast: Callable
 ) -> void:
+	GameStats.record_skill(player_id)
 	attacking = true
 	current_attack = attack_name
 	velocity = Vector2.ZERO
@@ -542,6 +543,7 @@ func _spawn_aoe_on_nearest_enemy() -> void:
 		return
 
 	var effect: Node = aoe_effect_scene.instantiate()
+	GameStats.tag_source(effect, player_id)
 
 	# Configure BEFORE add_child, because _ready runs when it is added.
 	if effect.get("damage") != null:
@@ -651,14 +653,17 @@ func _find_heal_target() -> Node:
 func _spawn_heal_effect(target: Node) -> void:
 	# No effect scene: heal directly.
 	if heal_effect_scene == null:
+		var stats_hp_before := int(target.get("health"))
 		if target.has_method("heal"):
 			print("[HEALER] Healed teammate by ", target.call("heal", heal_amount))
 		else:
 			target.set("health", mini(int(target.get("health")) + heal_amount, int(target.get("max_health"))))
+		GameStats.record_heal(player_id, int(target.get("health")) - stats_hp_before)
 
 		return
 
 	var effect: Node = heal_effect_scene.instantiate()
+	GameStats.tag_source(effect, player_id)
 
 	if effect.has_method("configure"):
 		effect.call("configure", target, heal_amount)
@@ -740,6 +745,7 @@ func _summon_paladin() -> bool:
 		_dismiss_paladin(active_paladins.pop_front())
 
 	var paladin_instance: Node = paladin_scene.instantiate()
+	GameStats.tag_source(paladin_instance, player_id)
 
 	if not paladin_instance is Node2D:
 		push_error("Paladin scene root must inherit Node2D.")
@@ -786,11 +792,13 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 	if dead or damage <= 0:
 		return
 
+	var stats_hp_before := health
 	damage = PartyShield.absorb(self, damage)
 	if damage <= 0:
 		return
 
 	health = maxi(health - damage, 0)
+	GameStats.record_received(player_id, stats_hp_before - health)
 
 	print(
 		"PLAYER ", player_id,
@@ -856,6 +864,7 @@ func die() -> void:
 	attack_id += 1
 	hurt_id += 1
 	dead = true
+	GameStats.record_death(player_id)
 	hurt = false
 	attacking = false
 	current_attack = ""

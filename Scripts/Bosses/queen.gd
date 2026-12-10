@@ -47,6 +47,8 @@ signal false_death
 signal phase_two_started
 signal final_stand_started
 signal final_stand_ended
+# Emitted at the peak of the final warm-white flash, not on false death.
+signal curse_release_peak
 
 # =========================================================
 # ANIMATIONS
@@ -2684,6 +2686,16 @@ func _play_death_cinematic() -> bool:
 
 	# 5) INTO LIGHT: she glows, rises as golden specks, and is gone.
 	if death_dissolve:
+		# Keep all release effects on the ALWAYS-processing cinematic layer:
+		# the tree may still be paused during this final shot.
+		var release_audio := AudioStreamPlayer.new()
+		release_audio.stream = preload("res://Assets/Audio/VFX/tomyris_curse_release.wav")
+		release_audio.volume_db = -10.0
+		layer.add_child(release_audio)
+		release_audio.play()
+		if is_instance_valid(shot):
+			var shake := layer.create_tween().set_ignore_time_scale(true)
+			shake.tween_method(_curse_release_shake.bind(shot, shot.offset), 0.0, 3.0, 3.0)
 		var light := Drift.new()
 		light.colors = [Color(1.0, 0.9, 0.5, 1.0), Color(1.0, 1.0, 0.85, 1.0), Color(1.0, 0.75, 0.35, 1.0)]
 		light.area = Rect2(focus.x - 45.0, focus.y - 10.0, 90.0, 80.0)
@@ -2700,16 +2712,19 @@ func _play_death_cinematic() -> bool:
 		vanish.tween_property(animated_sprite, "modulate", Color(2.2, 1.9, 1.4, 1.0), 1.0)
 		vanish.tween_property(animated_sprite, "modulate", Color(2.2, 1.9, 1.4, 0.0), 1.5)
 
-		await _real_wait(1.8)
+		await _real_wait(0.8)
+		_spawn_shockwave(global_position, Color(0.72, 0.36, 0.95), 520.0, 1.2)
+		await _real_wait(1.0)
 		light.emitting = false
 
 		_spawn_shockwave(global_position, Color(1.0, 0.9, 0.55), 640.0, 1.4)
-		flash.color = Color(1.0, 0.93, 0.7, 0.0)
-		var pulse: Tween = layer.create_tween()
-		pulse.tween_property(flash, "color:a", 0.65, 0.12)
-		pulse.tween_property(flash, "color:a", 0.0, 0.9)
-		_shake_camera(shot, 4.0, 0.4)
-		await _real_wait(0.6)
+		flash.color = Color(1.0, 0.97, 0.88, 0.0)
+		var pulse: Tween = layer.create_tween().set_ignore_time_scale(true)
+		pulse.tween_property(flash, "color:a", 1.0, 0.16).set_trans(Tween.TRANS_SINE)
+		# Restore the original map synchronously while the flash covers it.
+		pulse.tween_callback(func(): curse_release_peak.emit())
+		pulse.tween_property(flash, "color:a", 0.0, 1.04).set_trans(Tween.TRANS_SINE)
+		await pulse.finished
 	else:
 		await _real_wait(1.0)
 
@@ -2758,6 +2773,20 @@ func _play_death_cinematic() -> bool:
 	animated_sprite.process_mode = old_mode
 	cinematic_active = false
 	return played_fall
+
+
+# Continuous, zoom-corrected rumble. No random frame-to-frame jumps.
+func _curse_release_shake(elapsed: float, shot: Camera2D, base: Vector2) -> void:
+	if not is_instance_valid(shot):
+		return
+	var build := smoothstep(0.0, 0.65, elapsed)
+	var release := 1.0 - smoothstep(1.8, 3.0, elapsed)
+	var amplitude := 5.0 * build * release
+	var wave := Vector2(sin(TAU * 7.0 * elapsed), 0.65 * sin(TAU * 9.0 * elapsed + 0.6))
+	var zoom := shot.zoom
+	wave /= Vector2(maxf(absf(zoom.x), 0.01), maxf(absf(zoom.y), 0.01))
+	shot.offset = base + wave * amplitude
+	shot.force_update_scroll()
 
 
 func _restore_final_shot() -> void:

@@ -452,6 +452,7 @@ func start_attack(attack_name: String) -> void:
 	if attacking or hurt or dead:
 		return
 
+	GameStats.record_skill(player_id)
 	attack_id += 1
 	var my_id: int = attack_id
 
@@ -559,6 +560,7 @@ func fire_fireball() -> void:
 
 	var facing: float = _facing()
 	var fireball = fireball_scene.instantiate()
+	GameStats.tag_source(fireball, player_id)
 
 	_spawn_container().add_child(fireball)
 
@@ -666,6 +668,7 @@ func fire_ice() -> void:
 		_log("ICE: NO TARGET, CASTING IN FRONT")
 
 	var ice = ice_scene.instantiate()
+	GameStats.tag_source(ice, player_id)
 
 	_spawn_container().add_child(ice)
 
@@ -740,6 +743,7 @@ func cast_meteor() -> void:
 		landing = global_position + Vector2(facing * meteor_spawn_offset, 0.0)
 
 	var meteor = meteor_scene.instantiate()
+	GameStats.tag_source(meteor, player_id)
 
 	if "damage" in meteor:
 		meteor.damage = attack3_damage
@@ -783,11 +787,13 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 	if dead:
 		return
 
+	var stats_hp_before := health
 	damage = PartyShield.absorb(self, damage)
 	if damage <= 0:
 		return
 
 	health = max(health - damage, 0)
+	GameStats.record_received(player_id, stats_hp_before - health)
 
 	_log(
 		"TOOK %d DAMAGE | HP: %d/%d" %
@@ -844,6 +850,7 @@ func die() -> void:
 	_hud_respawn_timer = null
 
 	dead = true
+	GameStats.record_death(player_id)
 	hurt = false
 	hurt_id += 1
 

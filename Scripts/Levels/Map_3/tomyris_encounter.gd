@@ -7,11 +7,12 @@ const HealthbarScene = preload("res://Scenes/UI/Healthbar.tscn")
 const RetryPopup = preload("res://Scenes/UI/StageRetryPopup.tscn")
 const FadeScene = preload("res://Scenes/UI/Fade.tscn")
 const LoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
+const RevealThunder = preload("res://Assets/Audio/VFX/tomyris_reveal_thunder.wav")
 const TransformSheet = preload("res://Assets/VFX/DarkTransformation/dark_transform_8bit.png")
 const CursedEnvironmentScene = preload("res://Scenes/Map_3/CursedEnvironment.tscn")
 const IDS = ["knight", "archer", "mage", "healer"]
 const SPEAKERS = {"Aurelian":"knight", "Vaelis":"archer", "Elarith":"mage", "Sera":"healer"}
-enum State { SETUP, DA1, TRANSFORM, DA2, LOADING, COMBAT, DEFEAT, RETRY, VICTORY, COMPLETE }
+enum State { SETUP, DA1, TRANSFORM, DA2, LOADING, COMBAT, DEFEAT, RETRY, VICTORY, EPILOGUE, COMPLETE }
 var state: State = State.SETUP
 var enc
 var stage
@@ -27,6 +28,32 @@ var active_classes: Dictionary = {}
 var start_points: Dictionary = {}
 var retry_popup
 var _transformed := false
+var _standard_map_restored := false
+var _epilogue_focus_started := false
+var _epilogue_vignette: TextureRect
+const EpilogueFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font.gd")
+const EpilogueVignette = preload("res://Assets/Environments/Map_3/QueenStage/Background/vignette_1152x648.png")
+
+# Cinematic impact only; does not affect player movement or hitboxes.
+const REVEAL_IMPACT_SECONDS: float = 0.30
+const REVEAL_FLASH_ALPHA: float = 0.18
+# Screen-pixel amplitudes, independent of camera zoom.
+const QUAKE_BUILD_SECONDS: float = 0.40
+const QUAKE_BASE_PIXELS: float = 3.0
+const QUAKE_IMPACT_PIXELS: float = 9.0
+const QUAKE_IMPACT_DECAY: float = 0.85
+const QUAKE_RELEASE_SECONDS: float = 0.55
+var _quake_camera: Camera2D
+var _quake_base_offset := Vector2.ZERO
+var _quake_active: bool = false
+var _quake_elapsed: float = 0.0
+var _quake_impact_elapsed: float = -1.0
+var _quake_release_elapsed: float = -1.0
+var _impact_elapsed: float = 0.0
+var _impact_active: bool = false
+var _impact_bolt: Node2D
+var _impact_flash_layer: CanvasLayer
+var _impact_flash: ColorRect
 
 func begin(previous: Node) -> void:
 	enc = previous
@@ -59,6 +86,8 @@ func begin(previous: Node) -> void:
 	state = State.TRANSFORM
 	await _dark_transformation()
 	if not is_inside_tree() or not is_instance_valid(queen):
+		_stop_earthquake()
+		_stop_reveal_impact()
 		return
 	# Queue the whole formation before awaiting movement. All three heroes
 	# start on the same physics tick and turn toward Tomyris together.
@@ -67,6 +96,10 @@ func begin(previous: Node) -> void:
 		goals[id] = _formation_c(id)
 	await _walk_visuals(goals, true)
 	if not is_inside_tree():
+		return
+	# The aftershock lasts for the actual group walk, then eases out.
+	await _settle_earthquake()
+	if not is_inside_tree() or not is_instance_valid(queen):
 		return
 	queen._face(room.global_position.x + 200.0)
 	state = State.DA2
@@ -233,6 +266,12 @@ func _speaker_changed(speaker: String) -> void:
 		var actor = actors.get(SPEAKERS.get(speaker, ""))
 		if is_instance_valid(actor):
 			enc._make_indicator(actor.global_position + Vector2(0, 60))
+	elif state == State.EPILOGUE:
+		var actor = actors.get(SPEAKERS.get(speaker, ""))
+		if is_instance_valid(actor):
+			enc._make_indicator(actor.global_position + Vector2(0, 60))
+		if speaker == "Sera":
+			_focus_epilogue()
 	elif state in [State.DA2, State.VICTORY, State.DEFEAT] and is_instance_valid(queen):
 		enc._make_indicator(queen.global_position)
 
@@ -242,6 +281,7 @@ func _dark_transformation() -> void:
 		push_error("[TOMYRIS] Missing Mage visual.")
 		return
 	var at: Vector2 = mage.global_position
+	_start_earthquake()
 	var effect := AnimatedSprite2D.new()
 	effect.name = "DarkTransformation"
 	effect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -289,7 +329,166 @@ func _reveal(at: Vector2) -> void:
 	cursed.show()
 	_fit_exterior_vignette()
 	_spawn_queen(at)
+	_play_reveal_impact(at)
 	print("[TOMYRIS] Betrayal revealed; Mage permanently removed.")
+
+func _play_reveal_impact(at: Vector2) -> void:
+	# Called once at animation frame 7 (index 6), after DA1 and at the map swap.
+	_stop_reveal_impact()
+	var viewport := get_viewport()
+	if viewport == null:
+		return
+	# Strengthen the existing quake without resetting its phase or baseline.
+	_quake_impact_elapsed = 0.0
+	_impact_elapsed = 0.0
+	_impact_active = true
+
+	# A hard-edged lightning bolt in world space. It has no collision or damage.
+	_impact_bolt = Node2D.new()
+	_impact_bolt.name = "TomyrisRevealLightning"
+	_impact_bolt.z_index = 24
+	add_child(_impact_bolt)
+	_impact_bolt.global_position = at
+	var view := viewport.get_visible_rect()
+	var canvas := viewport.get_canvas_transform()
+	var target_screen := canvas * at
+	var top_world := canvas.affine_inverse() * Vector2(target_screen.x, view.position.y - 24.0)
+	var height := maxf(at.y - top_world.y, 180.0)
+	var points := PackedVector2Array([
+		Vector2(-33, -height), Vector2(11, -height * 0.78),
+		Vector2(-18, -height * 0.61), Vector2(23, -height * 0.43),
+		Vector2(-10, -height * 0.22), Vector2.ZERO
+	])
+	_reveal_bolt_line(points, 13.0, Color(0.30, 0.06, 0.48))
+	_reveal_bolt_line(points, 7.0, Color(0.78, 0.35, 0.98))
+	_reveal_bolt_line(points, 3.0, Color(0.97, 0.88, 1.0))
+	var branch := PackedVector2Array([
+		Vector2(-18, -height * 0.61), Vector2(-57, -height * 0.47),
+		Vector2(-41, -height * 0.37), Vector2(-76, -height * 0.23)
+	])
+	_reveal_bolt_line(branch, 6.0, Color(0.51, 0.13, 0.79))
+	_reveal_bolt_line(branch, 2.5, Color(0.91, 0.66, 1.0))
+
+	# A single soft flash above the world, below GameplayHUD (6) / DialogueUI (9).
+	_impact_flash_layer = CanvasLayer.new()
+	_impact_flash_layer.name = "TomyrisRevealFlash"
+	_impact_flash_layer.layer = 2
+	add_child(_impact_flash_layer)
+	_impact_flash = ColorRect.new()
+	_impact_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_impact_flash.color = Color(0.79, 0.55, 1.0, REVEAL_FLASH_ALPHA)
+	_impact_flash_layer.add_child(_impact_flash)
+	_impact_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var thunder := AudioStreamPlayer.new()
+	thunder.name = "TomyrisRevealThunder"
+	thunder.stream = RevealThunder
+	thunder.volume_db = -8.0
+	add_child(thunder)
+	thunder.finished.connect(thunder.queue_free)
+	thunder.play()
+	_update_reveal_impact(0.0)
+
+func _reveal_bolt_line(points: PackedVector2Array, width: float, tint: Color) -> void:
+	var line := Line2D.new()
+	line.points = points
+	line.width = width
+	line.default_color = tint
+	line.antialiased = false
+	line.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_impact_bolt.add_child(line)
+
+func _start_earthquake() -> void:
+	_stop_earthquake()
+	_quake_camera = get_viewport().get_camera_2d()
+	if not is_instance_valid(_quake_camera):
+		return
+	_quake_base_offset = _quake_camera.offset
+	_quake_elapsed = 0.0
+	_quake_impact_elapsed = -1.0
+	_quake_release_elapsed = -1.0
+	_quake_active = true
+
+func _update_earthquake(delta: float) -> void:
+	if not _quake_active:
+		return
+	if not is_instance_valid(_quake_camera):
+		_stop_earthquake()
+		return
+	_quake_elapsed += delta
+	if _quake_impact_elapsed >= 0.0:
+		_quake_impact_elapsed += delta
+	if _quake_release_elapsed >= 0.0:
+		_quake_release_elapsed += delta
+		if _quake_release_elapsed >= QUAKE_RELEASE_SECONDS:
+			_stop_earthquake()
+			return
+	# Continuous waves, rather than random per-frame offset jumps.
+	var build := smoothstep(0.0, QUAKE_BUILD_SECONDS, _quake_elapsed)
+	var impact := 0.0
+	if _quake_impact_elapsed >= 0.0:
+		var rise := smoothstep(0.0, 0.045, _quake_impact_elapsed)
+		var decay := 1.0 - smoothstep(0.045, QUAKE_IMPACT_DECAY, _quake_impact_elapsed)
+		impact = QUAKE_IMPACT_PIXELS * rise * decay
+	var release := 1.0
+	if _quake_release_elapsed >= 0.0:
+		release = 1.0 - smoothstep(0.0, QUAKE_RELEASE_SECONDS, _quake_release_elapsed)
+	var amplitude := (QUAKE_BASE_PIXELS * build + impact) * release
+	var t := _quake_elapsed
+	var displacement := Vector2(
+		0.66 * sin(TAU * 8.0 * t) + 0.34 * sin(TAU * 13.0 * t + 0.8),
+		0.72 * sin(TAU * 10.0 * t + 0.5) + 0.28 * sin(TAU * 16.0 * t)
+	)
+	var zoom := _quake_camera.zoom
+	displacement /= Vector2(maxf(absf(zoom.x), 0.01), maxf(absf(zoom.y), 0.01))
+	_quake_camera.offset = _quake_base_offset + displacement * amplitude
+	_quake_camera.force_update_scroll()
+
+func _settle_earthquake() -> void:
+	if not _quake_active:
+		return
+	_quake_release_elapsed = 0.0
+	while is_inside_tree() and _quake_active:
+		await get_tree().process_frame
+
+func _stop_earthquake() -> void:
+	if _quake_active and is_instance_valid(_quake_camera):
+		_quake_camera.offset = _quake_base_offset
+		if _quake_camera.is_inside_tree():
+			_quake_camera.force_update_scroll()
+	_quake_active = false
+	_quake_camera = null
+	_quake_release_elapsed = -1.0
+	_quake_impact_elapsed = -1.0
+
+func _update_reveal_impact(delta: float) -> void:
+	if not _impact_active:
+		return
+	_impact_elapsed += delta
+	if _impact_elapsed >= REVEAL_IMPACT_SECONDS:
+		_stop_reveal_impact()
+		return
+	if is_instance_valid(_impact_bolt):
+		_impact_bolt.modulate.a = clampf(1.0 - (_impact_elapsed - 0.07) / 0.23, 0.0, 1.0)
+	if is_instance_valid(_impact_flash):
+		_impact_flash.color.a = REVEAL_FLASH_ALPHA * clampf(1.0 - _impact_elapsed / 0.20, 0.0, 1.0)
+
+func _stop_reveal_impact() -> void:
+	# Lightning/flash cleanup must not stop the ongoing earthquake.
+	_impact_active = false
+	if is_instance_valid(_impact_bolt):
+		_impact_bolt.hide()
+		_impact_bolt.queue_free()
+	_impact_bolt = null
+	if is_instance_valid(_impact_flash_layer):
+		_impact_flash_layer.hide()
+		_impact_flash_layer.queue_free()
+	_impact_flash_layer = null
+	_impact_flash = null
+
+func _exit_tree() -> void:
+	_stop_earthquake()
+	_stop_reveal_impact()
 
 func _spawn_queen(at: Vector2) -> void:
 	queen = QueenScene.instantiate() as Queen
@@ -318,6 +517,7 @@ func _spawn_queen(at: Vector2) -> void:
 		queen.remove_from_group("enemies")
 	queen.collision_shape.set_deferred("disabled",true)
 	queen._face(room.global_position.x + 200.0)
+	queen.curse_release_peak.connect(_restore_standard_map)
 	queen.died.connect(_queen_died)
 	room._encounter._register(queen)
 	room.enemy_spawned.emit(queen)
@@ -354,11 +554,16 @@ func _fit_exterior_vignette() -> void:
 	)
 	background_vignette.global_transform = viewport.get_canvas_transform().affine_inverse() * screen_transform
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if not get_tree().paused:
+		_update_earthquake(delta)
+		_update_reveal_impact(delta)
 	if is_instance_valid(cursed) and cursed.is_visible_in_tree():
 		_fit_exterior_vignette()
 
 func _load_combat(retrying: bool) -> void:
+	_stop_earthquake()
+	_stop_reveal_impact()
 	state = State.LOADING
 	var fade = FadeScene.instantiate()
 	add_child(fade)
@@ -462,6 +667,7 @@ func _physics_process(_delta: float) -> void:
 		if not current.has(id) or current[id].get("dead") != true:
 			return
 	state = State.DEFEAT
+	GameStats.record_wipe()
 	enc._lock_players()
 	_stop_queen()
 	# Preserve actual death locations and poses while cancelling respawn timers.
@@ -546,7 +752,23 @@ func _defeat() -> void:
 func _retry() -> void:
 	if state != State.RETRY:
 		return
+	GameStats.record_retry()
 	await _load_combat(true)
+
+func _restore_standard_map() -> void:
+	# The original environment is still underneath this overlay. Do not
+	# reload Map_3 or touch its completed encounters, walls or player state.
+	if _standard_map_restored or not _transformed:
+		return
+	if not is_instance_valid(queen) or not queen.dead:
+		return
+	if state not in [State.COMBAT, State.VICTORY]:
+		return
+	if not is_instance_valid(cursed):
+		return
+	cursed.hide()
+	_standard_map_restored = true
+	print("[TOMYRIS] Curse lifted; standard Map 3 restored.")
 
 func _queen_died(_enemy) -> void:
 	# The original Queen script intercepts both false death and Last Stand.
@@ -554,10 +776,15 @@ func _queen_died(_enemy) -> void:
 	if state != State.COMBAT or not is_instance_valid(queen) or not queen.dead:
 		return
 	state = State.VICTORY
+	GameStats.record_boss("tomyris")
+	GameStats.stop_clock()
 	enc._lock_players()
 	call_deferred("_victory")
 
 func _victory() -> void:
+	# Fallback if death cinematic or dissolve was disabled in the Inspector.
+	# Normal runs already restored the world at the flash peak.
+	_restore_standard_map()
 	_cleanup_queen(true)
 	if enc.hud != null:
 		await enc.hud.hide_gameplay_hud()
@@ -572,15 +799,171 @@ func _victory() -> void:
 	if not is_inside_tree():
 		return
 	enc._remove_indicator()
-	await enc._restore_camera()
+	# The final dialogue takes place in the restored arena. Keep inputs and
+	# room camera locked throughout; never re-enter the combat state.
+	await _epilogue()
+
+func _epilogue_position(id: String) -> Vector2:
+	var offsets := {
+		"archer": Vector2(-104, -74),
+		"knight": Vector2(104, -74),
+		"healer": Vector2(0, 48)
+	}
+	var offset: Vector2 = offsets[id]
+	return room.get_global_rect().get_center() + offset
+
+func _epilogue() -> void:
+	state = State.EPILOGUE
+	var fade = FadeScene.instantiate()
+	add_child(fade)
+	await fade.fade(1.0, 0.3).finished
+	if not is_inside_tree():
+		return
+	var overlay = LoadingScreen.instantiate()
+	add_child(overlay)
+	await overlay.enter()
+	if not is_inside_tree():
+		return
+	overlay.update_progress(0.2)
+	_restore_standard_map()
+	# Stage three living visual stand-ins even when a reserve class or a
+	# player is dead. These have no input, hitboxes, skills or respawn logic.
+	_new_staging()
+	staging.name = "FinalPartyStaging"
+	actors.clear()
+	var current: Dictionary = enc._active_players()
+	for id in ["archer", "knight", "healer"]:
+		var packed := _scene_for(id)
+		if packed == null:
+			push_error("[TOMYRIS] Missing epilogue scene: " + id)
+			continue
+		var sample := packed.instantiate() as Node2D
+		if sample == null:
+			continue
+		var actor := _clone_visual(sample, _epilogue_position(id))
+		actor.name = id.capitalize()
+		actors[id] = actor
+		sample.free()
+		_epilogue_face(id, id != "archer")
+	# Remove actual bodies before revealing the staged scene, including any
+	# respawning reference. No duplicate actors remain on screen.
+	for player_id in [1, 2]:
+		var player = current.get(player_id)
+		if not is_instance_valid(player):
+			player = switcher.get_character(player_id)
+		if is_instance_valid(player) and player.get_parent() != null:
+			player.hide()
+			switcher._remove_character(player)
+	switcher._characters.clear()
+	enc._clear_player_projectiles()
+	# Retain root-owned victory music until Sera speaks; remove the corpse
+	# and any remaining hostile visuals behind the loading screen.
+	if is_instance_valid(queen):
+		queen.hide()
+	if is_instance_valid(enc.camera):
+		enc.camera.force_update_scroll()
+	overlay.update_progress(0.8)
+	await get_tree().create_timer(0.8, false).timeout
+	if not is_inside_tree():
+		return
+	overlay.update_progress(1.0)
+	await fade.fade(0.0, 0.3).finished
+	await overlay.leave()
+	if not is_inside_tree():
+		return
+	overlay.queue_free()
+	fade.queue_free()
+	await enc._play_dialogue("final_da1")
+	if not is_inside_tree():
+		return
+	enc._remove_indicator()
+	# If the dialogue was skipped before Sera, still play the final beat.
+	_focus_epilogue()
+	_epilogue_face("healer", false)
+	await get_tree().create_timer(1.5, false).timeout
+	if not is_inside_tree():
+		return
+	await _show_ending()
+
+func _epilogue_face(id: String, face_left: bool) -> void:
+	var actor = actors.get(id)
+	if not is_instance_valid(actor):
+		return
+	var sprite := actor.get_node_or_null("IdleVisual") as AnimatedSprite2D
+	if sprite != null:
+		sprite.flip_h = face_left
+		if sprite.sprite_frames.has_animation(&"idle"):
+			sprite.play(&"idle")
+
+func _focus_epilogue() -> void:
+	# Dialogue pages can emit speaker_changed more than once per speaker.
+	if _epilogue_focus_started:
+		return
+	_epilogue_focus_started = true
+	var camera := enc.camera as Camera2D
+	var healer = actors.get("healer")
+	if is_instance_valid(camera) and is_instance_valid(healer):
+		var focus := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		focus.tween_property(camera, "zoom", camera.zoom * 1.16, 2.0)
+		focus.tween_property(camera, "global_position",
+			camera.global_position.lerp(healer.global_position, 0.35), 2.0)
+	# Screen-space vignette below the dialogue lowerbox (layer 9).
+	var layer := CanvasLayer.new()
+	layer.name = "EpilogueVignette"
+	layer.layer = 2
+	add_child(layer)
+	_epilogue_vignette = TextureRect.new()
+	_epilogue_vignette.texture = EpilogueVignette
+	_epilogue_vignette.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_epilogue_vignette.stretch_mode = TextureRect.STRETCH_SCALE
+	_epilogue_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_epilogue_vignette.modulate.a = 0.0
+	layer.add_child(_epilogue_vignette)
+	_epilogue_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	create_tween().tween_property(_epilogue_vignette, "modulate:a", 0.30, 2.0)
+	# Victory music is deliberately root-owned by queen.gd. Match that stream,
+	# rather than fading unrelated audio, settings or the Master bus.
+	if is_instance_valid(queen) and queen.victory_music != null:
+		for child in get_tree().root.get_children():
+			if child is AudioStreamPlayer and child.stream == queen.victory_music and child.playing:
+				var music := child as AudioStreamPlayer
+				var music_fade := create_tween()
+				music_fade.tween_property(music, "volume_db", -60.0, 2.0)
+				music_fade.tween_callback(func():
+					if is_instance_valid(music):
+						music.stop()
+						music.queue_free()
+				)
+
+func _show_ending() -> void:
+	var fade = FadeScene.instantiate()
+	add_child(fade)
+	await fade.fade(1.0, 1.0).finished
 	if not is_inside_tree():
 		return
 	state = State.COMPLETE
 	room._encounter.is_cleared = true
 	room._on_cleared()
-	# Ending intentionally left separate. Keep the cursed arena and restored
-	# player ownership while allowing exploration after the final dialogue.
-	if enc.hud != null:
-		await enc.hud.show_gameplay_hud()
-	if is_inside_tree():
-		enc._unlock_players()
+	GameStats.finish_run()
+	# No ending scene was supplied. A minimal ending card is the terminal
+	# presentation, and the map remains locked behind black.
+	var layer := CanvasLayer.new()
+	layer.name = "EndingCard"
+	layer.layer = 11
+	add_child(layer)
+	var center := CenterContainer.new()
+	layer.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 26)
+	center.add_child(column)
+	var title := Label.new()
+	title.text = "THE END"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var font: Font = EpilogueFont.create_font()
+	title.add_theme_font_override("font", font)
+	title.add_theme_font_size_override("font_size", 40)
+	title.add_theme_color_override("font_color", Color("#e5cda1"))
+	column.add_child(title)
+	column.modulate.a = 0.0
+	await create_tween().tween_property(column, "modulate:a", 1.0, 1.0).finished

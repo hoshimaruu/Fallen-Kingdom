@@ -135,6 +135,7 @@ func _on_player_died(_character) -> void:
 	if final_room.get_alive_enemies().is_empty():
 		return
 	_defeat_pending = true
+	GameStats.record_wipe()
 	var retry_room = final_room
 	retry_room.hold_for_retry()
 	# Latch the defeat synchronously, before either original respawn timer
@@ -174,6 +175,7 @@ func _on_retry_requested() -> void:
 	if not _defeat_pending or _retry_in_progress:
 		return
 	_retry_in_progress = true
+	GameStats.record_retry()
 	_clear_failed_projectiles()
 	var retry_room = final_room
 	await retry_room.prepare_retry()

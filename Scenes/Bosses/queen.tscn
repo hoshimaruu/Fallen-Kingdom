@@ -17,12 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://8srvm7htsxh4" path="res://Assets/Bosses/Queen/Queen_MeteorShower.png" id="16_w45s5"]
 [ext_resource type="Texture2D" uid="uid://u8wuu870aptl" path="res://Assets/Bosses/Queen/Queen_Teleport.png" id="17_qxumd"]
 [ext_resource type="Texture2D" uid="uid://b70oebiyrdoj2" path="res://Assets/Bosses/Queen/Queen_Teleport_Particles.png" id="18_lalq3"]
-[ext_resource type="AudioStream" path="res://Assets/Audio/Queen_Phase_1.mp3" id="queen_phase_1"]
-[ext_resource type="AudioStream" path="res://Assets/Audio/Queen_Phase_2.mp3" id="queen_phase_2"]
-[ext_resource type="AudioStream" path="res://Assets/Audio/Queen_Phase_3.mp3" id="queen_phase_3"]
-[ext_resource type="AudioStream" path="res://Assets/Audio/Queen_Victory_Littleroot_Town.mp3" id="queen_victory"]
-
 [ext_resource type="PackedScene" path="res://Scenes/Enemies/queen_bat.tscn" id="fk_queen_bat"]
+[ext_resource type="AudioStream" uid="uid://beaoyjct3ulq7" path="res://Assets/Audio/Queen_Phase_1.mp3" id="queen_phase_1"]
+[ext_resource type="AudioStream" uid="uid://b1p3pe5aoo7e5" path="res://Assets/Audio/Queen_Phase_2.mp3" id="queen_phase_2"]
+[ext_resource type="AudioStream" uid="uid://rps6ijwnaml8" path="res://Assets/Audio/Queen_Phase_3.mp3" id="queen_phase_3"]
+[ext_resource type="AudioStream" uid="uid://chi1twl4dy8wi" path="res://Assets/Audio/Queen_Victory_Littleroot_Town.mp3" id="queen_victory"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yhce8"]
 atlas = ExtResource("3_1ko1r")
@@ -935,6 +934,7 @@ collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_wgust")
 bat_scene = ExtResource("fk_queen_bat")
+final_stand_duration = 10.0
 boss_music = ExtResource("queen_phase_1")
 phase_two_music = ExtResource("queen_phase_2")
 final_stand_music = ExtResource("queen_phase_3")

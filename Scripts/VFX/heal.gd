@@ -83,6 +83,7 @@ func apply_healing() -> void:
 	else:
 		target.set("health", new_health)
 
+	GameStats.record_heal(GameStats.source_id(self), int(target.get("health")) - old_health)
 	print(
 		"[HEAL EFFECT] ", target.name,
 		" HEALED: ", new_health - old_health,

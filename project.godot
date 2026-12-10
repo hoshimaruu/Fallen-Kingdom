@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+GameStats="*res://Scripts/Systems/Scoring/game_stats.gd"
 Fade="*res://Scenes/UI/Fade.tscn"
 BetterTerrain="*res://addons/better-terrain/BetterTerrain.gd"
 DiscordRPCLoader="*uid://dlmndunqpl673"

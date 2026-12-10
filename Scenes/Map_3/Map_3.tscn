@@ -23,13 +23,15 @@
 [ext_resource type="Texture2D" uid="uid://bvgfkyqokbthq" path="res://Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tiled/Tiled_map.png" id="15_5gefk"]
 [ext_resource type="Texture2D" uid="uid://djjun0ombsnbt" path="res://Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tileset/Tiled_Map.png" id="16_6t3r1"]
 [ext_resource type="PackedScene" uid="uid://c8xh8ccq5nddj" path="res://Scenes/Players/Archer/archer.tscn" id="fk_archer"]
+[ext_resource type="Script" uid="uid://d0js0pop433xn" path="res://Scripts/Levels/Map_3/avarion_boss_room.gd" id="fk_avarion_room"]
 [ext_resource type="Script" uid="uid://05p0xhfkhxh4" path="res://Scripts/Systems/camera_zone.gd" id="fk_camera"]
+[ext_resource type="PackedScene" uid="uid://b163o3ev406q0" path="res://Scenes/Map_3/CursedEnvironment.tscn" id="fk_cursed_environment"]
 [ext_resource type="PackedScene" uid="uid://bkpsu021qa7ys" path="res://Scenes/Players/Healer/healer.tscn" id="fk_healer"]
 [ext_resource type="PackedScene" uid="uid://b2m3k3f73sfa8" path="res://Scenes/Players/Mage/mage.tscn" id="fk_mage"]
 [ext_resource type="Script" uid="uid://chwsqj7jqptsn" path="res://Scripts/Levels/battle_room.gd" id="fk_room"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameplayHUD.tscn" id="fk_skill_keys"]
 [ext_resource type="Script" uid="uid://daj8xe556jm6l" path="res://Scripts/Levels/player_spawn.gd" id="fk_spawn"]
-[ext_resource type="Script" path="res://Scripts/Levels/Map_3/opening_stage.gd" id="fk_stage"]
+[ext_resource type="Script" uid="uid://ciwy1q4h5j1m" path="res://Scripts/Levels/Map_3/opening_stage.gd" id="fk_stage"]
 [ext_resource type="Script" uid="uid://yn22n1mauvcl" path="res://Scripts/VFX/character_switcher.gd" id="fk_switcher"]
 [ext_resource type="Script" uid="uid://u4mmjepqf63q" path="res://Scripts/Levels/encounter_wave.gd" id="fk_wave"]
 [ext_resource type="Texture2D" uid="uid://covqtwvi0kjgk" path="res://Assets/Environments/Map_3/Architecture/advanced_arch_1.png" id="m3a_Architecture_advanced_arch_1"]
@@ -114,9 +116,6 @@
 [ext_resource type="Texture2D" uid="uid://c31rcjb1i6bqo" path="res://Assets/Environments/Map_3/Architecture/throne_ruined_32x48.png" id="m3_throne"]
 [ext_resource type="Texture2D" uid="uid://bb34cnfg5tfx6" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_torn.png" id="m3_torn"]
 [ext_resource type="Texture2D" uid="uid://cn8pnk8nh6a2a" path="res://Assets/Environments/Map_3/Tilesets/royal_carpet_worn.png" id="m3_worn"]
-[ext_resource type="Script" path="res://Scripts/Levels/Map_3/avarion_boss_room.gd" id="fk_avarion_room"]
-
-[ext_resource type="PackedScene" path="res://Scenes/Map_3/CursedEnvironment.tscn" id="fk_cursed_environment"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cam_sky_top"]
 atlas = ExtResource("1_t2470")
@@ -14942,7 +14941,7 @@ debug_color = Color(0.608981, 0.53992033, 7.70092e-07, 0.41960785)
 scale = Vector2(1.5, 1.5)
 shape = SubResource("SegmentShape2D_tywht")
 
-[node name="CursedEnvironment" parent="." instance=ExtResource("fk_cursed_environment")]
+[node name="CursedEnvironment" parent="." unique_id=1490901614 instance=ExtResource("fk_cursed_environment")]
 visible = false
 position = Vector2(2016, 336)
 

@@ -85,11 +85,11 @@ func _on_body_entered(body: Node) -> void:
 
 	hit_ids.append(body_id)
 
-	body.take_damage(damage)
+	GameStats.hit(body, damage, GameStats.source_id(self))
 	print("[SLASH] HIT %s | DAMAGE: %d" % [body.name, damage])
 
 	if burn_enabled:
-		StatusEffects.apply_burn(body, burn_damage, burn_interval, burn_duration)
+		StatusEffects.apply_burn(body, burn_damage, burn_interval, burn_duration, GameStats.source_id(self))
 
 	# Stop at the first enemy only when piercing is off (or the limit is reached).
 	if not pierce or (max_pierce_hits > 0 and hit_ids.size() >= max_pierce_hits):

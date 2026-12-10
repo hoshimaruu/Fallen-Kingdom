@@ -96,7 +96,7 @@ func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
 			hit = true
-			body.take_damage(damage)
+			GameStats.hit(body, damage, GameStats.source_id(self))
 			print("FIREBALL HIT ENEMY: %s | DAMAGE: %d" % [body.name, damage])
 		else:
 			print("ERROR: ENEMY HAS NO take_damage(): ", body.name)

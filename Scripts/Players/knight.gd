@@ -307,6 +307,7 @@ func start_attack(attack_name: String) -> void:
 	if attacking or hurt or dead:
 		return
 
+	GameStats.record_skill(player_id)
 	attack_id += 1
 	var my_id: int = attack_id
 
@@ -400,7 +401,7 @@ func do_melee_damage() -> void:
 			continue
 
 		hit_targets.append(body)
-		body.take_damage(roundi(float(attack1_damage) * _damage_multiplier()))
+		GameStats.hit(body, roundi(float(attack1_damage) * _damage_multiplier()), player_id)
 
 
 func _in_melee_box(enemy) -> bool:
@@ -432,6 +433,7 @@ func fire_slash() -> void:
 		return
 
 	var slash = slash_scene.instantiate()
+	GameStats.tag_source(slash, player_id)
 	var container: Node = get_parent().get_parent()
 
 	if container == null:
@@ -459,6 +461,7 @@ func start_buff() -> void:
 	if attacking or hurt or dead or buffed or buff_cd_left > 0.0:
 		return
 
+	GameStats.record_skill(player_id)
 	attack_id += 1
 	var my_id: int = attack_id
 
@@ -610,10 +613,14 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 	if dead:
 		return
 
+	var stats_raw_damage := maxi(damage, 0)
+	var stats_hp_before := health
 	if buffed:
 		damage = roundi(float(damage) * (1.0 - buff_damage_reduction))
 
+	GameStats.record_block(player_id, mini(stats_raw_damage, stats_hp_before) - mini(maxi(damage, 0), stats_hp_before))
 	health = max(health - damage, 0)
+	GameStats.record_received(player_id, stats_hp_before - health)
 	print("KNIGHT HP: ", health, "/", max_health)
 	_update_healthbar()
 
@@ -659,6 +666,7 @@ func die() -> void:
 	_hud_respawn_timer = null
 
 	dead = true
+	GameStats.record_death(player_id)
 	_death_ticket += 1
 	var death_ticket: int = _death_ticket
 	hurt = false

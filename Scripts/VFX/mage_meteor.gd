@@ -153,8 +153,8 @@ func _land() -> void:
 	blast.animation_finished.connect(blast.queue_free)
 
 	for enemy in _enemies_within(impact_radius):
-		enemy.call("take_damage", damage)
-		StatusEffects.apply_burn(enemy, burn_damage, burn_interval, burn_duration)
+		GameStats.hit(enemy, damage, GameStats.source_id(self))
+		StatusEffects.apply_burn(enemy, burn_damage, burn_interval, burn_duration, GameStats.source_id(self))
 
 	print("[METEOR] landed | DAMAGE: %d | RADIUS: %s" % [damage, impact_radius])
 
@@ -194,4 +194,4 @@ func _enemies_within(radius: float) -> Array:
 
 func _burn_enemies_in(radius: float) -> void:
 	for enemy in _enemies_within(radius):
-		StatusEffects.apply_burn(enemy, burn_damage, burn_interval, burn_duration)
+		StatusEffects.apply_burn(enemy, burn_damage, burn_interval, burn_duration, GameStats.source_id(self))

@@ -651,11 +651,13 @@ func _submit_team_name() -> void:
 	var session_root: Window = get_tree().root
 	var previous_name: String = TEAM_SESSION.get_team_name(session_root)
 	TEAM_SESSION.set_team_name(session_root, cleaned)
+	GameStats.begin_run(cleaned)
 	_play_click_sound()
 	# The existing Fade autoload outlives the main menu and owns scene navigation.
 	var result: int = await fade_node.call("change_scene_with_fade", gameplay_destination_scene)
 	if result != OK and is_inside_tree():
 		TEAM_SESSION.set_team_name(session_root, previous_name)
+		GameStats.cancel_run()
 		_transitioning = false
 		_team_state = TeamPopupState.OPEN
 		_set_team_interaction(true)

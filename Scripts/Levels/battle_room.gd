@@ -271,6 +271,8 @@ func _set_walls(on: bool) -> void:
 
 func _on_cleared() -> void:
 	is_cleared = true
+	if not Engine.is_editor_hint():
+		GameStats.record_room(self)
 
 	_set_walls(false)
 

@@ -199,7 +199,7 @@ func hit_enemy(enemy: Node) -> void:
 	print("================================")
 
 	if enemy.has_method("take_damage"):
-		enemy.take_damage(damage)
+		GameStats.hit(enemy, damage, GameStats.source_id(self))
 
 	if enemy.has_method("apply_freeze"):
 		enemy.apply_freeze(freeze_duration)

@@ -267,7 +267,7 @@ func _apply_attack_damage() -> void:
 		return
 
 	if attack_target.has_method("take_damage"):
-		attack_target.call("take_damage", damage)
+		GameStats.hit(attack_target, damage, GameStats.source_id(self))
 		print("[PALADIN] Hit ", attack_target.name, " for ", damage, " damage.")
 
 

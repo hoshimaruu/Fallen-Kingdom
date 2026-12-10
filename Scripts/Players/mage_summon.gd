@@ -29,6 +29,8 @@ var retarget_timer: float = 0.0
 
 
 func _ready() -> void:
+	if is_instance_valid(summoner):
+		GameStats.tag_source(self, int(summoner.get("player_id")))
 	add_to_group("summons")
 
 	if sprite == null or sprite.sprite_frames == null:
@@ -170,7 +172,7 @@ func _attack(victim) -> void:
 
 	if _valid_target(victim) and victim.has_method("take_damage"):
 		if global_position.distance_to(victim.global_position) <= attack_range * 1.5:
-			victim.take_damage(damage)
+			GameStats.hit(victim, damage, GameStats.source_id(self))
 
 	if has_anim:
 		await sprite.animation_finished

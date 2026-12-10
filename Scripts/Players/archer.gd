@@ -327,6 +327,7 @@ func start_dash() -> void:
 		_log("DASH BLOCKED | COOLDOWN: %.2fs" % cooldowns["dash"])
 		return
 
+	GameStats.record_skill(player_id)
 	dashing = true
 	dash_timer = dash_duration
 	afterimage_timer = 0.0
@@ -418,6 +419,7 @@ func start_attack(animation_name: String) -> void:
 
 	var is_attack1 := animation_name == "attack1"
 
+	GameStats.record_skill(player_id)
 	attack_id += 1
 	var my_id: int = attack_id
 
@@ -501,6 +503,7 @@ func fire_arrow() -> void:
 		return
 
 	var arrow = arrow_scene.instantiate()
+	GameStats.tag_source(arrow, player_id)
 
 	# Add the arrow to the Main scene (falls back to the current scene)
 	var container: Node = get_parent().get_parent()
@@ -574,14 +577,17 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 
 	# Immune for the whole dash (and a little after, see dash_immunity_time)
 	if is_immune():
+		GameStats.record_dodge(player_id, mini(maxi(damage, 0), health))
 		_log("DAMAGE BLOCKED | IMMUNE (%.2fs left)" % immunity_timer)
 		return
 
+	var stats_hp_before := health
 	damage = PartyShield.absorb(self, damage)
 	if damage <= 0:
 		return
 
 	health = max(health - damage, 0)
+	GameStats.record_received(player_id, stats_hp_before - health)
 
 	_log("TOOK %d DAMAGE | HP: %d/%d" % [damage, health, max_health])
 	_update_healthbar()
@@ -634,6 +640,7 @@ func die() -> void:
 	_hud_respawn_timer = null
 
 	dead = true
+	GameStats.record_death(player_id)
 	_death_ticket += 1
 	var death_ticket: int = _death_ticket
 	hurt = false

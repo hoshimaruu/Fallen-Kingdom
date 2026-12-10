@@ -6,7 +6,7 @@ var remaining: float
 var reduction: float
 
 
-static func grant(hero: Node2D, template: AnimatedSprite2D, duration: float, strength: float) -> void:
+static func grant(hero: Node2D, template: AnimatedSprite2D, duration: float, strength: float, stats_owner: int = 0) -> void:
 	var shield = hero.get_node_or_null(SHIELD_PATH)
 	if shield == null:
 		shield = new()
@@ -19,6 +19,7 @@ static func grant(hero: Node2D, template: AnimatedSprite2D, duration: float, str
 		shield.play()
 	shield.remaining = duration
 	shield.reduction = clampf(strength, 0.0, 1.0)
+	GameStats.tag_source(shield, stats_owner)
 
 
 static func active(hero: Node) -> bool:
@@ -29,7 +30,9 @@ static func absorb(hero: Node, damage: int) -> int:
 	var shield = hero.get_node_or_null(SHIELD_PATH)
 	if shield == null:
 		return damage
-	return roundi(damage * (1.0 - shield.reduction))
+	var reduced: int = roundi(damage * (1.0 - shield.reduction))
+	GameStats.record_block(GameStats.source_id(shield), mini(damage, int(hero.get("health"))) - mini(reduced, int(hero.get("health"))))
+	return reduced
 
 
 func _physics_process(delta: float) -> void:

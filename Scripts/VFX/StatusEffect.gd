@@ -28,7 +28,7 @@ static func apply_poison(target, damage: int, interval: float, duration: float) 
 	target.add_child(node)
 
 
-static func apply_burn(target, damage: int, interval: float, duration: float) -> void:
+static func apply_burn(target, damage: int, interval: float, duration: float, stats_owner: int = 0) -> void:
 	if not is_instance_valid(target) or not target.has_method("take_damage"):
 		return
 
@@ -36,10 +36,12 @@ static func apply_burn(target, damage: int, interval: float, duration: float) ->
 
 	if existing != null:
 		existing.refresh(damage, interval, duration)
+		GameStats.tag_source(existing, stats_owner)
 		return
 
 	var node := BurnNode.new()
 	node.name = "StatusBurn"
+	GameStats.tag_source(node, stats_owner)
 	node.damage = damage
 	node.interval = maxf(interval, 0.1)
 	node.time_left = duration
@@ -158,7 +160,7 @@ class BurnNode extends Node2D:
 
 		if _tick >= interval:
 			_tick = 0.0
-			host.call("take_damage", damage)
+			GameStats.hit(host, damage, GameStats.source_id(self))
 
 		if time_left <= 0.0:
 			queue_free()

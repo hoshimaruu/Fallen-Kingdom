@@ -78,6 +78,23 @@
         "lowerbox": "tomyris",
         "text": "Thou hast failed to lay my sorrow to rest… now shall thy souls be bound to this kingdom, where grief knows neither death nor dawn."
       }
+    ],
+    "final_da1": [
+      {
+        "speaker": "Vaelis",
+        "lowerbox": "archer",
+        "text": "May this curse be laid to rest… and sorrow cease its endless reign; let truth take root where grief once dwelled, and hope arise from ash again"
+      },
+      {
+        "speaker": "Aurelian",
+        "lowerbox": "knight",
+        "text": "Upon these ruins, we shall rebuild… not with pride, nor might, but with humble hearts, that peace may reign where darkness once held sway."
+      },
+      {
+        "speaker": "Sera",
+        "lowerbox": "healer",
+        "text": "Let them rebuild upon the ashes…beneath sacred light, the darkest reign shall bloom; for salvation, too, may wear the face of doom."
+      }
     ]
   }
 }

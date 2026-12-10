@@ -202,6 +202,7 @@ func _check_wipe() -> void:
 	# Existing story switcher explicitly refuses switches from dead actors;
 	# alternate owned classes therefore cannot bypass a complete active wipe.
 	state = State.TEAM_WIPE
+	GameStats.record_wipe()
 	for id in [1, 2]:
 		var player = players[id]
 		if player.has_method("hold_respawn_for_stage_retry"):
@@ -708,6 +709,7 @@ func _boss_died(_enemy) -> void:
 	if state != State.COMBAT_ACTIVE:
 		return
 	state = State.VICTORY_DIALOGUE
+	GameStats.record_boss("sanctis")
 	_lock_players()
 	call_deferred("_victory")
 
@@ -823,6 +825,7 @@ func _retry() -> void:
 	if state != State.RETRY_POPUP:
 		return
 	state = State.RETRY_INITIALIZATION
+	GameStats.record_retry()
 	_gate_rearm = false
 	for visual in _defeated_visuals:
 		if is_instance_valid(visual):

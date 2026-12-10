@@ -9,6 +9,9 @@ const Portrait = preload("res://Assets/UI/Healthbar/Portraits/avarion.png")
 const Lowerbox = preload("res://Assets/UI/Dialogue/Lowerboxes/avarion_lowerbox.png")
 const DialogueScene = preload("res://Scenes/UI/DialogueUI.tscn")
 const HealthbarScene = preload("res://Scenes/UI/Healthbar.tscn")
+const QueenHandoffFade = preload("res://Scenes/UI/Fade.tscn")
+const QueenHandoffLoading = preload("res://Scenes/UI/LoadingScreen.tscn")
+const QUEEN_HANDOFF_HOLD_SECONDS: float = 0.8
 const WALK_SPEED := 125.0
 const ARRIVAL_TOLERANCE := 5.0
 const WALK_TIMEOUT := 8.0
@@ -153,6 +156,7 @@ func _check_wipe() -> void:
 	# Existing story switcher explicitly refuses switches from dead actors;
 	# alternate owned classes therefore cannot bypass a complete active wipe.
 	state = State.TEAM_WIPE
+	GameStats.record_wipe()
 	for id in [1, 2]:
 		var player = players[id]
 		if player.has_method("hold_respawn_for_stage_retry"):
@@ -679,6 +683,7 @@ func _boss_died(_enemy) -> void:
 	if boss.phase_two_enabled and not boss.phase_two:
 		return
 	state = State.VICTORY_DIALOGUE
+	GameStats.record_boss("avarion")
 	_lock_players()
 	call_deferred("_victory")
 
@@ -707,13 +712,52 @@ func _victory() -> void:
 		return
 	_remove_indicator()
 	# The King is defeated, but the true final encounter is not cleared.
-	_cleanup_hostiles(false)
-	boss = null
+	# Claim the handoff before yielding; the existing cutscene lock stays active.
 	state = State.QUEEN_ENCOUNTER
+	await _queen_handoff_loading()
+	if not is_inside_tree():
+		return
 	var continuation = TomyrisEncounter.new()
 	continuation.name = "TomyrisEncounter"
 	add_child(continuation)
 	await continuation.begin(self)
+
+
+func _queen_handoff_loading() -> void:
+	# This is an in-place cinematic transition, not a Map 3 reload.
+	# Keep camera, player/switcher locks, HUD, and room state unchanged.
+	var fade = QueenHandoffFade.instantiate()
+	add_child(fade)
+	await fade.fade(1.0, 0.3).finished
+	if not is_inside_tree():
+		return
+	var overlay = QueenHandoffLoading.instantiate()
+	add_child(overlay)
+	await overlay.enter()
+	if not is_inside_tree():
+		return
+	overlay.update_progress(0.2)
+	# Remove the defeated King and any remaining hazards behind the loading UI.
+	_cleanup_hostiles(false)
+	boss = null
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	overlay.update_progress(0.8)
+	# A short presentation hold makes the same-scene transition readable.
+	await get_tree().create_timer(QUEEN_HANDOFF_HOLD_SECONDS, false).timeout
+	if not is_inside_tree():
+		return
+	overlay.update_progress(1.0)
+	await fade.fade(0.0, 0.3).finished
+	if not is_inside_tree():
+		return
+	await overlay.leave()
+	if not is_inside_tree():
+		return
+	overlay.queue_free()
+	fade.queue_free()
+
 
 func _defeat() -> void:
 	if state != State.TEAM_WIPE:
@@ -788,6 +832,7 @@ func _retry() -> void:
 	if state != State.RETRY_POPUP:
 		return
 	state = State.RETRY_INITIALIZATION
+	GameStats.record_retry()
 	for visual in _defeated_visuals:
 		if is_instance_valid(visual):
 			visual.queue_free()
