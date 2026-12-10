@@ -934,13 +934,13 @@ collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_wgust")
 bat_scene = ExtResource("fk_queen_bat")
-final_stand_duration = 10.0
+final_stand_duration = 90.0
 boss_music = ExtResource("queen_phase_1")
 phase_two_music = ExtResource("queen_phase_2")
 final_stand_music = ExtResource("queen_phase_3")
 victory_music = ExtResource("queen_victory")
 freeze_immune = true
-max_health = 700
+max_health = 3860
 stagger_immune = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1620982170]

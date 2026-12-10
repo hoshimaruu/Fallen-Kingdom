@@ -1,6 +1,8 @@
 class_name King
 extends Boss
 
+const PhaseFrame = preload("res://Scripts/Systems/boss_phase_frame.gd")
+
 # BOSS 3: THE KING
 # Extremely slow, but his attacks cover huge areas and hit very hard.
 #
@@ -87,12 +89,15 @@ signal phase_two_started
 # =========================================================
 
 @export_group("Wide Slash")
+## Wide slash release frame (zero-based animation index).
 @export var wide_slash_release_frame: int = 6
-@export var wide_slash_damage: int = 32
+## Wide slash damage in hit points.
+@export var wide_slash_damage: int = 28
 # How far the cone reaches.
 @export var wide_slash_range: float = 150.0
 # Full width of the cone in degrees.
 @export_range(30.0, 360.0) var wide_slash_angle: float = 130.0
+## Wide slash cooldown in seconds.
 @export var wide_slash_cooldown: float = 2.5
 # Where the slash effect appears (facing right, before scaling).
 @export var wide_slash_effect_offset: Vector2 = Vector2(46.0, -14.0)
@@ -103,8 +108,11 @@ signal phase_two_started
 # =========================================================
 
 @export_group("Ground Slam")
+## Ground slam contact frame (zero-based animation index).
 @export var ground_slam_contact_frame: int = 7
+## Ground slam damage in hit points.
 @export var ground_slam_damage: int = 20
+## Ground slam radius in pixels.
 @export var ground_slam_radius: float = 150.0
 # He slams when a player is closer than this.
 @export var ground_slam_trigger_range: float = 230.0
@@ -114,16 +122,23 @@ signal phase_two_started
 # Shared by Ground Slam and God Descent.
 @export var skill_cooldown: float = 20.0
 @export_subgroup("Debris")
+## Debris count per activation.
 @export var debris_count: int = 14
 # Seconds over which the debris keeps falling.
 @export var debris_duration: float = 2.4
+## Debris warning time in seconds.
 @export var debris_warning_time: float = 0.8
+## Debris fall time in seconds.
 @export var debris_fall_time: float = 0.3
+## Debris fall height in pixels.
 @export var debris_fall_height: float = 260.0
+## Debris radius in pixels.
 @export var debris_radius: float = 42.0
+## Debris damage in hit points.
 @export var debris_damage: int = 12
 # Share of debris that lands on or beside a player (the rest lands anywhere).
 @export_range(0.0, 1.0) var debris_aimed_share: float = 0.55
+## Debris aim spread in pixels.
 @export var debris_aim_spread: float = 110.0
 @export_group("")
 
@@ -134,7 +149,9 @@ signal phase_two_started
 @export_group("God Descent")
 # He unlocks it below this share of his health.
 @export_range(0.05, 1.0) var ultimate_health_ratio: float = 0.5
+## God descent launch frame (zero-based animation index).
 @export var god_descent_launch_frame: int = 3
+## God descent land frame (zero-based animation index).
 @export var god_descent_land_frame: int = 8
 # Frame of the animation where he is gone (the empty frames 5 and 6).
 @export var god_descent_airborne_frame: int = 5
@@ -142,16 +159,27 @@ signal phase_two_started
 @export var god_descent_airborne_time: float = 2.2
 # The ring stops following this many seconds before he lands.
 @export var god_descent_lock_time: float = 0.6
+## God descent fall height in pixels.
 @export var god_descent_fall_height: float = 320.0
-@export var god_descent_damage: int = 55
+## God descent damage in hit points.
+@export var god_descent_damage: int = 48
+## God descent radius in pixels.
 @export var god_descent_radius: float = 200.0
 @export var god_descent_stagger: bool = true
+## God descent effect scale relative to the base size or rate.
 @export var god_descent_effect_scale: float = 1.3
 @export_group("Phase Two")
 @export var phase_two_enabled: bool = true
 # His health in phase two. It REPLACES his maximum health (the bar refills,
 # but it is a much shorter bar).
-@export var phase_two_health: int = 420
+@export var phase_two_health: int = 1200
+## Delay in seconds before the first phase-two wide slash.
+@export var phase_two_initial_wide_slash_delay: float = 0.6
+## Delay in seconds before the first phase-two dash.
+@export var phase_two_initial_dash_delay: float = 1.5
+## Delay in seconds before the first phase-two flurry.
+@export var phase_two_initial_flurry_delay: float = 4.0
+## Phase two move speed in pixels per second.
 @export var phase_two_move_speed: float = 175.0
 # Speed of every one of his animations (1.0 = normal).
 @export_range(1.0, 3.0) var phase_two_animation_speed: float = 1.7
@@ -161,6 +189,7 @@ signal phase_two_started
 @export var flash_action_cooldown: float = 0.8
 # Trail he leaves behind while he runs and dashes.
 @export var afterimage_color: Color = Color(0.4, 0.9, 1.0, 0.55)
+## Afterimage interval in seconds.
 @export var afterimage_interval: float = 0.045
 @export_subgroup("Armor Shed Look")
 # His steel turns to light: these replace the greys of his sprite.
@@ -168,43 +197,60 @@ signal phase_two_started
 @export var shed_mid: Color = Color(0.10, 0.45, 0.90)
 @export var shed_light: Color = Color(0.45, 0.95, 1.0)
 @export var shed_bright: Color = Color(0.92, 1.0, 1.0)
+## Armor plate count per activation.
 @export var armor_plate_count: int = 18
 
 @export_subgroup("Flash Slash")
+## Flash slash damage in hit points.
 @export var flash_slash_damage: int = 20
+## Flash slash range in pixels.
 @export var flash_slash_range: float = 125.0
+## Flash slash angle in degrees.
 @export_range(30.0, 360.0) var flash_slash_angle: float = 120.0
 # Slashes in a row (he lunges towards you between them).
 @export_range(1, 4) var flash_slash_combo: int = 2
+## Flash lunge distance in pixels.
 @export var flash_lunge_distance: float = 70.0
+## Flash slash cooldown in seconds.
 @export var flash_slash_cooldown: float = 1.6
 
 @export_subgroup("Dash Strike")
+## Dash damage in hit points.
 @export var dash_damage: int = 26
+## Dash length in pixels.
 @export var dash_length: float = 360.0
+## Dash width in pixels.
 @export var dash_width: float = 46.0
 # Seconds the line shows on the floor before he moves. The warning to dodge.
 @export var dash_telegraph_time: float = 0.55
+## Dash time in seconds.
 @export var dash_time: float = 0.14
 # How far ahead of a moving player he aims (seconds of their movement).
 @export var dash_lead_time: float = 0.18
 # He only dashes when a player is at least this far away.
 @export var dash_min_distance: float = 150.0
+## Dash cooldown in seconds.
 @export var dash_cooldown: float = 3.2
 @export var dash_color: Color = Color(0.4, 0.9, 1.0, 1.0)
 
 @export_subgroup("Blink Flurry")
+## Flurry count per activation.
 @export_range(2, 8) var flurry_count: int = 4
 # Radius of every strike (the ring on the floor).
 @export var flurry_radius: float = 62.0
+## Flurry damage in hit points.
 @export var flurry_damage: int = 20
 # Seconds the first ring shows before it hits; each next one is quicker.
 @export var flurry_first_tell: float = 0.6
+## Factor applied to the windup between successive flurry hits.
 @export var flurry_tell_decay: float = 0.08
+## Flurry min tell in seconds.
 @export var flurry_min_tell: float = 0.32
+## Flurry cooldown in seconds.
 @export var flurry_cooldown: float = 9.0
 # After the flurry he is out of breath: extra damage taken for this long.
 @export var winded_time: float = 2.4
+## Winded damage multiplier. A value of 1 uses the base value.
 @export var winded_damage_multiplier: float = 1.5
 @export var winded_color: Color = Color(1.0, 0.85, 0.3, 1.0)
 
@@ -215,7 +261,7 @@ signal phase_two_started
 # Speed of the slow motion when he falls (0.2 = five times slower).
 @export_range(0.05, 1.0) var slow_motion_speed: float = 0.2
 # The camera zooms in by this much (1.6 = 60% closer).
-@export var cinematic_zoom_factor: float = 1.6
+@export var cinematic_zoom_factor: float = 1.82
 @export var caption_lines: Array[String] = ["Steel was never what made him a king.", "So the King sets down the weight."]
 @export var title_text: String = "THE KING UNBOUND"
 @export var title_color: Color = Color(0.5, 0.95, 1.0, 1.0)
@@ -228,9 +274,12 @@ signal phase_two_started
 @export var music_phase_two_start: float = 105.0
 # Where phase two jumps back to its start, in seconds. 0 = the end of the song.
 @export var music_phase_two_loop_end: float = 0.0
+## Music volume db in decibels.
 @export_range(-40.0, 6.0) var music_volume_db: float = -6.0
 @export var music_bus: StringName = &"Master"
+## Music fade in in seconds.
 @export var music_fade_in: float = 1.5
+## Music fade out in seconds.
 @export var music_fade_out: float = 2.5
 # Every loop point crossfades over this many seconds, so there is no click or gap.
 @export var music_loop_crossfade: float = 1.0
@@ -591,6 +640,8 @@ func _cd(seconds: float) -> float:
 
 
 func _on_enrage() -> void:
+	if cinematic_enabled and not cinematic_active:
+		PhaseFrame.accent_move(self, global_position, enrage_aura_color)
 	wide_slash_cd_left *= enrage_cooldown_multiplier
 	skill_cd_left *= enrage_cooldown_multiplier
 
@@ -730,6 +781,7 @@ func _do_wide_slash(target) -> void:
 	if _aborted(id):
 		return
 
+	Sfx.play(Sfx.BLADE_WAVE)
 	_slash_cone()
 
 	await _wait_anim_end(has_anim)
@@ -795,6 +847,7 @@ func _do_ground_slam(target) -> void:
 		return
 
 	_slam_ground()
+	Sfx.play(Sfx.IMPACT)
 	ground_slammed.emit()
 
 	await _wait_anim_end(has_anim)
@@ -885,6 +938,7 @@ func _launch_debris(world_pos: Vector2) -> void:
 
 # Called by a piece of debris when it lands.
 func _debris_landed(world_pos: Vector2) -> void:
+	Sfx.play(Sfx.ROCKFALL, 1.2, -17.0)
 	_fx(debris_impact_animation, world_pos)
 	_hit_circle(world_pos, debris_radius, debris_damage)
 
@@ -901,6 +955,7 @@ func _do_god_descent(target) -> void:
 	_last_skill_was_descent = true
 
 	_log("GOD DESCENT")
+	Sfx.play(Sfx.WAR_CRY, 0.65)
 	god_descent_started.emit()
 
 	# 1) Crouch and launch.
@@ -1016,6 +1071,7 @@ func _land_hit() -> void:
 
 	_hit_circle(feet, god_descent_radius, god_descent_damage, god_descent_stagger)
 
+	Sfx.play(Sfx.IMPACT, 0.8)
 	god_descent_landed.emit()
 
 
@@ -1164,6 +1220,7 @@ func _do_flash_slash(target) -> void:
 		if _aborted(id):
 			return
 
+		Sfx.play(Sfx.SLASH, 1.3)
 		_slash_cone(flash_slash_range, flash_slash_angle, flash_slash_damage)
 
 		await _wait_anim_end(has_anim)
@@ -1191,6 +1248,7 @@ func _lunge(target, id: int) -> void:
 
 	var to: Vector2 = _clamp_to_arena(_clip_to_walls(from, from + from.direction_to(target.global_position) * travel))
 	var elapsed: float = 0.0
+	Sfx.play(Sfx.DASH)
 	var duration: float = 0.08
 
 	_ghost(afterimage_color, 0.3)
@@ -1352,6 +1410,7 @@ func _do_blink_flurry(target) -> void:
 		if from_direction == Vector2.ZERO:
 			from_direction = Vector2.LEFT
 
+		Sfx.play(Sfx.BLINK)
 		global_position = _clamp_to_arena(spot + from_direction * flurry_radius * 0.55, 20.0)
 		last_position = global_position
 		_face(spot.x)
@@ -1397,6 +1456,7 @@ func _become_winded(seconds: float) -> void:
 
 
 func _spawn_bolt(world_pos: Vector2) -> void:
+	Sfx.play(Sfx.BOLT)
 	var bolt := Bolt.new()
 	bolt.color = afterimage_color
 	get_parent().add_child(bolt)
@@ -1448,6 +1508,7 @@ func _begin_false_death() -> void:
 	if cinematic_active:
 		return
 
+	PhaseFrame.finish_accent(self)
 	cinematic_active = true
 
 	# Cancels everything he was doing.
@@ -1490,7 +1551,7 @@ func _clear_hazards() -> void:
 func _play_cinematic() -> void:
 	var cine := BossCinematic.new()
 	cine.title_color = title_color
-	get_tree().root.add_child(cine)
+	add_child(cine)
 
 	var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
 	var old_process_mode: Node.ProcessMode = process_mode
@@ -1536,8 +1597,8 @@ func _play_cinematic() -> void:
 	await cine.wait(0.45)
 
 	# 5) ...and the armor bursts off him.
-	cine.flash(0.95, 0.08, 0.65, Color(0.85, 0.97, 1.0))
-	cine.shake(8.0, 1.0)
+	cine.flash(0.42, 0.16, 0.65, Color(0.85, 0.97, 1.0))
+	cine.shake(4.5, 0.65)
 	_music_phase_two()
 	_shed_armor(true)
 
@@ -1667,7 +1728,7 @@ func _enter_phase_two(id: int) -> void:
 	cinematic_active = false
 
 	# His health is REPLACED by the smaller phase-two amount.
-	max_health = phase_two_health
+	max_health = roundi(float(phase_two_health) * boss_party_multiplier)
 	health = max_health
 
 	move_speed = phase_two_move_speed
@@ -1690,9 +1751,9 @@ func _enter_phase_two(id: int) -> void:
 	base_modulate = Color.WHITE
 	_refresh_color()
 
-	wide_slash_cd_left = 0.6
-	dash_cd_left = 1.5
-	flurry_cd_left = 4.0
+	wide_slash_cd_left = phase_two_initial_wide_slash_delay
+	dash_cd_left = phase_two_initial_dash_delay
+	flurry_cd_left = phase_two_initial_flurry_delay
 	skill_cd_left = 0.0
 
 	if not is_instance_valid(_indicator):
@@ -1707,6 +1768,7 @@ func _enter_phase_two(id: int) -> void:
 	_music_phase_two()
 
 	_log("PHASE TWO | HP: %d/%d | SPEED: %.0f" % [health, max_health, move_speed])
+	Sfx.play(Sfx.WARNING, 0.8)
 	phase_two_started.emit()
 
 
@@ -1714,8 +1776,17 @@ func _enter_phase_two(id: int) -> void:
 # MUSIC
 # =========================================================
 
-func _start_music() -> void:
+func _start_music(intro: BossMusicPlayer = null) -> void:
+	if _music_started:
+		return
 	_music_started = true
+	if is_instance_valid(intro) and intro.stream == boss_music:
+		intro.continue_into_combat(music_bus, music_volume_db, music_loop_crossfade, music_phase_two_start, music_loop_phase_one)
+		intro.phase_two_end = music_phase_two_loop_end
+		_music = intro
+		return
+	if is_instance_valid(intro):
+		intro.stop(0.2)
 
 	if boss_music == null:
 		return

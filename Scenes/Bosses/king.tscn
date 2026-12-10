@@ -1641,7 +1641,7 @@ collision_mask = 21
 script = ExtResource("1_4g5y2")
 boss_music = ExtResource("99_ktheme")
 freeze_immune = true
-max_health = 900
+max_health = 3820
 move_speed = 32.0
 stagger_immune = true
 

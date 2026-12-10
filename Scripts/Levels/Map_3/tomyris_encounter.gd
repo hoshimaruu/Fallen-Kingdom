@@ -8,6 +8,7 @@ const RetryPopup = preload("res://Scenes/UI/StageRetryPopup.tscn")
 const FadeScene = preload("res://Scenes/UI/Fade.tscn")
 const LoadingScreen = preload("res://Scenes/UI/LoadingScreen.tscn")
 const RevealThunder = preload("res://Assets/Audio/VFX/tomyris_reveal_thunder.wav")
+const PhaseFrame = preload("res://Scripts/Systems/boss_phase_frame.gd")
 const TransformSheet = preload("res://Assets/VFX/DarkTransformation/dark_transform_8bit.png")
 const CursedEnvironmentScene = preload("res://Scenes/Map_3/CursedEnvironment.tscn")
 const IDS = ["knight", "archer", "mage", "healer"]
@@ -27,6 +28,7 @@ var actors: Dictionary = {}
 var active_classes: Dictionary = {}
 var start_points: Dictionary = {}
 var retry_popup
+var _intro_music: BossMusicPlayer
 var _transformed := false
 var _standard_map_restored := false
 var _epilogue_focus_started := false
@@ -63,6 +65,7 @@ func begin(previous: Node) -> void:
 	if not is_instance_valid(switcher):
 		push_error("[TOMYRIS] Missing CharacterSwitcher")
 		return
+	_intro_music = BossMusicPlayer.start_intro(self, preload("res://Assets/Audio/Queen_Phase_1.mp3"))
 	hostiles = Node2D.new()
 	hostiles.name = "TomyrisCombatActors"
 	hostiles.y_sort_enabled = true
@@ -304,6 +307,7 @@ func _dark_transformation() -> void:
 		if effect.frame >= 6 and not _transformed:
 			_reveal(at)
 	)
+	PhaseFrame.accent_move(effect, at + Vector2(0, -32), Color(0.51, 0.24, 0.68), 1.18)
 	effect.play(&"transform")
 	await effect.animation_finished
 	if is_instance_valid(effect):
@@ -315,6 +319,7 @@ func _reveal(at: Vector2) -> void:
 	if _transformed:
 		return
 	_transformed = true
+	Sfx.play(Sfx.MAGIC, 0.55)
 	var mage = actors.get("mage")
 	if is_instance_valid(mage):
 		mage.hide()
@@ -511,6 +516,8 @@ func _spawn_queen(at: Vector2) -> void:
 	queen.add_child(bar)
 	queen.position = hostiles.to_local(at)
 	hostiles.add_child(queen)
+	queen._start_music(_intro_music)
+	_intro_music = null
 	queen.set_physics_process(false)
 	queen.cinematic_active = true
 	if queen.is_in_group("enemies"):

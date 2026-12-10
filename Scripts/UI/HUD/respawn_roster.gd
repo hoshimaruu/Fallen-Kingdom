@@ -21,6 +21,7 @@ const HEADS := [
 @export_range(8, 32, 8) var countdown_font_size: int = 16
 @export var cooldown_ring_color: Color = Color.WHITE
 @export_range(0.0, 1.0, 0.05) var portrait_dim_intensity: float = 0.85
+## Ready animation duration in seconds.
 @export_range(0.0, 1.0, 0.05) var ready_animation_duration: float = 0.2
 @onready var row: HBoxContainer = $Center/PortraitContainer
 var _slots: Array[Slot] = []

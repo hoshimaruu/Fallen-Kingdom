@@ -1,10 +1,14 @@
 extends Area2D
 
-@export var damage: int = 10
+## Damage in hit points.
+@export var damage: int = 12
+## Radius in pixels.
 @export var radius: float = 90.0
 
 @export var effect_animation: StringName = &"default"
+## Active start frame (zero-based animation index).
 @export var active_start_frame: int = 2
+## Active end frame (zero-based animation index).
 @export var active_end_frame: int = 5
 
 # When true, enemies that have a stagger() method are interrupted and play their hurt animation.
@@ -132,6 +136,7 @@ func _try_hit(body: Node) -> void:
 
 	# Each enemy is hit once per AoE
 	hit_targets.append(body)
+	Sfx.play(Sfx.HOLY_STRIKE)
 	GameStats.hit(body, damage, GameStats.source_id(self))
 
 	# Interrupt the enemy and play its hurt animation (skipped if the damage killed it)

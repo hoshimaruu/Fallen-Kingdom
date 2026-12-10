@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dm8ffpwqushy"]
 
-[ext_resource type="Script" uid="uid://eqb45orjvgt8" path="res://Scripts/Bosses/general.gd" id="1_h11jq"]
+[ext_resource type="Script" uid="uid://c61qd7e5ow11q" path="res://Scripts/Bosses/general.gd" id="1_h11jq"]
 [ext_resource type="Texture2D" uid="uid://ch76ig1liiq5f" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Attack01.png" id="2_h11jq"]
 [ext_resource type="Texture2D" uid="uid://cipg4qo85sns0" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Attack02.png" id="3_f0t7d"]
 [ext_resource type="Texture2D" uid="uid://cbacbv867hkwe" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Attack03.png" id="4_ve7be"]
 [ext_resource type="Texture2D" uid="uid://btdlfhpxopg87" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Hurt.png" id="5_mykos"]
 [ext_resource type="Texture2D" uid="uid://m8n5reu8jwkl" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Idle.png" id="6_8uoyk"]
 [ext_resource type="Texture2D" uid="uid://cy3ua2a2j83m" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Armored Orc/Armored Orc/Armored Orc_Walk.png" id="7_cbyn0"]
+[ext_resource type="AudioStream" uid="uid://qb4bh7e0ql58" path="res://Assets/Audio/General_Theme.mp3" id="99_gtheme"]
 [ext_resource type="PackedScene" uid="uid://diwkf2knayiu1" path="res://Scenes/UI/Healthbar.tscn" id="fk_overhead_hp"]
-[ext_resource type="AudioStream" path="res://Assets/Audio/General_Theme.mp3" id="99_gtheme"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xuhto"]
 atlas = ExtResource("2_h11jq")
@@ -345,13 +345,12 @@ scale = Vector2(4, 4)
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_h11jq")
-boss_music = ExtResource("99_gtheme")
 freeze_immune = true
 dash_cooldown = 10.0
 dash_damage = 10
 shield_radius = 30.0
 ultimate_dashes = 3
-max_health = 500
+boss_music = ExtResource("99_gtheme")
 move_speed = 60.0
 attack_damage = 12
 stagger_immune = true

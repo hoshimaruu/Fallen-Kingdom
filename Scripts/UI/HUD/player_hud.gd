@@ -7,7 +7,7 @@ const PANEL4 = preload("res://Assets/UI/GameplayHUD/Frames/player_panel_4_slots.
 const BLUE = preload("res://Assets/UI/GameplayHUD/Frames/p1_badge_blank.png")
 const RED = preload("res://Assets/UI/GameplayHUD/Frames/p2_badge_blank.png")
 const PROFILES = {
-	"knight": ["Aurelian", preload("res://Assets/UI/GameplayHUD/Profiles/aurelian.png"), [preload("res://Assets/UI/GameplayHUD/Skills/Uniform/knight_normal.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/knight_slash.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/knight_block.png")], ["Sword", "Slash", "Party Shield"]],
+	"knight": ["Aurelian", preload("res://Assets/UI/GameplayHUD/Profiles/aurelian.png"), [preload("res://Assets/UI/GameplayHUD/Skills/Uniform/knight_normal.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/knight_slash.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/knight_block.png")], ["Sword", "Slash", "War Cry"]],
 	"archer": ["Vaelis", preload("res://Assets/UI/GameplayHUD/Profiles/vaelis.png"), [preload("res://Assets/UI/GameplayHUD/Skills/Uniform/archer_normal.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/archer_heavy.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/archer_dash.png")], ["Arrow", "Heavy Shot", "Dash"]],
 	"mage": ["Elarith", preload("res://Assets/UI/GameplayHUD/Profiles/elarith.png"), [preload("res://Assets/UI/GameplayHUD/Skills/Uniform/mage_fireball.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/mage_ice_crystal.png"), null], ["Fireball", "Ice", "Familiar Summon"]],
 	"healer": ["Sera", preload("res://Assets/UI/GameplayHUD/Profiles/sera.png"), [preload("res://Assets/UI/GameplayHUD/Skills/Uniform/healer_staff_bonk.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/healer_heal.png"), preload("res://Assets/UI/GameplayHUD/Skills/Uniform/healer_paladin_summon.png")], ["Area Attack", "Heal", "Paladin Summon"]]
@@ -83,10 +83,10 @@ func _cooldown(player: Node, class_id: String, slot: int) -> Vector2:
 	var ability: String = "attack%d" % slot
 	match class_id:
 		"knight":
+			if slot == 2:
+				return Vector2(player.slash_cd_left, player.slash_cooldown)
 			if slot == 3:
-				var shield := player.get_node_or_null("PartyShield")
-				if shield != null:
-					return Vector2(shield.remaining, player.party_shield_duration)
+				return Vector2(player.buff_cd_left, player.buff_cooldown)
 		"archer":
 			if slot == 3:
 				ability = "dash"
@@ -96,6 +96,8 @@ func _cooldown(player: Node, class_id: String, slot: int) -> Vector2:
 			var mage_values: Dictionary = player.get("attack_cooldowns")
 			return Vector2(float(mage_values.get(ability, 0.0)), float(player.get(ability + "_cooldown")))
 		"healer":
+			if slot == 2:
+				return Vector2(player.heal_cd_left, player.heal_cooldown)
 			if slot == 3:
 				return Vector2(float(player.get("paladin_cooldown_remaining")), float(player.get("paladin_cooldown")))
 	return Vector2.ZERO

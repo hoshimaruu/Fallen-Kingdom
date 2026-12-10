@@ -1,6 +1,8 @@
 class_name Queen
 extends Boss
 
+const PhaseFrame = preload("res://Scripts/Systems/boss_phase_frame.gd")
+
 # BOSS 4: THE QUEEN
 # She never walks. She stands, casts, and teleports away from danger.
 #
@@ -91,18 +93,27 @@ signal curse_release_peak
 # =========================================================
 
 @export_group("Fireball")
+## Fireball hit frame (zero-based animation index).
 @export var fireball_hit_frame: int = 5
-@export var fireball_damage: int = 16
+## Fireball damage in hit points.
+@export var fireball_damage: int = 20
+## Fireball speed in pixels per second.
 @export var fireball_speed: float = 230.0
+## Fireball hit radius in pixels.
 @export var fireball_hit_radius: float = 14.0
+## Fireball max range in pixels.
 @export var fireball_max_range: float = 650.0
 # Where the fireball leaves the staff (facing right, before scaling).
 @export var fireball_muzzle: Vector2 = Vector2(16.0, -26.0)
+## Fireball cooldown in seconds.
 @export var fireball_cooldown: float = 3.5
 # She only casts when a player is closer than this.
 @export var cast_range: float = 500.0
+## Fireball burn damage in hit points.
 @export var fireball_burn_damage: int = 3
+## Fireball burn interval in seconds.
 @export var fireball_burn_interval: float = 0.5
+## Fireball burn duration in seconds.
 @export var fireball_burn_duration: float = 3.0
 
 # =========================================================
@@ -110,12 +121,15 @@ signal curse_release_peak
 # =========================================================
 
 @export_group("How Cold")
+## How cold hit frame (zero-based animation index).
 @export var how_cold_hit_frame: int = 5
+## How cold damage in hit points.
 @export var how_cold_damage: int = 6
 # Seconds the players cannot move.
 @export var freeze_duration: float = 1.5
 # After the freeze they move at this share of their speed (0.5 = half).
 @export_range(0.1, 1.0) var slow_multiplier: float = 0.5
+## Slow duration in seconds.
 @export var slow_duration: float = 4.0
 # Players farther away than this are not frozen.
 @export var how_cold_range: float = 800.0
@@ -123,8 +137,11 @@ signal curse_release_peak
 @export var frost_wave_scale: float = 3.0
 @export var freeze_ring_color: Color = Color(0.45, 0.8, 1.0, 0.95)
 @export var bat_scene: PackedScene
+## Bats per cast per activation.
 @export var bats_per_cast: int = 2
+## Maximum live bats from one Queen.
 @export var max_bats: int = 2
+## Bat spawn distance in pixels.
 @export var bat_spawn_distance: float = 60.0
 @export var bats_die_with_queen: bool = true
 # Shared by How Cold... and Meteor Shower.
@@ -137,26 +154,41 @@ signal curse_release_peak
 @export_group("Meteor Shower")
 # She unlocks it below this share of her health.
 @export_range(0.05, 1.0) var ultimate_health_ratio: float = 0.5
+## Meteor start frame (zero-based animation index).
 @export var meteor_start_frame: int = 5
+## Meteor count per activation.
 @export var meteor_count: int = 9
+## Meteor interval in seconds.
 @export var meteor_interval: float = 0.35
 # Red warning circle on the ground before each meteor, so players can dodge.
 @export var meteor_warning_time: float = 1.0
+## Meteor fall time in seconds.
 @export var meteor_fall_time: float = 0.45
 # Where each meteor comes from, relative to where it lands.
 @export var meteor_fall_offset: Vector2 = Vector2(-200.0, -200.0)
+## Meteor radius in pixels.
 @export var meteor_radius: float = 70.0
+## Meteor damage in hit points.
 @export var meteor_damage: int = 28
+## Meteor burn damage in hit points.
 @export var meteor_burn_damage: int = 4
+## Meteor burn interval in seconds.
 @export var meteor_burn_interval: float = 0.5
+## Meteor burn duration in seconds.
 @export var meteor_burn_duration: float = 3.0
 # Share of meteors that land on or beside a player (the rest land at random).
 @export_range(0.0, 1.0) var meteor_aimed_share: float = 0.7
+## Meteor aim spread in pixels.
 @export var meteor_aim_spread: float = 90.0
+## Burning ground duration in seconds.
 @export var burning_ground_duration: float = 5.0
+## Burning ground radius in pixels.
 @export var burning_ground_radius: float = 55.0
+## Burning ground tick in seconds.
 @export var burning_ground_tick: float = 0.5
+## Burning ground damage in hit points.
 @export var burning_ground_damage: int = 3
+## Burning ground burn duration in seconds.
 @export var burning_ground_burn_duration: float = 2.0
 
 # =========================================================
@@ -183,6 +215,7 @@ func _do_flame_burst(target) -> void:
 	if _aborted(id):
 		return
 
+	Sfx.play(Sfx.FIRE_BURST)
 	var blast: AnimatedSprite2D = _spawn_effect(fireball_impact_animation, global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale)
 
 	if blast != null:
@@ -407,8 +440,16 @@ func _float_text(text: String, color: Color, start_y: float = -92.0) -> void:
 # MUSIC
 # =========================================================
 
-func _start_music() -> void:
+func _start_music(intro: BossMusicPlayer = null) -> void:
+	if _music_started:
+		return
 	_music_started = true
+	if is_instance_valid(intro) and intro.stream == boss_music:
+		intro.continue_into_combat(music_bus, music_volume_db, music_loop_crossfade, 0.0, music_loop_phase_one)
+		_music = intro
+		return
+	if is_instance_valid(intro):
+		intro.stop(0.2)
 
 	if boss_music == null:
 		return
@@ -459,6 +500,7 @@ func _begin_false_death() -> void:
 	if cinematic_active:
 		return
 
+	PhaseFrame.finish_accent(self)
 	cinematic_active = true
 
 	# Cancels everything she was doing.
@@ -522,6 +564,7 @@ func _begin_final_stand() -> void:
 	if cinematic_active or final_stand:
 		return
 
+	PhaseFrame.finish_accent(self)
 	cinematic_active = true
 	_final_token += 1
 
@@ -582,6 +625,7 @@ func _start_last_stand(id: int) -> void:
 	_announce_final_move("SURVIVE!")
 
 	_log("FINAL BATTLE | SURVIVE FOR %.0f SECONDS" % final_stand_duration)
+	Sfx.play(Sfx.WARNING, 0.7)
 	final_stand_started.emit()
 
 
@@ -611,10 +655,10 @@ func _remove_final_aura() -> void:
 # ---------------------------------------------------------
 
 func _play_last_stand_cinematic() -> void:
-	var cam: Camera2D = get_viewport().get_camera_2d()
 	var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
 	var ui: Dictionary = _build_cinematic_ui()
 	var layer: CanvasLayer = ui["layer"]
+	var cam := PhaseFrame.make_shot(layer)
 	var old_cam_pos: Vector2 = cam.global_position if cam != null else Vector2.ZERO
 	var old_cam_zoom: Vector2 = cam.zoom if cam != null else Vector2.ONE
 	var old_process_mode: Node.ProcessMode = process_mode
@@ -645,8 +689,7 @@ func _play_last_stand_cinematic() -> void:
 		get_tree().paused = true
 
 	var bars: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	bars.tween_property(ui["top"], "position:y", 0.0, 0.7)
-	bars.tween_property(ui["bottom"], "position:y", ui["bottom_y"], 0.7)
+	bars.tween_property(ui["frame"], "modulate:a", 1.0, 0.7)
 
 	if cam != null:
 		bars.tween_property(cam, "global_position", focus, 1.1)
@@ -721,7 +764,7 @@ func _play_last_stand_cinematic() -> void:
 	var flash: ColorRect = ui["flash"]
 	flash.color = Color(1.0, 0.8, 0.65, 0.0)
 	var flash_tween: Tween = layer.create_tween()
-	flash_tween.tween_property(flash, "color:a", 0.95, 0.12)
+	flash_tween.tween_property(flash, "color:a", 0.46, 0.16)
 	flash_tween.tween_property(flash, "color:a", 0.0, 0.7)
 
 	if lines.size() > 3:
@@ -754,8 +797,7 @@ func _play_last_stand_cinematic() -> void:
 
 	# 7) Back to the fight.
 	var outro: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	outro.tween_property(ui["top"], "position:y", -ui["bar_height"], 0.6)
-	outro.tween_property(ui["bottom"], "position:y", ui["screen_height"], 0.6)
+	outro.tween_property(ui["frame"], "modulate:a", 0.0, 0.6)
 
 	if cam != null:
 		outro.tween_property(cam, "global_position", old_cam_pos, 0.7)
@@ -1185,7 +1227,7 @@ func _final_spiral(token: int, arms: int, seconds: float, shout: String) -> void
 
 		for arm in arms:
 			var direction: Vector2 = Vector2.from_angle(angle + TAU * float(arm) / float(arms))
-			_launch_fireball(origin + direction * 100.0, 0.0, spiral_speed, final_stand_spiral_damage)
+			_launch_fireball(origin + direction * 100.0, 0.0, spiral_speed, final_stand_spiral_damage * final_stand_damage_scale)
 
 		angle += turn
 
@@ -1227,6 +1269,7 @@ func _final_fire_nova(token: int, rings: int, shout: String) -> void:
 		# The nearest player is never standing in the lane: they have to move.
 		var first: float = base + side * deg_to_rad(55.0) + deg_to_rad(90.0) * float(ring)
 
+		Sfx.play(Sfx.NOVA)
 		var nova := FireNova.new()
 		nova.queen = self
 		nova.gap_angles = [first, first + PI]
@@ -1331,6 +1374,7 @@ func _final_frost_wail(token: int) -> void:
 	if _aborted(id) or not _final_alive(token):
 		return
 
+	Sfx.play(Sfx.FROST_WAIL)
 	var wave: AnimatedSprite2D = _spawn_effect(frost_wave_animation, global_position + Vector2(0.0, -12.0) * animated_sprite.global_scale)
 
 	if wave != null:
@@ -1567,10 +1611,10 @@ func _clear_hazards() -> void:
 
 
 func _play_cinematic(lines: Array[String] = [], cinematic_title: String = "") -> void:
-	var cam: Camera2D = get_viewport().get_camera_2d()
 	var focus: Vector2 = global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale
 	var ui: Dictionary = _build_cinematic_ui()
 	var layer: CanvasLayer = ui["layer"]
+	var cam := PhaseFrame.make_shot(layer)
 	var old_cam_pos: Vector2 = cam.global_position if cam != null else Vector2.ZERO
 	var old_cam_zoom: Vector2 = cam.zoom if cam != null else Vector2.ONE
 	var old_process_mode: Node.ProcessMode = process_mode
@@ -1600,8 +1644,7 @@ func _play_cinematic(lines: Array[String] = [], cinematic_title: String = "") ->
 		get_tree().paused = true
 
 	var bars: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	bars.tween_property(ui["top"], "position:y", 0.0, 0.7)
-	bars.tween_property(ui["bottom"], "position:y", ui["bottom_y"], 0.7)
+	bars.tween_property(ui["frame"], "modulate:a", 1.0, 0.7)
 
 	if cam != null:
 		bars.tween_property(cam, "global_position", focus, 1.1)
@@ -1628,7 +1671,7 @@ func _play_cinematic(lines: Array[String] = [], cinematic_title: String = "") ->
 		rise_fx.global_scale *= 2.2
 
 	var flash_tween: Tween = layer.create_tween()
-	flash_tween.tween_property(ui["flash"], "color:a", 0.9, 0.12)
+	flash_tween.tween_property(ui["flash"], "color:a", 0.42, 0.16)
 	flash_tween.tween_property(ui["flash"], "color:a", 0.0, 0.5)
 
 	if animated_sprite.is_playing():
@@ -1640,7 +1683,7 @@ func _play_cinematic(lines: Array[String] = [], cinematic_title: String = "") ->
 	var title: Label = ui["title"]
 	title.text = cinematic_title if not cinematic_title.is_empty() else title_text
 	title.pivot_offset = title.size * 0.5
-	title.scale = Vector2(1.6, 1.6)
+	title.scale = Vector2(1.12, 1.12)
 
 	var title_tween: Tween = layer.create_tween().set_parallel(true)
 	title_tween.tween_property(title, "modulate:a", 1.0, 0.4)
@@ -1654,8 +1697,7 @@ func _play_cinematic(lines: Array[String] = [], cinematic_title: String = "") ->
 
 	# 6) Back to the fight.
 	var outro: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	outro.tween_property(ui["top"], "position:y", -ui["bar_height"], 0.6)
-	outro.tween_property(ui["bottom"], "position:y", ui["screen_height"], 0.6)
+	outro.tween_property(ui["frame"], "modulate:a", 0.0, 0.6)
 
 	if cam != null:
 		outro.tween_property(cam, "global_position", old_cam_pos, 0.7)
@@ -1679,22 +1721,13 @@ func _build_cinematic_ui() -> Dictionary:
 	get_tree().root.add_child(layer)
 
 	var size: Vector2 = get_viewport().get_visible_rect().size
-	var bar_height: float = size.y * 0.14
+	var bar_height: float = size.y * 0.10
 
-	var top := ColorRect.new()
-	top.color = Color.BLACK
-	top.size = Vector2(size.x, bar_height)
-	top.position = Vector2(0.0, -bar_height)
-	layer.add_child(top)
-
-	var bottom := ColorRect.new()
-	bottom.color = Color.BLACK
-	bottom.size = Vector2(size.x, bar_height)
-	bottom.position = Vector2(0.0, size.y)
-	layer.add_child(bottom)
+	var frame := PhaseFrame.mount(layer, final_stand_shield_color if final_stand or phase_two else shield_color)
 
 	var flash := ColorRect.new()
 	flash.color = Color(1.0, 1.0, 1.0, 0.0)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	flash.size = size
 	layer.add_child(flash)
 
@@ -1721,9 +1754,8 @@ func _build_cinematic_ui() -> Dictionary:
 	layer.add_child(title)
 
 	return {
-		"layer": layer, "top": top, "bottom": bottom, "flash": flash,
-		"caption": caption, "title": title,
-		"bar_height": bar_height, "screen_height": size.y, "bottom_y": size.y - bar_height
+		"layer": layer, "frame": frame, "flash": flash,
+		"caption": caption, "title": title
 	}
 
 
@@ -1777,10 +1809,10 @@ func _enter_phase_two(id: int) -> void:
 	_refresh_color()
 
 	_track.clear()
-	fireball_cd_left = 2.0
-	skill_cd_left = 4.0
-	teleport_cd_left = 3.0
-	flame_burst_cd_left = 5.0
+	fireball_cd_left = phase_two_initial_fireball_delay
+	skill_cd_left = phase_two_initial_skill_delay
+	teleport_cd_left = phase_two_initial_teleport_delay
+	flame_burst_cd_left = phase_two_initial_flame_burst_delay
 	_last_skill_was_meteor = false
 	_since_exposed = 0.0
 
@@ -1797,6 +1829,7 @@ func _enter_phase_two(id: int) -> void:
 	_music_phase_two()
 
 	_log("PHASE TWO | HP: %d/%d" % [health, max_health])
+	Sfx.play(Sfx.WARNING, 0.8)
 	phase_two_started.emit()
 
 	# She is open for a moment, so everyone sees how it works.
@@ -1839,47 +1872,71 @@ func _exit_tree() -> void:
 @export_group("Teleport")
 # A player closer than this makes her jump away.
 @export var teleport_trigger_distance: float = 90.0
+## Teleport cooldown in seconds.
 @export var teleport_cooldown: float = 7.0
 # She also teleports on her own every teleport_cooldown seconds.
 @export var teleport_periodically: bool = true
+## Teleport retry time in seconds.
 @export var teleport_retry_time: float = 1.0
+## Teleport min jump in pixels.
 @export var teleport_min_jump: float = 140.0
+## Teleport max jump in pixels.
 @export var teleport_max_jump: float = 340.0
+## Number of candidate destinations checked per teleport.
 @export var teleport_candidates: int = 16
+## Teleport safe distance in pixels.
 @export var teleport_safe_distance: float = 110.0
+## Teleport ideal distance in pixels.
 @export var teleport_ideal_distance: float = 260.0
 # Frames of the teleport animation: she vanishes, moves, then reappears.
 @export var teleport_vanish_frame: int = 3
+## Teleport move frame (zero-based animation index).
 @export var teleport_move_frame: int = 4
+## Teleport return frame (zero-based animation index).
 @export var teleport_return_frame: int = 6
 @export_group("Adaptive Attacks")
 # Standing still this long counts as camping.
 @export var camp_time: float = 1.4
 # A player faster than this counts as running.
 @export var moving_speed: float = 55.0
+## Maximum target speed in pixels per second that counts as standing still.
 @export var still_speed: float = 18.0
 # How far ahead fireballs and meteors aim at a running player.
 # 1.0 = perfect aim, lower is kinder. 0 = never leads.
 @export_range(0.0, 1.0) var fireball_lead_strength: float = 0.75
+## Fraction of predicted target movement used when aiming a meteor.
 @export_range(0.0, 1.0) var meteor_lead_strength: float = 0.35
+## Fan count per activation.
 @export var fan_count: int = 3
+## Fan angle in degrees.
 @export var fan_angle: float = 20.0
+## Volley count per activation.
 @export var volley_count: int = 3
+## Volley gap in seconds.
 @export var volley_gap: float = 0.28
 # A player farther than this gets a volley and a sweep.
 @export var far_distance: float = 320.0
 @export_subgroup("Meteor patterns")
+## Ring meteor count per activation.
 @export var ring_meteor_count: int = 7
+## Ring radius in pixels.
 @export var ring_radius: float = 150.0
+## Sweep count per activation.
 @export var sweep_count: int = 7
+## Sweep spacing in pixels.
 @export var sweep_spacing: float = 85.0
+## Sweep step delay in seconds.
 @export var sweep_step_delay: float = 0.12
 
 @export_group("Flame Burst")
 @export var flame_burst_enabled: bool = true
+## Flame burst radius in pixels.
 @export var flame_burst_radius: float = 110.0
+## Flame burst damage in hit points.
 @export var flame_burst_damage: int = 18
+## Flame burst burn damage in hit points.
 @export var flame_burst_burn_damage: int = 3
+## Flame burst cooldown in seconds.
 @export var flame_burst_cooldown: float = 8.0
 # 0.8 = she charges it a bit slower than a normal cast, so it can be dodged.
 @export_range(0.4, 1.0) var flame_burst_cast_speed: float = 0.8
@@ -1887,7 +1944,9 @@ func _exit_tree() -> void:
 @export_group("Exposed")
 # She takes this much more damage while exposed.
 @export var exposed_damage_multiplier: float = 1.5
+## Exposed after meteor in seconds.
 @export var exposed_after_meteor: float = 2.5
+## Exposed after bats in seconds.
 @export var exposed_after_bats: float = 3.0
 # Kill every bat of one summon within this many seconds to expose her.
 @export var bat_reward_window: float = 9.0
@@ -1900,11 +1959,21 @@ func _exit_tree() -> void:
 @export var phase_two_tint: Color = Color(0.85, 0.7, 1.0, 1.0)
 # How long she is exposed right after rising, so everyone learns the rule.
 @export var phase_two_intro_window: float = 3.0
-# Skill cooldown in phase two (shorter than before: more meteors, more openings).
+## Seconds before the first phase-two fireball becomes available.
+@export var phase_two_initial_fireball_delay: float = 2.0
+## Seconds before the first phase-two skill becomes available.
+@export var phase_two_initial_skill_delay: float = 4.0
+## Seconds before the first phase-two teleport becomes available.
+@export var phase_two_initial_teleport_delay: float = 3.0
+## Seconds before the first phase-two flame burst becomes available.
+@export var phase_two_initial_flame_burst_delay: float = 5.0
+## Seconds between phase-two skills. Shorter intervals create more openings.
 @export var phase_two_skill_cooldown: float = 10.0
 # How long each opening lasts in phase two.
 @export var phase_two_exposed_after_meteor: float = 3.5
+## Phase two exposed after bats in seconds.
 @export var phase_two_exposed_after_bats: float = 4.0
+## Phase two exposed after burst in seconds.
 @export var phase_two_exposed_after_burst: float = 2.0
 @export_group("Font")
 # A pixel font for all her text (timer, captions, titles). Drop a Minecraft-style
@@ -1923,6 +1992,7 @@ func _exit_tree() -> void:
 @export_range(0.1, 3.0) var final_stand_damage_scale: float = 1.0
 # Pause between moves: at the start of the timer, and at the very end of it.
 @export var final_stand_rest_start: float = 2.2
+## Final stand rest end in seconds.
 @export var final_stand_rest_end: float = 0.8
 # She gets more desperate every few seconds: her casting speeds up to this much
 # (1.0 = never), she glows redder, and each stage adds bigger versions of her moves.
@@ -1948,32 +2018,45 @@ func _exit_tree() -> void:
 @export_subgroup("Last Stand Cinematic")
 # How far the heroes walk away from her, and for how long.
 @export var final_stand_walk_distance: float = 230.0
+## Final stand walk time in seconds.
 @export var final_stand_walk_time: float = 3.0
 @export_subgroup("Last Stand Moves")
 # ARMAGEDDON: her big meteor.
 @export var final_stand_meteor_radius: float = 190.0
-@export var final_stand_meteor_damage: int = 40
+## Final stand meteor damage in hit points.
+@export var final_stand_meteor_damage: int = 36
+## Final stand meteor warning in seconds.
 @export var final_stand_meteor_warning: float = 2.0
+## Final stand meteor fall in seconds.
 @export var final_stand_meteor_fall: float = 0.7
+## Final stand meteor gap in seconds.
 @export var final_stand_meteor_gap: float = 0.9
+## Final stand meteor impact scale relative to the base size or rate.
 @export var final_stand_meteor_impact_scale: float = 1.8
+## Final stand big fire time in seconds.
 @export var final_stand_big_fire_time: float = 4.0
 # FIRE NOVA: a ring of fire with two safe lanes.
 @export var final_stand_nova_damage: int = 20
+## Final stand nova speed in pixels per second.
 @export var final_stand_nova_speed: float = 175.0
+## Final stand nova warning in seconds.
 @export var final_stand_nova_warning: float = 1.3
+## Final stand nova gap degrees in degrees.
 @export var final_stand_nova_gap_degrees: float = 64.0
 # FIRE STORM / TEMPEST: slow spiral fireballs (shares of the normal fireball).
 @export var final_stand_spiral_speed: float = 0.62
+## Fraction of normal fireball damage applied to each spiral projectile.
 @export var final_stand_spiral_damage: float = 0.6
 # METEOR RAIN: meteors in the aimed pattern.
 @export var final_stand_rain_count: int = 12
 # HOW COLD...: slow only (no freeze).
 @export_range(0.2, 1.0) var final_stand_wail_slow: float = 0.6
+## Final stand wail slow time in seconds.
 @export var final_stand_wail_slow_time: float = 2.5
 @export_subgroup("")
 # If she has not been exposed for this long, she tires and opens up by herself.
 @export var guaranteed_window_every: float = 20.0
+## Guaranteed window time in seconds.
 @export var guaranteed_window_time: float = 2.5
 @export var shield_color: Color = Color(0.6, 0.4, 1.0, 1.0)
 @export var exposed_indicator_color: Color = Color(1.0, 0.85, 0.3, 1.0)
@@ -1985,7 +2068,7 @@ func _exit_tree() -> void:
 # Speed of the slow motion when she falls (0.2 = five times slower).
 @export_range(0.05, 1.0) var slow_motion_speed: float = 0.2
 # The camera zooms in by this much (1.5 = 50% closer).
-@export var cinematic_zoom_factor: float = 1.5
+@export var cinematic_zoom_factor: float = 1.72
 @export var caption_lines: Array[String] = ["The Queen has fallen...", "...but a crown does not stay buried."]
 @export var final_words: Array[String] = [
 	"I had the south field planted with apple trees.",
@@ -1997,6 +2080,7 @@ func _exit_tree() -> void:
 @export var death_words_seconds_per_char: float = 0.038
 # Slow motion on the killing blow.
 @export_range(0.05, 1.0) var death_slow_motion_speed: float = 0.2
+## Death slow motion time in seconds.
 @export var death_slow_motion_time: float = 1.1
 # Falling blossoms over her last words (the apple trees she remembers).
 @export var death_blossoms: bool = true
@@ -2009,9 +2093,12 @@ func _exit_tree() -> void:
 @export var phase_two_music: AudioStream
 @export var final_stand_music: AudioStream
 @export var victory_music: AudioStream
+## Music volume db in decibels.
 @export_range(-40.0, 6.0) var music_volume_db: float = -6.0
 @export var music_bus: StringName = &"Master"
+## Music fade in in seconds.
 @export var music_fade_in: float = 1.5
+## Music fade out in seconds.
 @export var music_fade_out: float = 2.5
 # Every loop point crossfades over this many seconds, so there is no click or gap.
 @export var music_loop_crossfade: float = 0.8
@@ -2243,6 +2330,9 @@ class Meteor extends Node2D:
 
 		if _time < warning_time or _landed:
 			return
+
+		if _time - delta < warning_time:
+			Sfx.play(Sfx.METEOR_FALL, 0.65 if rock_scale > 1.0 else 1.0, -18.0)
 
 		var k: float = clampf((_time - warning_time) / maxf(fall_time, 0.05), 0.0, 1.0)
 
@@ -2537,6 +2627,7 @@ func _play_death_cinematic() -> bool:
 	if not cinematic_enabled:
 		return false
 
+	PhaseFrame.finish_accent(self)
 	cinematic_active = true
 	_end_title_shown = false
 	_music_duck()
@@ -2615,8 +2706,7 @@ func _play_death_cinematic() -> bool:
 		get_tree().paused = true
 
 	var enter: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
-	enter.tween_property(ui["top"], "position:y", 0.0, 0.7)
-	enter.tween_property(ui["bottom"], "position:y", ui["bottom_y"], 0.7)
+	enter.tween_property(ui["frame"], "modulate:a", 1.0, 0.7)
 
 	if is_instance_valid(_music):
 		_music.duck(-36.0, 0.8)
@@ -2752,8 +2842,7 @@ func _play_death_cinematic() -> bool:
 		_music.unduck(1.0)
 
 	var leave: Tween = layer.create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
-	leave.tween_property(ui["top"], "position:y", -ui["bar_height"], 0.7)
-	leave.tween_property(ui["bottom"], "position:y", ui["screen_height"], 0.7)
+	leave.tween_property(ui["frame"], "modulate:a", 0.0, 0.7)
 	if shot != null and is_instance_valid(_gameplay_camera):
 		leave.tween_property(shot, "global_position", _gameplay_camera.get_screen_center_position(), 0.7)
 		leave.tween_property(shot, "zoom", _gameplay_camera.zoom, 0.7)
@@ -2836,6 +2925,8 @@ func _cd(seconds: float) -> float:
 
 
 func _on_enrage() -> void:
+	if cinematic_enabled and not cinematic_active:
+		PhaseFrame.accent_move(self, global_position, enrage_aura_color)
 	fireball_cd_left *= enrage_cooldown_multiplier
 	skill_cd_left *= enrage_cooldown_multiplier
 	teleport_cd_left *= enrage_cooldown_multiplier
@@ -3042,6 +3133,7 @@ func _launch_fireball(aim_at: Vector2, angle_offset_degrees: float = 0.0, speed_
 	if direction == Vector2.ZERO:
 		direction = Vector2(_facing_x(), 0.0)
 
+	Sfx.play(Sfx.FIRE, 0.9, -16.0)
 	var ball := Fireball.new()
 	ball.queen = self
 	ball.direction = direction
@@ -3065,6 +3157,7 @@ func _launch_fireball(aim_at: Vector2, angle_offset_degrees: float = 0.0, speed_
 
 # Called by the fireball when it hits someone or a wall.
 func _fireball_landed(world_pos: Vector2, victim, damage_scale: float = 1.0) -> void:
+	Sfx.play(Sfx.FIRE_BURST, 1.1, -18.0)
 	_spawn_effect(fireball_impact_animation, world_pos)
 
 	if victim != null and _is_valid_target(victim):
@@ -3102,6 +3195,7 @@ func _do_how_cold(target) -> void:
 
 
 func _freeze_everyone() -> void:
+	Sfx.play(Sfx.FROST_WAIL)
 	var wave: AnimatedSprite2D = _spawn_effect(frost_wave_animation, global_position + Vector2(0.0, -12.0) * animated_sprite.global_scale)
 
 	if wave != null:
@@ -3156,6 +3250,8 @@ func _summon_bats() -> void:
 	_bat_window_left = bat_reward_window
 
 	_log("BATS SUMMONED: %d" % spawned)
+	if spawned > 0:
+		Sfx.play(Sfx.BAT_SWARM)
 	bats_summoned.emit(spawned)
 
 
@@ -3350,6 +3446,7 @@ func _launch_meteor_with_size(world_pos: Vector2, impact_radius: float, impact_d
 
 # Called by a meteor when it lands.
 func _meteor_landed(world_pos: Vector2, impact_radius: float = -1.0, impact_damage: int = -1, fire_radius: float = -1.0, fire_duration: float = -1.0, fx_scale: float = 1.0, shake_strength: float = 0.0) -> void:
+	Sfx.play(Sfx.ROCKFALL, 0.85)
 	var impact_fx: AnimatedSprite2D = _spawn_effect(meteor_impact_animation, world_pos)
 
 	if impact_fx != null and fx_scale != 1.0:
@@ -3363,7 +3460,7 @@ func _meteor_landed(world_pos: Vector2, impact_radius: float = -1.0, impact_dama
 	if impact_damage < 0:
 		impact_damage = meteor_damage
 
-	for victim in _hit_circle(world_pos, impact_radius, _scaled(impact_damage)):
+	for victim in _hit_circle(world_pos, impact_radius, impact_damage):
 		StatusEffects.apply_burn(victim, _scaled(meteor_burn_damage), meteor_burn_interval, meteor_burn_duration)
 
 	var fire := BurningGround.new()
@@ -3411,6 +3508,7 @@ func _do_teleport(target) -> void:
 		_restore_after_teleport()
 		return
 
+	Sfx.play(Sfx.BLINK)
 	global_position = destination
 	_spawn_effect(teleport_particles_animation, global_position + Vector2(0.0, -14.0) * animated_sprite.global_scale)
 

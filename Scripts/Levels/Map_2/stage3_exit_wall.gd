@@ -10,6 +10,7 @@ const DOOR: Texture2D = preload("res://Assets/Environments/Map_2/Architecture/St
 const ROW_HEIGHT: int = 16
 const DOOR_ROWS: int = 5
 
+## Wall segment count per activation.
 @export_range(5, 128, 1) var wall_segment_count: int = 25:
 	set(value):
 		wall_segment_count = maxi(DOOR_ROWS, value)
@@ -22,6 +23,7 @@ const DOOR_ROWS: int = 5
 		door_start_row = maxi(0, value)
 		queue_redraw()
 
+## Exit trigger height in pixels.
 @export_range(64.0, 256.0, 8.0) var exit_trigger_height: float = 144.0
 
 func _ready() -> void:

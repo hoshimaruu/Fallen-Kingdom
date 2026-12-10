@@ -34,48 +34,70 @@ signal shield_ended
 
 # --- Slash (attack1) ---
 @export var slash_range: float = 70.0
+## Slash behind in pixels.
 @export var slash_behind: float = 10.0
+## Slash cooldown in seconds.
 @export var slash_cooldown: float = 2.0
 
 # --- Lance Charge (attack2) ---
 @export var lance_trigger_range: float = 160.0   # starts the charge from this far
+## Lance lunge distance in pixels.
 @export var lance_lunge_distance: float = 80.0
+## Lance lunge speed in pixels per second.
 @export var lance_lunge_speed: float = 380.0
+## Lance length in pixels.
 @export var lance_length: float = 110.0
+## Lance half width in pixels.
 @export var lance_half_width: float = 28.0
+## Lance cooldown in seconds.
 @export var lance_cooldown: float = 3.5
 
 # --- Lance Dash (skill) ---
 @export var dash_distance: float = 220.0
+## Dash speed in pixels per second.
 @export var dash_speed: float = 520.0
+## Dash cooldown in seconds.
 @export var dash_cooldown: float = 7.0
 @export var dash_trigger_distance: float = 200.0   # dashes at targets farther than this
 @export var dash_stop_distance: float = 55.0       # stops this close to the target
+## Dash hit reach in pixels.
 @export var dash_hit_reach: float = 55.0
+## Dash hit half width in pixels.
 @export var dash_hit_half_width: float = 35.0
 @export var dash_damage: int = 0                   # normal dashes do no damage
+## Dash animation speed relative to the authored animation rate.
 @export var dash_animation_speed: float = 2.0
+## Probability of choosing an evade when eligible, from zero to one.
 @export_range(0.0, 1.0) var evade_chance: float = 0.3
 
 # --- Spike Shield (ultimate) ---
 @export var ultimate_health_ratio: float = 0.5
 @export var ultimate_cooldown: float = 60.0   # counted from the cast
 @export var attack3_animation: StringName = &"attack3"
+## Attack3 hit frame (zero-based animation index).
 @export var attack3_hit_frame: int = 4
+## Bash radius in pixels.
 @export var bash_radius: float = 110.0
+## Bash damage in hit points.
 @export var bash_damage: int = 15
+## Shield duration in seconds.
 @export var shield_duration: float = 20.0
+## Shield radius in pixels.
 @export var shield_radius: float = 75.0
+## Shield damage in hit points.
 @export var shield_damage: int = 8
 @export var shield_tick_time: float = 0.6          # seconds between hits on the same target
 @export var shield_center_offset: Vector2 = Vector2.ZERO
 @export var shield_color: Color = Color(0.85, 0.9, 1.0, 0.9)
+## Number of dash attacks in one ultimate sequence.
 @export var ultimate_dashes: int = 10
+## Ultimate dash damage in hit points.
 @export var ultimate_dash_damage: int = 12
 # How far and how fast each ultimate dash is. Each dash lasts about
 # distance / speed seconds (300 / 620 = roughly 0.5 s). Lower the speed or raise
 # the distance to make every dash last longer.
 @export var ultimate_dash_max_distance: float = 300.0
+## Ultimate dash speed in pixels per second.
 @export var ultimate_dash_speed: float = 620.0
 # Pause between each dash of the ultimate (seconds). Bigger = easier to dodge.
 @export var ultimate_dash_pause: float = 0.6
@@ -92,9 +114,12 @@ signal shield_ended
 # loops with a crossfade (no click or gap), and fades out when he dies.
 @export_group("Music")
 @export var boss_music: AudioStream
+## Music volume db in decibels.
 @export_range(-40.0, 6.0) var music_volume_db: float = -6.0
 @export var music_bus: StringName = &"Master"
+## Music fade in in seconds.
 @export var music_fade_in: float = 1.5
+## Music fade out in seconds.
 @export var music_fade_out: float = 2.5
 # Every loop point crossfades over this many seconds.
 @export var music_loop_crossfade: float = 1.0
@@ -103,6 +128,7 @@ signal shield_ended
 # (seconds, for example 130 = 2:10) and loops from there to the end.
 # 0 = off: the whole song just loops.
 @export var music_second_part_start: float = 0.0
+## Music second part fade for this encounter.
 @export var music_second_part_fade: float = 1.5
 # Off: the music starts when he first sees a player. On: as soon as he exists.
 @export var music_start_on_ready: bool = false
@@ -160,7 +186,12 @@ class SpikeShieldFX extends Node2D:
 # HOOKS
 # =========================================================
 
+func _scales_with_level() -> bool:
+	return false
+
+
 func _on_ready() -> void:
+	_scale_boss_health()
 	if _has_animation(attack3_animation):
 		animated_sprite.sprite_frames.set_animation_loop(attack3_animation, false)
 
@@ -292,8 +323,16 @@ func _update_music() -> void:
 			_music.go_phase_two(music_second_part_fade)
 
 
-func _start_music() -> void:
+func _start_music(intro: BossMusicPlayer = null) -> void:
+	if _music_started:
+		return
 	_music_started = true
+	if is_instance_valid(intro) and intro.stream == boss_music:
+		intro.continue_into_combat(music_bus, music_volume_db, music_loop_crossfade, music_second_part_start, true)
+		_music = intro
+		return
+	if is_instance_valid(intro):
+		intro.stop(0.2)
 
 	var player := BossMusicPlayer.new()
 	player.name = "GeneralMusic"
@@ -454,6 +493,7 @@ func _dash(
 	stop_near_target: bool,
 	id: int
 ) -> void:
+	Sfx.play(Sfx.LANCE if amount > 0 else Sfx.DASH)
 	dash_dir = direction.normalized()
 	dash_speed_now = speed
 	dash_time_left = distance / maxf(speed, 1.0)
@@ -572,6 +612,7 @@ func _do_slash(target) -> void:
 	if _aborted(id):
 		return
 
+	Sfx.play(Sfx.BLADE_WAVE)
 	var facing: float = _facing_x()
 
 	for candidate in _all_targets():
@@ -635,6 +676,7 @@ func _do_ultimate(target) -> void:
 	ultimate_cd_left = ultimate_cooldown
 
 	_log("SPIKE SHIELD")
+	Sfx.play(Sfx.WAR_CRY, 0.8)
 	ultimate_cast.emit()
 
 	await _wait_hit_frame(attack3_hit_frame, id, has_anim)
@@ -684,7 +726,14 @@ func _do_ultimate(target) -> void:
 	_end_action(id, lance_cooldown)
 
 
+const PhaseFrame = preload("res://Scripts/Systems/boss_phase_frame.gd")
+var _shield_phase_shown := false
+
 func _start_shield() -> void:
+	if not _shield_phase_shown:
+		_shield_phase_shown = true
+		PhaseFrame.accent_move(self, global_position, shield_color)
+	Sfx.play(Sfx.SHIELD)
 	shield_active = true
 	shield_time_left = shield_duration
 	shield_hit_cooldowns.clear()

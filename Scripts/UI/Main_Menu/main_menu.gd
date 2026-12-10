@@ -29,16 +29,20 @@ const RETURN_ANIMATION_LENGTH := 0.45
 
 @export_group("Ambient Animation")
 @export_range(0.0, 5.0, 0.01) var fog_movement_speed: float = 0.16
+## Fog drift distance in pixels.
 @export_range(0.0, 24.0, 0.5) var fog_drift_distance: float = 12.0
 @export_range(0.0, 1.0, 0.01) var fog_opacity: float = 0.5
 @export_range(0.0, 8.0, 0.1) var banner_animation_intensity: float = 1.8
+## Banner cycle duration in seconds.
 @export_range(0.2, 20.0, 0.1) var banner_cycle_duration: float = 5.5
 @export var ambient_particles_enabled: bool = true
 
 @export_group("Button Animation")
 @export_range(1.0, 1.2, 0.005) var button_hover_scale: float = 1.045
 @export_range(0.8, 1.0, 0.005) var button_pressed_scale: float = 0.975
+## Hover animation duration in seconds.
 @export_range(0.0, 1.0, 0.01) var hover_animation_duration: float = 0.15
+## Pressed animation duration in seconds.
 @export_range(0.0, 1.0, 0.01) var pressed_animation_duration: float = 0.08
 ## Return fade duration only. The full cinematic timing is authored in menu_intro.
 @export_range(0.05, 1.0, 0.05) var intro_animation_duration: float = 0.45
@@ -52,15 +56,17 @@ const RETURN_ANIMATION_LENGTH := 0.45
 @export_range(16, 64, 1) var team_input_font_size: int = 32
 @export_range(1, 20, 1) var maximum_team_name_length: int = 20
 @export_range(0.5, 1.0, 0.01) var popup_open_scale: float = 0.75
+## Popup open duration in seconds.
 @export_range(0.1, 1.0, 0.01) var popup_open_duration: float = 0.35
+## Popup close duration in seconds.
 @export_range(0.1, 1.0, 0.01) var popup_close_duration: float = 0.20
 @export_range(0.0, 1.0, 0.01) var popup_shade_opacity: float = 0.55
 @export_range(0.0, 1.0, 0.01) var popup_parallax_intensity: float = 0.0
 
 @export_group("Menu Audio")
 @export var menu_music: AudioStream
-@export var button_hover_sound: AudioStream
-@export var button_pressed_sound: AudioStream
+@export var button_hover_sound: AudioStream = preload("res://Assets/Audio/SFX/hover.wav")
+@export var button_pressed_sound: AudioStream = preload("res://Assets/Audio/SFX/click.wav")
 @export var loop_menu_music: bool = true
 @export_range(-80.0, 0.0, 0.5) var music_volume_db: float = -12.0
 @export_range(-80.0, 0.0, 0.5) var sfx_volume_db: float = -6.0

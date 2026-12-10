@@ -1,14 +1,28 @@
 @tool
 extends BattleRoom
 ## Map 1 only: BattleRoom still owns the walls and spawning.
+const INTRO_THEME = preload("res://Assets/Audio/General_Theme.mp3")
+
+var _intro_music: BossMusicPlayer
 var _waiting_for_dialogue: bool = false
 var _retry_blocked: bool = false
 var _failed_enemies: Array[Node] = []
+
+func _ready() -> void:
+	super._ready()
+	if not Engine.is_editor_hint():
+		enemy_spawned.connect(_on_boss_spawned)
+
+func _on_boss_spawned(enemy: Node) -> void:
+	if enemy is General:
+		enemy._start_music(_intro_music)
+		_intro_music = null
 
 func _begin() -> void:
 	if Engine.is_editor_hint() or has_started or is_cleared or _waiting_for_dialogue or _retry_blocked:
 		return
 	_waiting_for_dialogue = true
+	_intro_music = BossMusicPlayer.start_intro(self, INTRO_THEME)
 	var stage = get_parent()
 	await stage.play_cutscene("stage_3_before_battle")
 	if not is_inside_tree():

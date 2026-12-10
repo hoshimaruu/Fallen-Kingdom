@@ -25,9 +25,9 @@ boot_splash/minimum_display_time=3000
 [autoload]
 
 GameStats="*res://Scripts/Systems/Scoring/game_stats.gd"
+Sfx="*res://Scripts/Systems/sound_effects.gd"
 Fade="*res://Scenes/UI/Fade.tscn"
 BetterTerrain="*res://addons/better-terrain/BetterTerrain.gd"
-DiscordRPCLoader="*uid://dlmndunqpl673"
 
 [display]
 
@@ -35,7 +35,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/better-terrain/plugin.cfg", "res://addons/discord-rpc-gd/plugin.cfg")
+enabled=PackedStringArray("res://addons/better-terrain/plugin.cfg")
 
 [input]
 

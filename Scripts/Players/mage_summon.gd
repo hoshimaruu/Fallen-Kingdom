@@ -8,14 +8,25 @@ extends Node2D
 #   spawn   (not looping)   optional, plays once when summoned
 #   death   (not looping)   optional, plays when time runs out, else it fades
 
-@export var damage: int = 12
+## Damage in hit points.
+@export var damage: int = 32
+## Lifetime in seconds.
 @export var lifetime: float = 12.0
+## Move speed in pixels per second.
 @export var move_speed: float = 140.0
+## Detect range in pixels.
 @export var detect_range: float = 350.0
+## Attack range in pixels.
 @export var attack_range: float = 45.0
+## Allowed distance at the contact frame, relative to the attack start range.
+@export_range(1.0, 3.0) var hit_reach_multiplier: float = 1.5
+## Seconds between the starts of consecutive attacks.
 @export var attack_interval: float = 1.0
+## Attack hit frame (zero-based animation index).
 @export var attack_hit_frame: int = 2
+## Follow distance in pixels.
 @export var follow_distance: float = 70.0
+## Retarget time in seconds.
 @export var retarget_time: float = 0.25
 
 var summoner: Node2D
@@ -45,6 +56,8 @@ func _ready() -> void:
 		if sprite.sprite_frames.has_animation(anim):
 			sprite.sprite_frames.set_animation_loop(anim, true)
 
+	Sfx.connect_footsteps(sprite, &"walk")
+	Sfx.play(Sfx.SUMMON_CHORD, 1.15, -16.0)
 	_intro()
 
 
@@ -162,6 +175,7 @@ func _attack(victim) -> void:
 	attacking = true
 	attack_timer = attack_interval
 
+	Sfx.play(Sfx.FIRE, 1.2, -16.0)
 	var has_anim: bool = _play("attack", true)
 
 	if has_anim:
@@ -171,7 +185,7 @@ func _attack(victim) -> void:
 		return
 
 	if _valid_target(victim) and victim.has_method("take_damage"):
-		if global_position.distance_to(victim.global_position) <= attack_range * 1.5:
+		if global_position.distance_to(victim.global_position) <= attack_range * hit_reach_multiplier:
 			GameStats.hit(victim, damage, GameStats.source_id(self))
 
 	if has_anim:

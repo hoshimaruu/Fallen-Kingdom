@@ -11,20 +11,27 @@ signal died(character)
 
 # --- Dash ---
 @export var dash_speed: float = 600.0
+## Dash duration in seconds.
 @export var dash_duration: float = 0.15
+## Dash cooldown in seconds.
 @export var dash_cooldown: float = 4.0
 @export var dash_immunity_time: float = 0.4    # immune this long from dash start (never less than dash_duration)
+## Dash anim speed relative to the authored animation rate.
 @export var dash_anim_speed: float = 2.5
 @export var dash_tint: Color = Color(0.7, 0.85, 1.0, 0.7)
+## Afterimage interval in seconds.
 @export var afterimage_interval: float = 0.03
+## Afterimage fade time in seconds.
 @export var afterimage_fade_time: float = 0.25
 
 # --- Health ---
-@export var max_health: int = 80
+@export var max_health: int = 150
+## Respawn time in seconds.
 @export var respawn_time: float = 3.0
 
 # --- Hit flash ---
 @export var hit_flash_color: Color = Color(1.0, 0.25, 0.25, 1.0)
+## Hit flash time in seconds.
 @export var hit_flash_time: float = 0.25
 
 # --- Stagger ---
@@ -38,12 +45,15 @@ signal died(character)
 @export var players_ignore_each_other: bool = true
 
 # --- Attacks ---
-@export var attack1_damage: int = 15
-@export var attack2_damage: int = 25
+@export var attack1_damage: int = 42
+## Attack2 damage in hit points.
+@export var attack2_damage: int = 75
 @export var attack1_release_frame: int = 6     # attack1 animation: frames 0-8
 @export var attack2_release_frame: int = 11    # attack2 animation: frames 0-11
+## Attack1 cooldown in seconds.
 @export var attack1_cooldown: float = 0.0
-@export var attack2_cooldown: float = 10.0
+## Attack2 cooldown in seconds.
+@export var attack2_cooldown: float = 8.0
 
 # --- Arrows (assign both scenes in the Inspector!) ---
 @export var arrow1_scene: PackedScene
@@ -103,6 +113,7 @@ var flash_tween: Tween
 # =========================================================
 
 func _ready() -> void:
+	Sfx.connect_footsteps(animated_sprite, &"walk")
 	add_to_group("players")
 	call_deferred("_ignore_other_players")
 
@@ -329,6 +340,7 @@ func start_dash() -> void:
 
 	GameStats.record_skill(player_id)
 	dashing = true
+	Sfx.play(Sfx.DASH)
 	dash_timer = dash_duration
 	afterimage_timer = 0.0
 	immunity_timer = maxf(dash_immunity_time, dash_duration)
@@ -511,6 +523,7 @@ func fire_arrow() -> void:
 		container = get_tree().current_scene
 
 	container.add_child(arrow)
+	Sfx.play(Sfx.HEAVY_BOW if current_attack == "attack2" else Sfx.ARROW)
 
 	var facing_direction := -1.0 if animated_sprite.flip_h else 1.0
 
@@ -588,6 +601,8 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 
 	health = max(health - damage, 0)
 	GameStats.record_received(player_id, stats_hp_before - health)
+	if health > 0:
+		Sfx.play(Sfx.HIT)
 
 	_log("TOOK %d DAMAGE | HP: %d/%d" % [damage, health, max_health])
 	_update_healthbar()
@@ -641,6 +656,7 @@ func die() -> void:
 
 	dead = true
 	GameStats.record_death(player_id)
+	Sfx.play(Sfx.DOWN)
 	_death_ticket += 1
 	var death_ticket: int = _death_ticket
 	hurt = false
@@ -697,6 +713,7 @@ func respawn() -> void:
 	attack_id += 1
 
 	dead = false
+	Sfx.play(Sfx.HEAL, 0.85)
 	hurt = false
 	attacking = false
 	dashing = false

@@ -6,6 +6,8 @@ var dock : Control
 var button : Button
 
 func _enter_tree() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	# Wait for autoloads to register
 	await get_tree().process_frame
 	
@@ -33,8 +35,9 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
-	remove_control_from_bottom_panel(dock)
-	dock.queue_free()
+	if is_instance_valid(dock):
+		remove_control_from_bottom_panel(dock)
+		dock.queue_free()
 
 
 func _handles(object) -> bool:
@@ -42,10 +45,13 @@ func _handles(object) -> bool:
 
 
 func _make_visible(visible) -> void:
-	button.visible = visible
+	if is_instance_valid(button):
+		button.visible = visible
 
 
 func _edit(object) -> void:
+	if not is_instance_valid(dock):
+		return
 	var new_tileset : TileSet = null
 	
 	if object is TileMapLayer:
@@ -62,12 +68,12 @@ func _edit(object) -> void:
 
 
 func _forward_canvas_draw_over_viewport(overlay: Control) -> void:
-	if dock.is_visible_in_tree():
+	if is_instance_valid(dock) and dock.is_visible_in_tree():
 		dock.canvas_draw(overlay)
 
 
 func _forward_canvas_gui_input(event: InputEvent) -> bool:
-	if !dock.is_visible_in_tree():
+	if not is_instance_valid(dock) or not dock.is_visible_in_tree():
 		return false
 	
 	return dock.canvas_input(event)

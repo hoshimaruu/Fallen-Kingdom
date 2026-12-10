@@ -13133,7 +13133,7 @@ resource_local_to_scene = true
 resource_name = "Castle guard"
 script = ExtResource("fk_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("9_v5hj4"), ExtResource("10_vplvn")])
-repeat = 3
+repeat = 4
 title = "Castle guard"
 
 [sub_resource type="Resource" id="FK_Room2_Wave1"]
@@ -13141,7 +13141,7 @@ resource_local_to_scene = true
 resource_name = "Royal guard"
 script = ExtResource("fk_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("9_v5hj4"), ExtResource("10_vplvn")])
-repeat = 3
+repeat = 4
 title = "Royal guard"
 
 [sub_resource type="Resource" id="FK_Room2_Wave2"]
@@ -13149,7 +13149,7 @@ resource_local_to_scene = true
 resource_name = "Last defenders"
 script = ExtResource("fk_wave")
 enemy_scenes = Array[PackedScene]([ExtResource("9_v5hj4")])
-repeat = 4
+repeat = 7
 title = "Last defenders"
 
 [sub_resource type="Resource" id="FK_Room3_Wave1"]
@@ -14987,7 +14987,7 @@ healer_scene = ExtResource("fk_healer")
 position = Vector2(-2556, 336)
 script = ExtResource("fk_room")
 room_size = Vector2(800, 440)
-waves = Array[ExtResource("fk_wave")]([SubResource("FK_Room1_Wave1")])
+waves = Array[ExtResource("fk_wave")]([SubResource("FK_Room1_Wave1"), SubResource("FK_Room1_Wave1"), SubResource("FK_Room1_Wave1")])
 custom_spawn_points = [NodePath("SpawnPoints/Spawn01"), NodePath("SpawnPoints/Spawn02"), NodePath("SpawnPoints/Spawn03"), NodePath("SpawnPoints/Spawn04"), NodePath("SpawnPoints/Spawn05"), NodePath("SpawnPoints/Spawn06")]
 wall_layer = 17
 doors = [NodePath("../GateToArea2/CollisionShape2D")]
@@ -15026,7 +15026,7 @@ hud_safe_framing = true
 position = Vector2(-312, 336)
 script = ExtResource("fk_room")
 room_size = Vector2(864, 440)
-waves = Array[ExtResource("fk_wave")]([SubResource("FK_Room2_Wave1"), SubResource("FK_Room2_Wave2")])
+waves = Array[ExtResource("fk_wave")]([SubResource("FK_Room2_Wave1"), SubResource("FK_Room2_Wave1"), SubResource("FK_Room2_Wave1"), SubResource("FK_Room2_Wave2")])
 custom_spawn_points = [NodePath("SpawnPoints/Spawn01"), NodePath("SpawnPoints/Spawn02"), NodePath("SpawnPoints/Spawn03"), NodePath("SpawnPoints/Spawn04"), NodePath("SpawnPoints/Spawn05"), NodePath("SpawnPoints/Spawn06"), NodePath("SpawnPoints/Spawn07")]
 wall_layer = 17
 doors = [NodePath("../GateToArea3/CollisionShape2D")]

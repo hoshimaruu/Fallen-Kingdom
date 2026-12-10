@@ -2,7 +2,9 @@ extends CanvasLayer
 ## Presentation only: the Map 1 controller owns restarting the encounter.
 signal retry_requested
 const PixelFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font.gd")
+## Entrance duration in seconds.
 @export var entrance_duration: float = 0.25
+## Exit duration in seconds.
 @export var exit_duration: float = 0.18
 @onready var screen: Control = $Screen
 @onready var panel: Control = $Screen/Center/Panel
@@ -52,4 +54,5 @@ func _on_restart_pressed() -> void:
 		return
 	screen.hide()
 	_busy = false
+	Sfx.play(Sfx.CLICK)
 	retry_requested.emit()

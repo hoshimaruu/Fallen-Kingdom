@@ -16,10 +16,14 @@ const MAPS := ["res://Scenes/Map_1/Map_1.tscn", "res://Scenes/Map_2/map_2.tscn",
 @export var hud_font: Font
 @export_group("Cinematic transitions")
 @export var enable_hud_animations: bool = true
+## Hud entrance duration in seconds.
 @export_range(0.01, 2.0, 0.01) var hud_entrance_duration: float = 0.45
+## Hud exit duration in seconds.
 @export_range(0.01, 2.0, 0.01) var hud_exit_duration: float = 0.30
 @export_range(1.0, 1.3, 0.01) var border_entrance_scale: float = 1.08
+## Bottom slide distance in pixels.
 @export_range(0.0, 200.0, 1.0) var bottom_slide_distance: float = 80.0
+## Stage slide distance in pixels.
 @export_range(0.0, 200.0, 1.0) var stage_slide_distance: float = 60.0
 @onready var screen: Control = $Screen
 @onready var royal_border: TextureRect = $Screen/RoyalScreenBorder

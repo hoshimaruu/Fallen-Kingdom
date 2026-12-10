@@ -85,6 +85,7 @@ func _on_body_entered(body: Node) -> void:
 
 
 func _hit_spark() -> void:
+	Sfx.play(Sfx.ARROW_STRIKE, 0.92, -16.0)
 	var spark := _Spark.new()
 	spark.global_position = global_position
 	get_parent().add_child(spark)

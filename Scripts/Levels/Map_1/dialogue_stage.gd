@@ -13,7 +13,9 @@ var _retry_popup
 
 # Map 1 exit: the existing wooden gate is a group of tiles in Forest_Decors.
 @export_group("Stage 3 exit")
+## TileSet source ID used when drawing the exit gate.
 @export var exit_gate_source_id: int = 6
+## Exit gate search distance in pixels.
 @export var exit_gate_search_distance: float = 240.0
 # Arena-side interaction zone; the original door never changes visually.
 @export_range(64.0, 256.0, 8.0) var exit_gate_approach_distance: float = 96.0

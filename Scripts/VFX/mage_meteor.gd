@@ -12,11 +12,13 @@ extends Node2D
 # SETTINGS
 # =========================================================
 
+## Damage in hit points.
 @export var damage: int = 60
 # How big the meteor, the explosion and the fire look. The Queen's is 2.
 @export var visual_scale: float = 4.0
 # Seconds of warning circle before the meteor falls.
 @export var warning_time: float = 0.8
+## Fall time in seconds.
 @export var fall_time: float = 0.5
 # Where the meteor comes from, relative to where it lands.
 @export var fall_offset: Vector2 = Vector2(-320.0, -320.0)
@@ -26,14 +28,20 @@ extends Node2D
 @export var impact_radius: float = 150.0
 # Extra pixels around each enemy so big sprites are not missed.
 @export var enemy_slack: float = 16.0
+## Burn damage in hit points.
 @export var burn_damage: int = 6
+## Burn interval in seconds.
 @export var burn_interval: float = 0.5
+## Burn duration in seconds.
 @export var burn_duration: float = 3.0
 
 @export_group("Burning Ground")
 @export var leave_burning_ground: bool = true
+## Burning ground radius in pixels.
 @export var burning_ground_radius: float = 110.0
+## Burning ground duration in seconds.
 @export var burning_ground_duration: float = 4.0
+## Burning ground tick in seconds.
 @export var burning_ground_tick: float = 0.5
 
 @export_group("Look")
@@ -138,6 +146,7 @@ func _draw() -> void:
 
 
 func _land() -> void:
+	Sfx.play(Sfx.ROCKFALL)
 	animated_sprite.visible = false
 	animated_sprite.stop()
 	queue_redraw()

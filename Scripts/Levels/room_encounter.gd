@@ -44,6 +44,7 @@ signal cleared
 @export_range(1, 2, 1) var players_needed_to_start: int = 1
 # Seconds before the first wave, and between a cleared wave and the next one.
 @export var start_delay: float = 1.0
+## Between waves delay in seconds.
 @export var between_waves_delay: float = 1.5
 
 # Enemies never appear closer than this to a player (if another point is free).
@@ -149,6 +150,7 @@ func start() -> void:
 		if wave == null:
 			continue
 
+		Sfx.play(Sfx.WARNING, 1.2, -16.0)
 		wave_started.emit(index, wave)
 		print("[ENCOUNTER] %s wave %d/%d %s" % [name, index + 1, waves.size(), wave.title])
 
@@ -179,6 +181,7 @@ func start() -> void:
 	running = false
 
 	print("[ENCOUNTER] %s CLEARED" % name)
+	Sfx.play(Sfx.CLEAR)
 	cleared.emit()
 
 

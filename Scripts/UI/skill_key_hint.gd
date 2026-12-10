@@ -5,7 +5,7 @@ extends CanvasLayer
 const KeyLabel = preload("res://Scripts/UI/input_key_label.gd")
 const PixelFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font.gd")
 const SKILLS := {
-	"knight": ["Aurelian", "Sword", "Slash", "Party Shield"],
+	"knight": ["Aurelian", "Sword", "Slash", "War Cry"],
 	"archer": ["Vaelis", "Arrow", "Heavy Shot", "Dash"],
 	"mage": ["Elarith", "Fireball", "Ice", "Summon"],
 	"healer": ["Sera", "Area Hit", "Heal", "Paladin"]
@@ -18,6 +18,7 @@ const SKILLS := {
 @export_range(8, 32, 8) var key_size: int = 24
 @export var show_movement_guide: bool = true
 @export var show_cooldowns: bool = true
+## Refresh interval in seconds.
 @export_range(0.05, 0.5, 0.05) var refresh_interval: float = 0.1
 @onready var screen: Control = $Screen
 @onready var row: HBoxContainer = $Screen/Row
@@ -174,8 +175,12 @@ func _update_player(id: int, class_id: String, player: Node, view: Dictionary) -
 	move.text = "Move: " + " ".join(movement)
 
 func _cooldown(player: Node, class_id: String, slot: int) -> float:
-	# Read existing state only. Knight has no numeric skill cooldowns.
 	match class_id:
+		"knight":
+			if slot == 2:
+				return float(player.slash_cd_left)
+			if slot == 3:
+				return float(player.buff_cd_left)
 		"archer":
 			var archer_cd: Dictionary = player.get("cooldowns")
 			var ability: String = "dash" if slot == 3 else "attack%d" % slot
@@ -184,6 +189,8 @@ func _cooldown(player: Node, class_id: String, slot: int) -> float:
 			var mage_cd: Dictionary = player.get("attack_cooldowns")
 			return float(mage_cd.get("attack%d" % slot, 0.0))
 		"healer":
+			if slot == 2:
+				return float(player.heal_cd_left)
 			if slot == 3:
 				return float(player.get("paladin_cooldown_remaining"))
 	return 0.0

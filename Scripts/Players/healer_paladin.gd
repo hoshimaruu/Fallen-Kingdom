@@ -7,17 +7,29 @@ extends Node2D
 # STATS
 # =========================================================
 
-@export var max_health: int = 120
-@export var damage: int = 18
+## Max health in hit points.
+@export var max_health: int = 200
+## Damage in hit points.
+@export var damage: int = 28
+## Lifetime in seconds.
 @export var lifetime: float = 15.0
+## Move speed in pixels per second.
 @export var move_speed: float = 160.0
 
+## Detect range in pixels.
 @export var detect_range: float = 400.0
+## Attack range in pixels.
 @export var attack_range: float = 55.0
+## Allowed distance at the contact frame, relative to the attack start range.
+@export_range(1.0, 3.0) var hit_reach_multiplier: float = 1.5
+## Seconds between the starts of consecutive attacks.
 @export var attack_interval: float = 1.2
+## Attack hit frame (zero-based animation index).
 @export var attack_hit_frame: int = 3
 
+## Follow distance in pixels.
 @export var follow_distance: float = 75.0
+## Retarget time in seconds.
 @export var retarget_time: float = 0.25
 
 # =========================================================
@@ -73,6 +85,7 @@ func _ready() -> void:
 		queue_free()
 		return
 
+	Sfx.connect_footsteps(animated_sprite, move_animation)
 	for anim_name in [idle_animation, move_animation]:
 		_set_loop(anim_name, true)
 
@@ -246,6 +259,10 @@ func _start_attack(victim: Node2D) -> void:
 		if not _action_valid(this_token) or animated_sprite.animation != attack_animation:
 			return
 
+	match attack_animation:
+		attack1_animation: Sfx.play(Sfx.SLASH, 1.1, -16.0)
+		attack2_animation: Sfx.play(Sfx.BLADE_WAVE, 1.2, -16.0)
+		attack3_animation: Sfx.play(Sfx.HOLY_STRIKE, 1.15, -16.0)
 	_apply_attack_damage()
 
 	if animated_sprite.animation == attack_animation and animated_sprite.is_playing():
@@ -263,7 +280,7 @@ func _apply_attack_damage() -> void:
 	if not _valid_target(attack_target):
 		return
 
-	if global_position.distance_to(attack_target.global_position) > attack_range * 1.5:
+	if global_position.distance_to(attack_target.global_position) > attack_range * hit_reach_multiplier:
 		return
 
 	if attack_target.has_method("take_damage"):

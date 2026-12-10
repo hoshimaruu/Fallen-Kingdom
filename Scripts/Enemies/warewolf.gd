@@ -46,6 +46,7 @@ extends Enemy
 
 @export_group("Telegraph")
 @export var telegraph_color: Color = Color(1.0, 0.25, 0.2, 1.0)
+## Telegraph width in pixels.
 @export var telegraph_width: float = 34.0
 @export var afterimage_color: Color = Color(1.0, 0.5, 0.4, 0.5)
 
@@ -179,6 +180,7 @@ func _start_dash_attack(target: Node2D) -> void:
 
 	# 2) The dash, in step with the animation: from the dash frame to the slash.
 	var start: Vector2 = global_position
+	Sfx.play(Sfx.DASH, 0.68)
 	var slash_frame: int = _slash_frame()
 	var span: float = float(slash_frame - dash_start_frame)
 
@@ -208,6 +210,7 @@ func _start_dash_attack(target: Node2D) -> void:
 	if dead or my_id != attack_id:
 		return
 
+	Sfx.play(Sfx.CLAW)
 	_dash_slash(attack2_damage)
 
 	await animated_sprite.animation_finished

@@ -12,7 +12,9 @@ const REFERENCE_SIZE := Vector2(1152, 648)
 @export var label_center: Vector2 = Vector2(576, 364)
 @export_range(8, 64, 1) var diamond_size: int = 24
 @export_range(0, 32, 1) var diamond_spacing: int = 8
+## Entrance duration in seconds.
 @export_range(0.01, 2.0, 0.01) var entrance_duration: float = 0.30
+## Exit duration in seconds.
 @export_range(0.01, 2.0, 0.01) var exit_duration: float = 0.35
 @export_enum("Actual progress", "Looping sequence") var progress_mode: int = 0
 @onready var root: Control = $LoadingRoot
@@ -125,4 +127,5 @@ func _choose_recovery(action: String) -> void:
 	if not recovery.visible:
 		return
 	recovery.hide()
+	Sfx.play(Sfx.CLICK)
 	recovery_selected.emit(action)

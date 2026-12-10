@@ -10,7 +10,9 @@ const AvarionEncounter = preload("res://Scripts/Levels/Map_3/avarion_encounter.g
 @export var avarion_p1_dialogue_offset := Vector2(-104, -110)
 @export var avarion_p2_dialogue_offset := Vector2(-104, -35)
 @export var avarion_camera_offset := Vector2.ZERO
+## Avarion text speed for the dialogue typewriter.
 @export_range(1.0, 120.0, 1.0) var avarion_text_speed: float = 35.0
+## Avarion transition duration in seconds.
 @export_range(0.05, 2.0, 0.05) var avarion_transition_duration: float = 0.35
 
 var _avarion_encounter: Node

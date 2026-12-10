@@ -29,12 +29,16 @@ var _wait_for_release: Dictionary = {}
 @export var healer_scene: PackedScene
 
 @export_group("Rules")
+## Highest controller seat the switcher registers. Story scenes supply their own seats.
 @export var max_players: int = 2
+## Switch cooldown in seconds.
 @export var switch_cooldown: float = 0.4
 
 @export_group("Switch visuals")
 @export var switch_effect_enabled: bool = true
+## Switch effect duration in seconds.
 @export_range(0.1, 2.0, 0.05) var switch_effect_duration: float = 0.8
+## Switch effect width in pixels.
 @export_range(24.0, 200.0, 1.0) var switch_effect_width: float = 100.0
 @export var switch_effect_feet_offset := Vector2(0, 8)
 var _switch_effects: Dictionary = {}
@@ -311,6 +315,7 @@ func switch_character(human_id: int) -> bool:
 	_play_switch_effect(human_id, new_character)
 
 	print("[SWITCHER] Player%d: %s -> %s" % [human_id, old_name, next_scene.resource_path.get_file()])
+	Sfx.play(Sfx.SWITCH)
 	character_switched.emit(human_id, old, new_character)
 
 	return true
@@ -342,7 +347,7 @@ func _play_switch_effect(human_id: int, character: Node2D) -> void:
 # Inactive ability cooldowns retain their remaining time rather than resetting.
 func _save_class_state(character: Node) -> void:
 	var snapshot: Dictionary = {}
-	for key in ["health", "max_health", "cooldowns", "attack_cooldowns", "paladin_cooldown_remaining"]:
+	for key in ["health", "max_health", "cooldowns", "attack_cooldowns", "paladin_cooldown_remaining", "heal_cd_left", "slash_cd_left", "buff_cd_left"]:
 		var data: Variant = character.get(key)
 		if data != null:
 			snapshot[key] = data.duplicate(true) if data is Dictionary else data
@@ -354,7 +359,7 @@ func _restore_class_state(character: Node, snapshot: Dictionary) -> void:
 		character.set("max_health", snapshot["max_health"])
 	if snapshot.has("health"):
 		character.set("health", clampi(int(snapshot["health"]), 0, int(character.get("max_health"))))
-	for key in ["cooldowns", "attack_cooldowns", "paladin_cooldown_remaining"]:
+	for key in ["cooldowns", "attack_cooldowns", "paladin_cooldown_remaining", "heal_cd_left", "slash_cd_left", "buff_cd_left"]:
 		if snapshot.has(key):
 			var data: Variant = snapshot[key]
 			character.set(key, data.duplicate(true) if data is Dictionary else data)

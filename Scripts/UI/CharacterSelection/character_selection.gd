@@ -10,7 +10,9 @@ const P2_BADGE = preload("res://Assets/UI/CharacterSelection/badge_p2.png")
 const DESIGN_SIZE := Vector2(952, 658)
 
 @export_range(0.5, 1.0, 0.01) var viewport_fit: float = 0.90
+## Entrance duration in seconds.
 @export_range(0.05, 0.8, 0.01) var entrance_duration: float = 0.22
+## Exit duration in seconds.
 @export_range(0.05, 0.8, 0.01) var exit_duration: float = 0.18
 
 @onready var shade: ColorRect = $Root/Shade
@@ -68,6 +70,7 @@ func _choose(character_id: String) -> void:
 		return
 	if character_id not in ["mage", "healer"]:
 		return
+	Sfx.play(Sfx.CLICK)
 	_pending_p1 = character_id
 	_render()
 	# Brief overlay/badge reveal; the cards never change size.
@@ -81,6 +84,7 @@ func _choose(character_id: String) -> void:
 func _clear() -> void:
 	if not _interactive or _submitting or _pending_p1.is_empty():
 		return
+	Sfx.play(Sfx.CLICK, 0.85)
 	_pending_p1 = ""
 	_render()
 
@@ -117,6 +121,7 @@ func _confirm() -> void:
 	_submitting = true
 	_interactive = false
 	_render()
+	Sfx.play(Sfx.CLICK)
 	selection_confirmed.emit(_pending_p1)
 
 func reject_confirmation() -> void:

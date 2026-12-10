@@ -113,12 +113,12 @@ class PoisonNode extends Node2D:
 			queue_free()
 			return
 
+		_tick += minf(delta, time_left)
 		time_left -= delta
-		_tick += delta
 		_time += delta
 
-		if _tick >= interval:
-			_tick = 0.0
+		while (_tick >= interval or is_equal_approx(_tick, interval)) and is_instance_valid(host) and host.get("dead") != true:
+			_tick = maxf(0.0, _tick - interval)
 			host.call("take_damage", damage)
 
 		if time_left <= 0.0:
@@ -154,12 +154,12 @@ class BurnNode extends Node2D:
 			queue_free()
 			return
 
+		_tick += minf(delta, time_left)
 		time_left -= delta
-		_tick += delta
 		_time += delta
 
-		if _tick >= interval:
-			_tick = 0.0
+		while (_tick >= interval or is_equal_approx(_tick, interval)) and is_instance_valid(host) and host.get("dead") != true:
+			_tick = maxf(0.0, _tick - interval)
 			GameStats.hit(host, damage, GameStats.source_id(self))
 
 		if time_left <= 0.0:

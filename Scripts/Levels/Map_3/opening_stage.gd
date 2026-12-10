@@ -13,16 +13,21 @@ enum OpeningState { MAP_3_ENTERED, CUTSCENE_SETUP, DIALOGUE_ACTIVE,
 @export_group("Map 3 opening")
 @export var opening_dialogue_enabled: bool = true
 @export var formation_position_offset := Vector2(60, -33)
+## Horizontal character spacing in pixels.
 @export_range(1.0, 400.0, 1.0) var horizontal_character_spacing: float = 112.0
+## Vertical character spacing in pixels.
 @export_range(1.0, 160.0, 1.0) var vertical_character_spacing: float = 48.0
 @export var aurelian_faces_left: bool = false
 @export var vaelis_faces_left: bool = false
 @export var elarith_faces_left: bool = false
 @export var sera_faces_left: bool = false
 @export var cutscene_camera_offset := Vector2.ZERO
+## Cutscene camera zoom relative to the base size or rate.
 @export_range(0.5, 3.0, 0.05) var cutscene_camera_zoom: float = 1.6
 @export var speaker_indicator_offset := Vector2(0, -42)
+## Dialogue text speed for the dialogue typewriter.
 @export_range(1.0, 120.0, 1.0) var dialogue_text_speed: float = 35.0
+## Fade duration in seconds.
 @export_range(0.05, 2.0, 0.05) var fade_duration: float = 0.3
 
 @onready var gameplay_hud = get_node_or_null("../GameplayHUD")

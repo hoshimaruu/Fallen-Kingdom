@@ -1,18 +1,27 @@
 extends Area2D
 
+## Speed in pixels per second.
 @export var speed: float = 450
-@export var damage: int = 40
+## Damage in hit points.
+@export var damage: int = 46
+## Max distance in pixels.
 @export var max_distance: float = 600.0
+## Size multiplier. A value of 1 uses the base value.
 @export var size_multiplier: float = 2.0
 #Piercing
 @export var pierce: bool = true
+## Maximum targets hit per projectile. Zero allows unlimited targets.
 @export var max_pierce_hits: int = 0
 
 # --- Wind / afterimage trail ---
 @export var wind_effect: bool = true
+## Wind interval in seconds.
 @export var wind_interval: float = 0.035
+## Wind fade time in seconds.
 @export var wind_fade_time: float = 0.25
+## Wind scale relative to the base size or rate.
 @export var wind_scale: float = 1.0
+## Opacity of the wind effect from zero to one.
 @export var wind_alpha: float = 0.35
 @export var wind_color: Color = Color(0.7, 0.9, 1.0, 1.0)
 
@@ -148,6 +157,7 @@ func _on_body_entered(body: Node) -> void:
 	if hit or body.is_in_group("players"):
 		return
 
+	Sfx.play(Sfx.ARROW_STRIKE, 0.7)
 	hit = true
 
 	if body.is_in_group("enemies"):

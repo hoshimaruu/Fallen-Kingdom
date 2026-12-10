@@ -11,6 +11,7 @@ extends Resource
 
 # Every scene in this list is spawned once per repeat.
 @export var enemy_scenes: Array[PackedScene] = []
+## Number of times to spawn the enemy list in this wave.
 @export_range(1, 20) var repeat: int = 1
 # Seconds between each enemy appearing (0 = all at once).
 @export var stagger_time: float = 0.3

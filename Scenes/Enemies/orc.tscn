@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bdy40qav1uh8h"]
 
+[ext_resource type="AudioStream" path="res://Assets/Audio/SFX/orc_cleave.wav" id="sfx_strike"]
 [ext_resource type="Script" uid="uid://ddpj038cuc60e" path="res://Scripts/Enemies/orc.gd" id="1_ny6sd"]
 [ext_resource type="Texture2D" uid="uid://7x1iwgauosnl" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Orc/Orc/Orc_Attack01.png" id="2_ny6sd"]
 [ext_resource type="Texture2D" uid="uid://jom7t77a4ayr" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Orc/Orc/Orc_Attack02.png" id="3_adlby"]
@@ -288,6 +289,10 @@ radius = 13.038404
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_ny6sd")
+attack2_damage = 24
+move_speed = 68.0
+max_health = 124
+strike_sound = ExtResource("sfx_strike")
 attack_damage = 15
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1978246744]

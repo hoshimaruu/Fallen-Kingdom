@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://glqment580nh"]
 
+[ext_resource type="AudioStream" path="res://Assets/Audio/SFX/maul.wav" id="sfx_strike"]
 [ext_resource type="Texture2D" uid="uid://uiyqmea8e0yq" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werebear/Werebear/Werebear_Attack01.png" id="1_7e7bs"]
 [ext_resource type="Script" uid="uid://drcijeuoboc15" path="res://Scripts/Enemies/warebear.gd" id="1_j52ha"]
 [ext_resource type="Texture2D" uid="uid://djn1x0bw4i68f" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werebear/Werebear/Werebear_Attack02.png" id="2_j52ha"]
@@ -422,6 +423,8 @@ animations = [{
 
 [node name="Warebear" type="CharacterBody2D" unique_id=1785966085]
 script = ExtResource("1_j52ha")
+max_health = 132
+strike_sound = ExtResource("sfx_strike")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=613227633]
 sprite_frames = SubResource("SpriteFrames_3owqy")

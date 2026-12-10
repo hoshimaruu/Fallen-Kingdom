@@ -11,8 +11,11 @@ const REFERENCE_VIEWPORT := Vector2(1920, 1080)
 @export var lowerboxes: Dictionary = {}
 @export var dialogue_font: Font
 @export_range(1.0, 120.0, 1.0) var typing_speed: float = 35.0
+## Entrance duration in seconds.
 @export_range(0.05, 2.0, 0.05) var entrance_duration: float = 0.35
+## Exit duration in seconds.
 @export_range(0.05, 2.0, 0.05) var exit_duration: float = 0.25
+## Entrance distance in pixels.
 @export_range(0.0, 400.0, 1.0) var entrance_distance: float = 100.0
 @export var skip_available: bool = true
 @export_range(0.0, 0.5, 0.01) var advance_debounce: float = 0.0
@@ -163,6 +166,7 @@ func _show_page() -> void:
 	if _panel_image != null and _panel_image.is_compressed():
 		_panel_image.decompress()
 	speaker_name.text = page["speaker"]
+	Sfx.play(Sfx.VOICE, 1.0, -19.0)
 	speaker_changed.emit(speaker_name.text)
 	dialogue_text.text = page["text"]
 	dialogue_text.visible_characters = 0

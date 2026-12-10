@@ -6,6 +6,7 @@ extends Node2D
 
 # --- Environment collision ---
 @export var enforce_environment_collision: bool = true
+## Collision layer mask for the level environment.
 @export_flags_2d_physics var environment_collision_layers: int = 1
 
 # --- Nodes ---
@@ -14,6 +15,7 @@ extends Node2D
 @export_group("Progression")
 @export var final_room: BattleRoom
 @export_file("*.tscn") var next_level_path: String = ""
+## Transition delay in seconds.
 @export_range(0.0, 10.0, 0.1) var transition_delay: float = 1.5
 var _transition_started: bool = false
 var _transition_preparing: bool = false

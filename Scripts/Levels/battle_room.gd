@@ -41,7 +41,9 @@ signal cleared
 @export var enemy_container: Node
 # true = start the fight right away when the level loads (ignores players).
 @export var start_on_ready: bool = false
+## Start delay in seconds.
 @export var start_delay: float = 1.0
+## Between waves delay in seconds.
 @export var between_waves_delay: float = 1.5
 # Seconds of warning ring before each enemy appears.
 @export var telegraph_time: float = 0.7
@@ -50,6 +52,7 @@ signal cleared
 @export var min_distance_from_players: float = 120.0
 # Random spawn spots keep this far from the room's edge.
 @export var spawn_margin: float = 48.0
+## Number of random enemy spawn positions to generate.
 @export var random_spawn_spots: int = 10
 # Optional: use your own Marker2D spots instead of random ones.
 @export var custom_spawn_points: Array[Marker2D] = []
@@ -65,6 +68,7 @@ signal cleared
 @export var require_all_players: bool = true
 # A player counts as inside when this far in from the room's edge.
 @export var start_margin: float = 24.0
+## Wall thickness in pixels.
 @export var wall_thickness: float = 32.0
 # Physics layer of the walls (the layer your map walls use).
 @export_flags_2d_physics var wall_layer: int = 16
@@ -81,7 +85,9 @@ signal cleared
 @export_group("Look")
 @export var locked_color: Color = Color(1.0, 0.25, 0.25, 0.9)
 @export var outline_color: Color = Color(0.4, 0.8, 1.0, 0.6)
+## Outline width in pixels.
 @export_range(1.0, 8.0, 0.5) var outline_width: float = 2.0
+## Opacity of the room fill from zero to one.
 @export_range(0.0, 0.5, 0.01) var fill_alpha: float = 0.08
 @export var show_outline_in_editor: bool = true
 # Show the room outline while playing, before the fight (handy for testing).

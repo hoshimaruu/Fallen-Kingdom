@@ -10,43 +10,65 @@ signal died(character)
 # MOVEMENT / HEALTH
 # =========================================================
 
+## Speed in pixels per second.
 @export var speed: float = 180.0
-@export var max_health: int = 100
+## Max health in hit points.
+@export var max_health: int = 180
+## Respawn time in seconds.
 @export var respawn_time: float = 3.0
 
 # =========================================================
 # ATTACK 1: TARGETED AOE
 # =========================================================
 
-@export var attack1_damage: int = 10
+## Attack1 damage in hit points.
+@export var attack1_damage: int = 20
 @export var aoe_effect_scene: PackedScene
+## Attack1 radius in pixels.
 @export var attack1_radius: float = 90.0
+## Attack1 size multiplier. A value of 1 uses the base value.
 @export var attack1_size_multiplier: float = 1.4
 @export var attack1_stagger: bool = true
+## Attack1 target range in pixels.
 @export var attack1_target_range: float = 400.0
+## Attack1 cast frame (zero-based animation index).
 @export var attack1_cast_frame: int = 2
+## Attack1 active start frame (zero-based animation index).
 @export var attack1_active_start_frame: int = 2
+## Attack1 active end frame (zero-based animation index).
 @export var attack1_active_end_frame: int = 5
 
 # =========================================================
 # ATTACK 2: HEAL
 # =========================================================
 
-@export var attack2_damage: int = 15
-@export var heal_amount: int = 30
+## Attack2 damage in hit points.
+@export var attack2_damage: int = 24
+## Seconds between successful healing casts.
+@export var heal_cooldown: float = 4.0
+var heal_cd_left: float = 0.0
+## HP restored per successful heal, capped at the target maximum.
+@export var heal_amount: int = 50
 @export var heal_effect_scene: PackedScene
+## Heal cast frame (zero-based animation index).
 @export var heal_cast_frame: int = 2
 
 # =========================================================
 # ATTACK 3: SUMMON PALADIN
 # =========================================================
 
-@export var attack3_damage: int = 18
+## Attack3 damage in hit points.
+@export var attack3_damage: int = 28
 @export var paladin_scene: PackedScene
+## Paladin cast frame (zero-based animation index).
 @export var paladin_cast_frame: int = 3
+## Paladin lifetime in seconds.
 @export var paladin_lifetime: float = 15.0
+## Paladin spawn offset in pixels.
 @export var paladin_spawn_offset: float = 50.0
-@export var paladin_cooldown: float = 20.0
+## Paladin cooldown in seconds.
+@export var paladin_cooldown: float = 16.0
+## Maximum Paladins owned by one Healer.
 @export var max_paladins: int = 1
 
 # =========================================================
@@ -66,6 +88,7 @@ signal died(character)
 # =========================================================
 
 @export var hit_flash_color: Color = Color(1.0, 0.25, 0.25, 1.0)
+## Hit flash time in seconds.
 @export var hit_flash_time: float = 0.25
 
 # --- Stagger ---
@@ -132,6 +155,7 @@ var act_attack3: String
 # =========================================================
 
 func _ready() -> void:
+	Sfx.connect_footsteps(animated_sprite, walk_animation)
 	add_to_group("players")
 	call_deferred("_ignore_other_players")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -315,6 +339,7 @@ func flash_red() -> void:
 # =========================================================
 
 func _physics_process(delta: float) -> void:
+	heal_cd_left = maxf(0.0, heal_cd_left - delta)
 	# The cooldown keeps counting down even while dead or hurt.
 	if paladin_cooldown_remaining > 0.0:
 		paladin_cooldown_remaining = maxf(paladin_cooldown_remaining - delta, 0.0)
@@ -567,6 +592,7 @@ func _spawn_aoe_on_nearest_enemy() -> void:
 		(effect as Node2D).scale = Vector2.ONE * attack1_size_multiplier
 
 	_spawn_container().add_child(effect)
+	Sfx.play(Sfx.MAGIC)
 
 	if effect is Node2D:
 		(effect as Node2D).global_position = target.global_position
@@ -583,7 +609,7 @@ func _spawn_aoe_on_nearest_enemy() -> void:
 # =========================================================
 
 func start_heal() -> void:
-	if not _can_start_attack(heal_cast_animation):
+	if heal_cd_left > 0.0 or not _can_start_attack(heal_cast_animation):
 		return
 
 	print("PLAYER ", player_id, " HEALER CASTING HEAL")
@@ -608,6 +634,8 @@ func heal_other_player() -> void:
 		" | HP: ", target.get("health"), "/", target.get("max_health")
 	)
 
+	heal_cd_left = heal_cooldown
+	Sfx.play(Sfx.HEAL)
 	_spawn_heal_effect(target)
 
 
@@ -760,6 +788,7 @@ func _summon_paladin() -> bool:
 	paladin.set("summoner", self)
 
 	_spawn_container().add_child(paladin)
+	Sfx.play(Sfx.SUMMON_CHORD)
 
 	var facing: Vector2 = Vector2.LEFT if animated_sprite.flip_h else Vector2.RIGHT
 	paladin.global_position = global_position + facing * paladin_spawn_offset
@@ -799,6 +828,8 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 
 	health = maxi(health - damage, 0)
 	GameStats.record_received(player_id, stats_hp_before - health)
+	if health > 0:
+		Sfx.play(Sfx.HIT)
 
 	print(
 		"PLAYER ", player_id,
@@ -865,6 +896,7 @@ func die() -> void:
 	hurt_id += 1
 	dead = true
 	GameStats.record_death(player_id)
+	Sfx.play(Sfx.DOWN)
 	hurt = false
 	attacking = false
 	current_attack = ""
@@ -902,6 +934,7 @@ func respawn() -> void:
 	_update_healthbar()
 	hurt_id += 1
 	dead = false
+	Sfx.play(Sfx.HEAL, 0.85)
 	hurt = false
 	attacking = false
 	current_attack = ""

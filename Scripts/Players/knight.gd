@@ -11,22 +11,33 @@ signal buff_ended
 @export var speed: float = 180.0
 
 # --- Health ---
-@export var max_health: int = 150
+@export var max_health: int = 240
+## Respawn time in seconds.
 @export var respawn_time: float = 3.0
 
 # --- Attack damage ---
-@export var attack1_damage: int = 10
+@export var attack1_damage: int = 30
 # Animation frame where the sword connects, and how long the hit stays active.
 @export var attack1_hit_frame: int = 2
+## Attack1 hit window in seconds.
 @export var attack1_hit_window: float = 0.2
 # Sword reach box in front of the knight (pixels). Bigger = easier to hit.
 @export var attack1_reach: float = 70.0
+## Attack1 height in pixels.
 @export var attack1_height: float = 70.0
+## Attack1 behind in pixels.
 @export var attack1_behind: float = 10.0
-@export var attack2_damage: int = 25
+## Seconds between piercing slash waves.
+@export var slash_cooldown: float = 3.0
+var slash_cd_left: float = 0.0
+## Horizontal spawn distance of a slash wave from the Knight, in pixels.
+@export var slash_spawn_offset: float = 35.0
+## Direct hit damage before the War Cry multiplier.
+@export var attack2_damage: int = 45
 
 # --- Knight slash (attack2 projectile) ---
 @export var slash_scene: PackedScene
+## Slash release frame (zero-based animation index).
 @export var slash_release_frame: int = 8
 
 # --- War Cry (attack3): a self buff ---
@@ -34,11 +45,13 @@ signal buff_ended
 # faster, takes less damage and cannot be staggered. Then it has a cooldown.
 # Frame of the attack3 animation where the buff starts.
 @export var buff_cast_frame: int = 2
+## Buff duration in seconds.
 @export var buff_duration: float = 8.0
 # Counted from the moment the buff starts (so it includes the buff itself).
-@export var buff_cooldown: float = 20.0
+@export var buff_cooldown: float = 16.0
 # Melee and the slash projectile: 1.5 = 50% more damage.
 @export var buff_damage_multiplier: float = 1.5
+## Buff speed multiplier. A value of 1 uses the base value.
 @export var buff_speed_multiplier: float = 1.3
 # Speed of all his animations while buffed (also makes the swings quicker).
 @export var buff_animation_speed: float = 1.25
@@ -52,6 +65,7 @@ signal buff_ended
 # Only for the code-drawn glow (when the scene has no Barrier node):
 # size and height of the ring around him.
 @export var aura_radius: float = 34.0
+## Aura height in pixels.
 @export var aura_height: float = 18.0
 
 # --- Attack area ---
@@ -59,6 +73,7 @@ signal buff_ended
 
 # --- Hit flash ---
 @export var hit_flash_color: Color = Color(1.0, 0.25, 0.25, 1.0)
+## Hit flash time in seconds.
 @export var hit_flash_time: float = 0.25
 
 # --- Stagger ---
@@ -122,6 +137,7 @@ var barrier: Node2D
 # =========================================================
 
 func _ready() -> void:
+	Sfx.connect_footsteps(animated_sprite, &"walk")
 	add_to_group("players")
 	call_deferred("_ignore_other_players")
 
@@ -256,6 +272,7 @@ func flash_red() -> void:
 # =========================================================
 
 func _physics_process(delta: float) -> void:
+	slash_cd_left = maxf(0.0, slash_cd_left - delta)
 	_update_buff(delta)
 
 	if dead or hurt:
@@ -306,6 +323,10 @@ func _attack_alive(id: int) -> bool:
 func start_attack(attack_name: String) -> void:
 	if attacking or hurt or dead:
 		return
+	if attack_name == "attack2":
+		if slash_cd_left > 0.0:
+			return
+		slash_cd_left = slash_cooldown
 
 	GameStats.record_skill(player_id)
 	attack_id += 1
@@ -366,6 +387,7 @@ func _melee_window(id: int) -> void:
 		if not _attack_alive(id):
 			return
 
+	Sfx.play(Sfx.SLASH)
 	var time_left: float = attack1_hit_window
 
 	while time_left > 0.0:
@@ -440,14 +462,15 @@ func fire_slash() -> void:
 		container = get_tree().current_scene
 
 	container.add_child(slash)
+	Sfx.play(Sfx.BLADE_WAVE)
 
 	var facing_direction := -1.0 if animated_sprite.flip_h else 1.0
 
-	slash.global_position = global_position + Vector2(facing_direction * 35.0, 0)
+	slash.global_position = global_position + Vector2(facing_direction * slash_spawn_offset, 0)
 	slash.direction = Vector2(facing_direction, 0)
 
-	if buffed and "damage" in slash:
-		slash.damage = roundi(float(slash.damage) * buff_damage_multiplier)
+	if "damage" in slash:
+		slash.damage = roundi(float(attack2_damage) * _damage_multiplier())
 
 	if facing_direction < 0:
 		slash.scale.x = -1
@@ -510,6 +533,7 @@ func _begin_buff() -> void:
 		_float_text(buff_text, buff_aura_color)
 
 	print("KNIGHT WAR CRY | %.1fs | DAMAGE x%.2f | SPEED x%.2f" % [buff_duration, buff_damage_multiplier, buff_speed_multiplier])
+	Sfx.play(Sfx.WAR_CRY)
 	buff_started.emit(buff_duration)
 
 
@@ -621,6 +645,8 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 	GameStats.record_block(player_id, mini(stats_raw_damage, stats_hp_before) - mini(maxi(damage, 0), stats_hp_before))
 	health = max(health - damage, 0)
 	GameStats.record_received(player_id, stats_hp_before - health)
+	if health > 0:
+		Sfx.play(Sfx.HIT)
 	print("KNIGHT HP: ", health, "/", max_health)
 	_update_healthbar()
 
@@ -667,6 +693,7 @@ func die() -> void:
 
 	dead = true
 	GameStats.record_death(player_id)
+	Sfx.play(Sfx.DOWN)
 	_death_ticket += 1
 	var death_ticket: int = _death_ticket
 	hurt = false
@@ -715,6 +742,7 @@ func respawn() -> void:
 	health = max_health
 	_update_healthbar()
 	dead = false
+	Sfx.play(Sfx.HEAL, 0.85)
 	hurt = false
 	hurt_id += 1
 	_clear_combat_state()

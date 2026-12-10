@@ -1,7 +1,10 @@
 extends Area2D
 
+## Speed in pixels per second.
 @export var speed: float = 550
-@export var damage: int = 20
+## Damage in hit points.
+@export var damage: int = 28
+## Max distance in pixels.
 @export var max_distance: float = 500.0
 
 var direction: Vector2 = Vector2.RIGHT
@@ -48,6 +51,7 @@ func _on_body_entered(body: Node) -> void:
 	if hit or body.is_in_group("players"):
 		return
 
+	Sfx.play(Sfx.ARROW_STRIKE)
 	hit = true
 
 	if body.is_in_group("enemies"):

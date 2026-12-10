@@ -67,9 +67,13 @@ enum MobVisibility { ALWAYS, AFTER_DAMAGE }
 
 @export_group("Feedback")
 @export var enable_feedback: bool = true
+## Damage delay in hit points.
 @export_range(0.0, 2.0, 0.05) var damage_delay: float = 0.20
+## Damage duration in seconds.
 @export_range(0.01, 2.0, 0.05) var damage_duration: float = 0.35
+## Healing duration in seconds.
 @export_range(0.01, 2.0, 0.05) var healing_duration: float = 0.25
+## Hit flash duration in seconds.
 @export_range(0.01, 1.0, 0.01) var hit_flash_duration: float = 0.10
 @export var critical_warning: bool = true
 @export_range(0.0, 1.0, 0.01) var critical_threshold: float = 0.25

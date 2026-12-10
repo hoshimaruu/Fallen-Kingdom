@@ -16,6 +16,7 @@ static func grant(hero: Node2D, template: AnimatedSprite2D, duration: float, str
 		shield.transform = template.transform
 		shield.z_index = 2
 		hero.add_child(shield)
+		Sfx.play(Sfx.SHIELD)
 		shield.play()
 	shield.remaining = duration
 	shield.reduction = clampf(strength, 0.0, 1.0)

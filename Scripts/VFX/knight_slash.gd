@@ -1,7 +1,10 @@
 extends Area2D
 
+## Speed in pixels per second.
 @export var speed: float = 450.0
+## Damage in hit points.
 @export var damage: int = 500
+## Max distance in pixels.
 @export var max_distance: float = 350.0
 
 # --- Piercing ---
@@ -12,6 +15,7 @@ extends Area2D
 
 # --- Burning ---
 @export var burn_enabled: bool = true
+## Burn damage in hit points.
 @export var burn_damage: int = 3
 @export var burn_interval: float = 0.5   # seconds between burn ticks
 @export var burn_duration: float = 3.0   # total burn time
@@ -85,6 +89,7 @@ func _on_body_entered(body: Node) -> void:
 
 	hit_ids.append(body_id)
 
+	Sfx.play(Sfx.BLADE_WAVE, 1.35, -16.0)
 	GameStats.hit(body, damage, GameStats.source_id(self))
 	print("[SLASH] HIT %s | DAMAGE: %d" % [body.name, damage])
 

@@ -14,14 +14,15 @@ extends Node
 #   await cine.title("THE KING UNBOUND")
 #   await cine.finish()          # bars out, camera back, removes itself
 
+const PhaseFrame = preload("res://Scripts/Systems/boss_phase_frame.gd")
+
 var bar_height: float = 0.0
 var title_color: Color = Color(1.0, 0.85, 0.35)
 var title_font_size: int = 52
 var caption_font_size: int = 22
 
 var _layer: CanvasLayer
-var _top: ColorRect
-var _bottom: ColorRect
+var _frame: ColorRect
 var _flash: ColorRect
 var _caption: Label
 var _title: Label
@@ -36,7 +37,7 @@ var _shake_token: int = 0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
-	_camera = get_viewport().get_camera_2d()
+	_camera = PhaseFrame.make_shot(self)
 
 	if _camera != null:
 		_camera_start_pos = _camera.global_position
@@ -48,10 +49,9 @@ func _ready() -> void:
 	add_child(_layer)
 
 	_screen = get_viewport().get_visible_rect().size
-	bar_height = _screen.y * 0.14
+	bar_height = _screen.y * 0.10
 
-	_top = _bar(Vector2(0.0, -bar_height))
-	_bottom = _bar(Vector2(0.0, _screen.y))
+	_frame = PhaseFrame.mount(_layer, title_color)
 
 	_flash = ColorRect.new()
 	_flash.color = Color(1.0, 1.0, 1.0, 0.0)
@@ -80,16 +80,6 @@ func _ready() -> void:
 	_layer.add_child(_title)
 
 
-func _bar(pos: Vector2) -> ColorRect:
-	var bar := ColorRect.new()
-	bar.color = Color.BLACK
-	bar.size = Vector2(_screen.x, bar_height)
-	bar.position = pos
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_layer.add_child(bar)
-	return bar
-
-
 # Waits real seconds, even in slow motion or while the game is paused.
 func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, true, false, true).timeout
@@ -97,15 +87,13 @@ func wait(seconds: float) -> void:
 
 func bars_in(seconds: float = 0.7) -> void:
 	var tween: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tween.tween_property(_top, "position:y", 0.0, seconds)
-	tween.tween_property(_bottom, "position:y", _screen.y - bar_height, seconds)
+	tween.tween_property(_frame, "modulate:a", 1.0, seconds)
 	await wait(seconds)
 
 
 func bars_out(seconds: float = 0.6) -> void:
 	var tween: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(_top, "position:y", -bar_height, seconds)
-	tween.tween_property(_bottom, "position:y", _screen.y, seconds)
+	tween.tween_property(_frame, "modulate:a", 0.0, seconds)
 	await wait(seconds)
 
 
@@ -167,11 +155,11 @@ func flash(peak: float = 0.9, fade_in: float = 0.1, fade_out: float = 0.55, colo
 func title(text: String, hold: float = 1.8) -> void:
 	_title.text = text
 	_title.pivot_offset = _title.size * 0.5
-	_title.scale = Vector2(1.6, 1.6)
+	_title.scale = Vector2(1.12, 1.12)
 
 	var pop: Tween = create_tween().set_parallel(true)
 	pop.tween_property(_title, "modulate:a", 1.0, 0.4)
-	pop.tween_property(_title, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pop.tween_property(_title, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	await wait(hold)
 

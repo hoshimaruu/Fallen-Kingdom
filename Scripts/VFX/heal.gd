@@ -1,7 +1,9 @@
 extends Node2D
 
+## HP restored per successful heal, capped at the target maximum.
 @export var heal_amount: int = 30
 @export var effect_animation: StringName = &"default"
+## Heal frame (zero-based animation index).
 @export var heal_frame: int = 1
 
 var target: Node2D

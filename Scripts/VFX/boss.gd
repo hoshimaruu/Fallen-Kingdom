@@ -21,12 +21,14 @@ extends Enemy
 # shortened, and a red tint, a pulsing aura and a banner show it.
 @export_group("Enrage")
 @export var enrage_enabled: bool = true
+## Enrage health ratio as a fraction of the full value.
 @export_range(0.01, 1.0) var enrage_health_ratio: float = 0.1
 # 0.5 = every cooldown is cut in half.
 @export_range(0.1, 1.0) var enrage_cooldown_multiplier: float = 0.5
 @export var enrage_tint: Color = Color(1.0, 0.55, 0.55, 1.0)
 @export var enrage_text: String = "ENRAGED!"
 @export var enrage_aura_color: Color = Color(1.0, 0.15, 0.1, 0.5)
+## Enrage aura radius in pixels.
 @export var enrage_aura_radius: float = 34.0
 # Where the aura sits (feet) and where the banner starts (above the head).
 @export var enrage_aura_offset: Vector2 = Vector2(0.0, 10.0)
@@ -73,7 +75,12 @@ class EnrageAura extends Node2D:
 # HOOKS
 # =========================================================
 
+func _scales_with_level() -> bool:
+	return false
+
+
 func _on_ready() -> void:
+	_scale_boss_health()
 	if is_boss:
 		stagger_immune = true
 

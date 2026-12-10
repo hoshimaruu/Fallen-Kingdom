@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bjvr1rky0tab0"]
 
+[ext_resource type="AudioStream" path="res://Assets/Audio/SFX/bone_strike.wav" id="sfx_strike"]
 [ext_resource type="Script" uid="uid://d0dbtclra6c5s" path="res://Scripts/Enemies/skeleton.gd" id="1_6ry3g"]
 [ext_resource type="Texture2D" uid="uid://bnodsof2yybqq" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Skeleton/Skeleton/Skeleton_Attack01.png" id="2_rjsu3"]
 [ext_resource type="Texture2D" uid="uid://dpp8v2aiichih" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Skeleton/Skeleton/Skeleton_Attack02.png" id="3_05oj5"]
@@ -337,7 +338,10 @@ scale = Vector2(2.5, 2.5)
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_6ry3g")
-attack_damage = 15
+attack_cooldown = 1.18
+move_speed = 99.0
+strike_sound = ExtResource("sfx_strike")
+attack_damage = 11
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1881810988]
 sprite_frames = SubResource("SpriteFrames_3owqy")

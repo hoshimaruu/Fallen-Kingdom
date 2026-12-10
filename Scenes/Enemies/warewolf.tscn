@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://uc0mjiwr8xe1"]
 
+[ext_resource type="AudioStream" path="res://Assets/Audio/SFX/claw.wav" id="sfx_strike"]
 [ext_resource type="Texture2D" uid="uid://56orhx0coey" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werewolf/Werewolf/Werewolf_Attack01.png" id="1_l6b7f"]
 [ext_resource type="Script" uid="uid://b2i41373ig8x0" path="res://Scripts/Enemies/warewolf.gd" id="1_vvf0k"]
 [ext_resource type="Texture2D" uid="uid://d1djhme00alef" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Werewolf/Werewolf/Werewolf_Attack02.png" id="2_vvf0k"]
@@ -357,6 +358,7 @@ scale = Vector2(2.5, 2.5)
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_vvf0k")
+strike_sound = ExtResource("sfx_strike")
 attack1_hit_frame = 5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=616307121]

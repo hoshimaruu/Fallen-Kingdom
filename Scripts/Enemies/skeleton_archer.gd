@@ -17,6 +17,7 @@ extends Enemy
 
 @export_group("Arrow")
 @export var arrow_scene: PackedScene
+## Arrow speed in pixels per second.
 @export var arrow_speed: float = 300.0
 # Seconds before an arrow that hit nothing disappears.
 @export var arrow_lifetime: float = 2.5
@@ -33,6 +34,7 @@ extends Enemy
 @export_group("Volley")
 # Every Nth shot is a volley. 0 = never.
 @export var volley_every: int = 3
+## Number of arrows in a single fan-shaped volley.
 @export_range(2, 7) var volley_arrows: int = 3
 # Angle between the first and the last arrow of a volley.
 @export_range(5.0, 120.0) var volley_spread_degrees: float = 36.0
@@ -42,9 +44,11 @@ extends Enemy
 @export var shoot_range: float = 360.0
 # He backs away when a player is closer than this.
 @export var retreat_distance: float = 140.0
+## Retreat speed scale relative to the base size or rate.
 @export_range(0.2, 1.5) var retreat_speed_scale: float = 0.9
 # Walks sideways between shots so he is harder to hit.
 @export var strafe: bool = true
+## Strafe speed scale relative to the base size or rate.
 @export_range(0.1, 1.0) var strafe_speed_scale: float = 0.45
 # Does not shoot if a wall is in the way: he moves to get a clear shot instead.
 @export var need_line_of_sight: bool = true
@@ -210,6 +214,7 @@ func _on_attack_hit(_damage: int) -> void:
 
 	var volley: bool = volley_every > 0 and attack_count % volley_every == 0
 	var count: int = volley_arrows if volley else 1
+	Sfx.play(Sfx.HEAVY_BOW if volley else Sfx.ARROW, 0.9, -15.0)
 
 	_log("SHOOT | %s" % ("VOLLEY x%d" % count if volley else "ARROW"))
 

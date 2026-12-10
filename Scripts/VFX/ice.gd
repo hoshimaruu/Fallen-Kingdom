@@ -1,9 +1,14 @@
 extends Area2D
 
+## Damage in hit points.
 @export var damage: int = 30
+## Active start frame (zero-based animation index).
 @export var active_start_frame: int = 2
+## Active end frame (zero-based animation index).
 @export var active_end_frame: int = 6
+## Size multiplier. A value of 1 uses the base value.
 @export var size_multiplier: float = 1.3
+## Freeze duration in seconds.
 @export var freeze_duration: float = 2.0
 @export var faces_right: bool = true
 
@@ -133,7 +138,7 @@ func check_target() -> void:
 		target.global_position
 	)
 
-	if distance <= maxf(hit_radius, 90.0):
+	if hit_radius > 0.0 and distance <= hit_radius:
 		hit_enemy(target)
 
 
@@ -199,6 +204,7 @@ func hit_enemy(enemy: Node) -> void:
 	print("================================")
 
 	if enemy.has_method("take_damage"):
+		Sfx.play(Sfx.ICE_SHATTER)
 		GameStats.hit(enemy, damage, GameStats.source_id(self))
 
 	if enemy.has_method("apply_freeze"):

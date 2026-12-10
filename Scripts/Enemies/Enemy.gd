@@ -28,21 +28,38 @@ signal damaged(enemy: Enemy, amount: int)
 # If he moved less than stuck_distance in stuck_check_time seconds while trying
 # to walk, he switches the side he goes around.
 @export var stuck_check_time: float = 0.5
+## Stuck distance in pixels.
 @export var stuck_distance: float = 5.0
 # If the enemy scene has a NavigationAgent2D child, and your level has a
 # navigation region, he follows real paths around walls instead.
 @export var use_navigation: bool = true
+## Nav repath time in seconds.
 @export var nav_repath_time: float = 0.25
 
 # --- Attack ---
 @export var attack_damage: int = 10
+## Attack2 damage in hit points.
 @export var attack2_damage: int = 20
 # Every Nth attack is the heavy attack2. 0 = never use attack2.
 @export var heavy_attack_every: int = 3
+## Attack1 hit frame (zero-based animation index).
 @export var attack1_hit_frame: int = 4
+## Attack2 hit frame (zero-based animation index).
 @export var attack2_hit_frame: int = 4
+## Attack range in pixels.
 @export var attack_range: float = 70.0
+## Attack cooldown in seconds.
 @export var attack_cooldown: float = 1.5
+
+# --- Difficulty curve ---
+# Regular enemies get tougher on each map so the game keeps ramping up:
+# Map 1 = base stats, Map 2 = base + 1 step, Map 3 = base + 2 steps.
+# Bosses and the Queen's bats opt out (they are tuned on their own).
+@export var scale_with_level: bool = true
+## Fraction of base HP added for each map after Map 1.
+@export_range(0.0, 1.0) var level_health_step: float = 0.4
+## Level damage step in hit points.
+@export_range(0.0, 1.0) var level_damage_step: float = 0.20
 
 # --- Targets ---
 @export var target_groups: Array[StringName] = [&"players", &"summons"]
@@ -63,6 +80,7 @@ signal damaged(enemy: Enemy, amount: int)
 # --- Animations ---
 @export var idle_animation: StringName = &"idle"
 @export var walk_animation: StringName = &"walk"
+@export var strike_sound: AudioStream = preload("res://Assets/Audio/SFX/slash.wav")
 @export var attack1_animation: StringName = &"attack1"
 @export var attack2_animation: StringName = &"attack2"
 @export var hurt_animation: StringName = &"hurt"
@@ -73,6 +91,7 @@ signal damaged(enemy: Enemy, amount: int)
 
 # --- Hit flash ---
 @export var hit_flash_color: Color = Color(1.0, 0.25, 0.25, 1.0)
+## Hit flash time in seconds.
 @export var hit_flash_time: float = 0.25
 
 # --- State ---
@@ -154,6 +173,8 @@ func _ready() -> void:
 	add_to_group("enemies")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 
+	Sfx.connect_footsteps(animated_sprite, walk_animation, Sfx.DASH if walk_animation == &"fly" else Sfx.FOOTSTEP)
+	_apply_level_scaling()
 	health = max_health
 	base_modulate = animated_sprite.modulate
 
@@ -176,6 +197,50 @@ func _ready() -> void:
 
 	_log("READY | HP: %d" % health)
 	_on_ready()
+
+
+# 0 = Map 1, 1 = Map 2, 2 = Map 3. Unknown scenes count as Map 1.
+static func map_tier(tree: SceneTree) -> int:
+	var scene: Node = tree.current_scene if tree != null else null
+	if scene == null:
+		return 0
+	var path: String = scene.scene_file_path.to_lower()
+	for i in 3:
+		if path.contains("map_%d" % (i + 1)):
+			return i
+	return 0
+
+
+func _scales_with_level() -> bool:
+	return scale_with_level
+
+
+## Health added per additional controlled player at the start of a boss fight.
+@export_range(0.0, 1.0) var boss_health_per_extra_player: float = 0.9
+var boss_party_multiplier: float = 1.0
+
+
+func _scale_boss_health() -> void:
+	var seats: Dictionary = {}
+	for actor in get_tree().get_nodes_in_group("players"):
+		if actor.get("controlled") == true and int(actor.get("player_id")) > 0:
+			seats[int(actor.get("player_id"))] = true
+	boss_party_multiplier = 1.0 + maxi(seats.size() - 1, 0) * boss_health_per_extra_player
+	max_health = roundi(float(max_health) * boss_party_multiplier)
+	health = max_health
+
+
+func _apply_level_scaling() -> void:
+	if not _scales_with_level():
+		return
+	var tier: int = map_tier(get_tree())
+	if tier <= 0:
+		return
+	var hp_mult: float = 1.0 + level_health_step * float(tier)
+	var dmg_mult: float = 1.0 + level_damage_step * float(tier)
+	max_health = int(round(float(max_health) * hp_mult))
+	attack_damage = int(round(float(attack_damage) * dmg_mult))
+	attack2_damage = int(round(float(attack2_damage) * dmg_mult))
 
 
 func _log(message: String) -> void:
@@ -622,6 +687,8 @@ func start_attack(target: Node2D) -> void:
 		return
 
 	if not damage_dealt:
+		if strike_sound != null:
+			Sfx.play(strike_sound, 0.78 if heavy else 1.0, -16.0)
 		_on_attack_hit(damage)
 
 	await animated_sprite.animation_finished
@@ -688,6 +755,7 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 
 	_log("TOOK DAMAGE: %d | HP: %d/%d" % [damage, health, max_health])
 
+	Sfx.play(Sfx.HIT, 0.8, -16.0)
 	damaged.emit(self, damage)
 
 	if health <= 0:
@@ -711,6 +779,7 @@ func die() -> void:
 		return
 
 	dead = true
+	Sfx.play(Sfx.DOWN, 0.8, -17.0)
 
 	attack_id += 1
 	hurt_id += 1

@@ -8,6 +8,9 @@ const DialoguePixelFont = preload("res://Scripts/UI/Dialogue/dialogue_pixel_font
 
 func _ready() -> void:
 	hint.add_theme_font_override("font", DialoguePixelFont.create_font())
+	if switcher == null:
+		hint.hide()
+		return
 	switcher.story_availability_changed.connect(_refresh)
 	call_deferred("_refresh")
 

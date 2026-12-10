@@ -1,0 +1,1294 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fallen Kingdom combat balance</title><style>body{font:16px/1.5 system-ui;color:#202329;max-width:1180px;margin:auto;padding:24px;background:#faf9f6}h1,h2{line-height:1.15}h2{margin-top:2em}table{border-collapse:collapse;font-size:.9em;width:100%;background:white}th,td{padding:6px 9px;text-align:left;vertical-align:top;border-bottom:1px solid #d5d3cd;overflow-wrap:anywhere}th{background:#283844;color:white}tr:nth-child(even){background:#f0f4f5}details{margin:1.5em 0}summary{font-weight:bold;cursor:pointer}</style><h1>Fallen Kingdom combat balance</h1>
+<p>Godot 4.7.2 • Map 1 through Map 3 • Durations below are estimates in seconds. HP, skill values and animation timings come from this checkout. Attack uptime, aiming and grouped target counts are modeling assumptions.</p>
+<h2>Class damage and focused-fire time</h2>
+<p>Base movement is 180 px/s for every hero. Knight has 150 HP and 25% damage reduction during War Cry. Archer has 100 HP and a 600 px/s dash; Mage has 100 HP and crowd control; Healer has 120 HP and teammate healing. Each rotation treats the character as busy for its full attack animation. Casts replace basic attacks during that time. The area column totals damage across three simultaneously reachable enemies. Projectiles that stop at their first target contribute once. A single-target summon contributes once. Effects that refresh use one burn stream per target. No dodging, healing, travel time, crowd control or misses are charged here.</p>
+<table><thead><tr><th>Class</th><th>Single-target DPS</th><th>3-target DPS</th><th>Rotation and assumptions</th></tr></thead><tbody>
+<tr><td>Knight</td><td>28.8</td><td>86.5</td><td>18 melee / 1.0 s. Wave every 5 s consumes 1.1 s and deals 25 + 6 × 3 burn. In 8/20 s of War Cry, melee/wave direct hits become 27/38 and animations play at 1.25×. Charge 0.4 s per cast.</td></tr>
+<tr><td>Archer</td><td>32.0</td><td>41.2</td><td>(1 − 1.2/10) × 28/0.9 + 46/10. Heavy arrows pierce lined-up targets.</td></tr>
+<tr><td>Mage</td><td>29.9</td><td>62.7</td><td>(1 − 0.6/3 − 0.6/15) × 16/0.9 + 30/3 + (60 + 6 × 6)/15. Ice and meteor reach all three. Meteor ground refresh can extend burn beyond this estimate.</td></tr>
+<tr><td>Healer</td><td>21.7</td><td>47.1</td><td>(1 − 0.9/20) × 12/0.9 + (15/20) × 15 / mean(1.2, 1.2, 1.375). Paladin attacks one enemy. A 30 HP heal costs a 0.6 s cast and has a 5 s cooldown.</td></tr>
+</tbody></table>
+<p>Regular enemy time = rounded map HP / single-target DPS. Each group of three columns shows Maps 1 / 2 / 3. These are sustained rotation equivalents. The first hit, a ready meteor, an out-of-range Paladin or missed attacks can change an individual kill substantially.</p>
+<table><thead><tr><th>Enemy</th><th>HP on Maps 1 / 2 / 3</th><th>Knight</th><th>Archer</th><th>Mage</th><th>Healer</th></tr></thead><tbody>
+<tr><td>Orc</td><td>124 / 174 / 223</td><td>4.3 / 6.0 / 7.7</td><td>3.9 / 5.4 / 7.0</td><td>4.1 / 5.8 / 7.5</td><td>5.7 / 8.0 / 10.3</td></tr>
+<tr><td>Skeleton</td><td>100 / 140 / 180</td><td>3.5 / 4.9 / 6.2</td><td>3.1 / 4.4 / 5.6</td><td>3.3 / 4.7 / 6.0</td><td>4.6 / 6.5 / 8.3</td></tr>
+<tr><td>Skeleton archer</td><td>90 / 126 / 162</td><td>3.1 / 4.4 / 5.6</td><td>2.8 / 3.9 / 5.1</td><td>3.0 / 4.2 / 5.4</td><td>4.2 / 5.8 / 7.5</td></tr>
+<tr><td>Slime</td><td>100 / 140 / 180</td><td>3.5 / 4.9 / 6.2</td><td>3.1 / 4.4 / 5.6</td><td>3.3 / 4.7 / 6.0</td><td>4.6 / 6.5 / 8.3</td></tr>
+<tr><td>Warewolf</td><td>100 / 140 / 180</td><td>3.5 / 4.9 / 6.2</td><td>3.1 / 4.4 / 5.6</td><td>3.3 / 4.7 / 6.0</td><td>4.6 / 6.5 / 8.3</td></tr>
+<tr><td>Warebear</td><td>132 / 185 / 238</td><td>4.6 / 6.4 / 8.3</td><td>4.1 / 5.8 / 7.4</td><td>4.4 / 6.2 / 8.0</td><td>6.1 / 8.5 / 11.0</td></tr>
+<tr><td>Queen bat</td><td>25</td><td>0.9</td><td>0.8</td><td>0.8</td><td>1.2</td></tr>
+</tbody></table>
+<p>Goal bands are 3–6, 5–8 and 6–10 s. The archer enemy and summoned bat are fragile exceptions. A support character focusing a bear takes longer. The map factor is 1 + 0.40 × tier for HP and 1 + 0.20 × tier for damage, with tier 0, 1 or 2.</p>
+<h2>Boss time by party and class</h2>
+<p>HP multiplier = 1 + 0.90 × (distinct controlled seats − 1), snapshotted at spawn. The King uses it again for his second health bar. Effective damage time assumes 70% attack uptime on General, Bishop and King and 75% on Queen outside her shield. Queen phase two assumes 40% exposure and 1.5× exposed damage. Damage budgets are 2,510, 3,760, 3,820 + 1,200, and 3,860 × (1 + 0.60 + 0.20). Add the 90 s survival phase once. Intro dialogue, cinematics and deaths are excluded. Shared burns refresh and can lower actual combined DPS.</p>
+<table><thead><tr><th>Seats</th><th>Damage profile</th><th>General (s)</th><th>Bishop (s)</th><th>King (s)</th><th>Queen incl. Last Stand (s)</th></tr></thead><tbody>
+<tr><td>1</td><td>Knight × 1</td><td>124.4</td><td>186.3</td><td>248.8</td><td>438.1</td></tr>
+<tr><td>1</td><td>Archer × 1</td><td>112.1</td><td>168.0</td><td>224.3</td><td>403.8</td></tr>
+<tr><td>1</td><td>Mage × 1</td><td>119.9</td><td>179.6</td><td>239.8</td><td>425.5</td></tr>
+<tr><td>1</td><td>Healer × 1</td><td>165.4</td><td>247.8</td><td>330.9</td><td>553.0</td></tr>
+<tr><td>1</td><td>Knight</td><td>124.4</td><td>186.3</td><td>248.8</td><td>438.1</td></tr>
+<tr><td>2</td><td>Knight × 2</td><td>118.2</td><td>177.0</td><td>236.3</td><td>420.7</td></tr>
+<tr><td>2</td><td>Archer × 2</td><td>106.5</td><td>159.6</td><td>213.0</td><td>388.2</td></tr>
+<tr><td>2</td><td>Mage × 2</td><td>113.9</td><td>170.6</td><td>227.8</td><td>408.8</td></tr>
+<tr><td>2</td><td>Healer × 2</td><td>157.2</td><td>235.4</td><td>314.3</td><td>529.9</td></tr>
+<tr><td>2</td><td>Knight + Archer</td><td>112.0</td><td>167.8</td><td>224.1</td><td>403.6</td></tr>
+<tr><td>4</td><td>Knight × 4</td><td>115.1</td><td>172.4</td><td>230.1</td><td>412.0</td></tr>
+<tr><td>4</td><td>Archer × 4</td><td>103.7</td><td>155.4</td><td>207.4</td><td>380.3</td></tr>
+<tr><td>4</td><td>Mage × 4</td><td>110.9</td><td>166.1</td><td>221.8</td><td>400.4</td></tr>
+<tr><td>4</td><td>Healer × 4</td><td>153.0</td><td>229.2</td><td>306.1</td><td>518.3</td></tr>
+<tr><td>4</td><td>Knight + Archer + Mage + Healer</td><td>118.0</td><td>176.8</td><td>236.1</td><td>420.4</td></tr>
+</tbody></table>
+<p>Duplicate-class rows isolate class damage mathematically. Campaign recruitment assigns exclusive classes to P1/P2 and several encounter gates require both. The 1- and 4-seat cases test combat scaling. They do not certify full campaign progression. The shield window, player skill and boss repositioning warrant real party playtests.</p>
+<h2>Incoming damage and survivability</h2>
+<p>Hits survived = ceil(full HP / hit damage) − 1. The following hit is lethal. Columns use Knight 150, Archer 100, Mage 100 and Healer 120 HP. Each regular-enemy row shows its strongest direct hit and an uninterrupted all-hits-land cycle. Normal/heavy cadence is [(N−1) × normal + heavy] / [(N−1) × normal animation + heavy animation + N × cooldown]. The wolf’s separate dash, archer volleys, interruptions and movement change delivered DPS.</p>
+<table><thead><tr><th>Enemy</th><th>Map</th><th>Normal / heavy</th><th>Contact DPS</th><th>Knight</th><th>Archer</th><th>Mage</th><th>Healer</th></tr></thead><tbody>
+<tr><td>Orc</td><td>1</td><td>15 / 24</td><td>6.7</td><td>6</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Orc</td><td>2</td><td>18 / 29</td><td>8.0</td><td>5</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td>Orc</td><td>3</td><td>21 / 34</td><td>9.4</td><td>4</td><td>2</td><td>2</td><td>3</td></tr>
+<tr><td>Skeleton</td><td>1</td><td>11 / 20</td><td>7.1</td><td>7</td><td>4</td><td>4</td><td>5</td></tr>
+<tr><td>Skeleton</td><td>2</td><td>13 / 24</td><td>8.5</td><td>6</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Skeleton</td><td>3</td><td>15 / 28</td><td>9.8</td><td>5</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td>Skeleton archer</td><td>1</td><td>12</td><td>4.8</td><td>12</td><td>8</td><td>8</td><td>9</td></tr>
+<tr><td>Skeleton archer</td><td>2</td><td>14</td><td>5.6</td><td>10</td><td>7</td><td>7</td><td>8</td></tr>
+<tr><td>Skeleton archer</td><td>3</td><td>17</td><td>6.8</td><td>8</td><td>5</td><td>5</td><td>7</td></tr>
+<tr><td>Slime</td><td>1</td><td>10 / 15</td><td>5.6</td><td>9</td><td>6</td><td>6</td><td>7</td></tr>
+<tr><td>Slime</td><td>2</td><td>12 / 18</td><td>6.7</td><td>8</td><td>5</td><td>5</td><td>6</td></tr>
+<tr><td>Slime</td><td>3</td><td>14 / 21</td><td>7.8</td><td>7</td><td>4</td><td>4</td><td>5</td></tr>
+<tr><td>Warewolf</td><td>1</td><td>10 / 20</td><td>4.8</td><td>7</td><td>4</td><td>4</td><td>5</td></tr>
+<tr><td>Warewolf</td><td>2</td><td>12 / 24</td><td>5.7</td><td>6</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Warewolf</td><td>3</td><td>14 / 28</td><td>6.7</td><td>5</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td>Warebear</td><td>1</td><td>10 / 20</td><td>4.8</td><td>7</td><td>4</td><td>4</td><td>5</td></tr>
+<tr><td>Warebear</td><td>2</td><td>12 / 24</td><td>5.7</td><td>6</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>Warebear</td><td>3</td><td>14 / 28</td><td>6.7</td><td>5</td><td>3</td><td>3</td><td>4</td></tr>
+<tr><td>Queen bat</td><td>Exempt</td><td>5</td><td>3.1</td><td>29</td><td>19</td><td>19</td><td>23</td></tr>
+</tbody></table>
+<p>Boss AI chooses moves by range, cooldown, phase and available targets. The scenario DPS below describes repeated exposure to the stated move. One unconditional fight-wide incoming DPS number would require a player movement and avoidance policy. Direct hits and lingering damage are separate. Class survival columns count repeated direct hits only.</p>
+<table><thead><tr><th>Boss</th><th>Move</th><th>Direct HP</th><th>Scenario DPS</th><th>Knight</th><th>Archer</th><th>Mage</th><th>Healer</th><th>Calculation</th></tr></thead><tbody>
+<tr><td>General</td><td>Slash</td><td>12</td><td>4.2</td><td>12</td><td>8</td><td>8</td><td>9</td><td>12 / (0.875 s animation + 2 s recovery)</td></tr>
+<tr><td>General</td><td>Lance</td><td>20</td><td>4.4</td><td>7</td><td>4</td><td>4</td><td>5</td><td>20 / (1 s animation + 3.5 s recovery), excluding lunge travel</td></tr>
+<tr><td>Bishop</td><td>Green fire</td><td>22</td><td>4.2</td><td>6</td><td>4</td><td>4</td><td>5</td><td>(22 + 4 poison ticks × 3) / 8 s cooldown, upper rate</td></tr>
+<tr><td>Bishop</td><td>Swirl orb</td><td>16</td><td>18.0</td><td>9</td><td>6</td><td>6</td><td>7</td><td>16 per contact + 2 poison/s during sustained contact at the 1 s contact limit</td></tr>
+<tr><td>King</td><td>Wide slash</td><td>28</td><td>11.2</td><td>5</td><td>3</td><td>3</td><td>4</td><td>28 / 2.5 s cooldown ceiling</td></tr>
+<tr><td>King</td><td>God Descent</td><td>48</td><td>Pattern</td><td>3</td><td>2</td><td>2</td><td>2</td><td>Telegraphed phase action. A single hit removes 48% of a 100 HP hero.</td></tr>
+<tr><td>King</td><td>Phase-two flash slash</td><td>16</td><td>10.0</td><td>9</td><td>6</td><td>6</td><td>7</td><td>round(20 × 0.80) / 1.6 s cooldown ceiling</td></tr>
+<tr><td>Queen</td><td>Fireball</td><td>20</td><td>10.9</td><td>7</td><td>4</td><td>4</td><td>5</td><td>(20 + 6 burn ticks × 3) / 3.5 s for a single-projectile pattern</td></tr>
+<tr><td>Queen</td><td>Flame burst</td><td>18</td><td>4.5</td><td>8</td><td>5</td><td>5</td><td>6</td><td>(18 + 6 × 3) / 8 s cooldown</td></tr>
+<tr><td>Queen</td><td>Meteor</td><td>28</td><td>Pattern</td><td>5</td><td>3</td><td>3</td><td>4</td><td>28 direct + up to 24 burn before additional ground refreshes</td></tr>
+<tr><td>Queen</td><td>Last Stand meteor</td><td>36</td><td>Pattern</td><td>4</td><td>2</td><td>2</td><td>3</td><td>36 direct + up to 24 burn = 60 HP if the target exits the burning ground.</td></tr>
+<tr><td>Queen</td><td>Last Stand nova</td><td>20</td><td>Pattern</td><td>7</td><td>4</td><td>4</td><td>5</td><td>20 direct; safe lanes permit evasion.</td></tr>
+<tr><td>Queen</td><td>Last Stand spiral</td><td>12</td><td>Pattern</td><td>12</td><td>8</td><td>8</td><td>9</td><td>round(20 × 0.60) = 12 direct, plus refreshed burn.</td></tr>
+<tr><td>General</td><td>Normal dash</td><td>10</td><td>1.0</td><td>14</td><td>9</td><td>9</td><td>11</td><td>Scene override: 10 / 10 s availability ceiling.</td></tr>
+<tr><td>General</td><td>Ultimate bash</td><td>15</td><td>Pattern</td><td>9</td><td>6</td><td>6</td><td>7</td><td>One contact per bash.</td></tr>
+<tr><td>General</td><td>Spike shield</td><td>8</td><td>13.3</td><td>18</td><td>12</td><td>12</td><td>14</td><td>8 / 0.6 s while touching shield.</td></tr>
+<tr><td>General</td><td>Ultimate dash</td><td>12</td><td>Pattern</td><td>12</td><td>8</td><td>8</td><td>9</td><td>12 per dash; three dashes in the authored sequence.</td></tr>
+<tr><td>King</td><td>Ground slam</td><td>20</td><td>Pattern</td><td>7</td><td>4</td><td>4</td><td>5</td><td>One direct hit per impact.</td></tr>
+<tr><td>King</td><td>Falling debris</td><td>12</td><td>Pattern</td><td>12</td><td>8</td><td>8</td><td>9</td><td>Per individual debris strike.</td></tr>
+<tr><td>King</td><td>Phase-two dash</td><td>21</td><td>6.6</td><td>7</td><td>4</td><td>4</td><td>5</td><td>round(26 × 0.80) / 3.2 s cooldown ceiling.</td></tr>
+<tr><td>King</td><td>Phase-two flurry</td><td>16</td><td>7.1</td><td>9</td><td>6</td><td>6</td><td>7</td><td>Four strikes × round(20 × 0.80) / 9 s cooldown ceiling if all connect.</td></tr>
+<tr><td>Queen</td><td>How Cold</td><td>6</td><td>Pattern</td><td>24</td><td>16</td><td>16</td><td>19</td><td>6 per contact, plus crowd control.</td></tr>
+<tr><td>Queen</td><td>Burning ground</td><td>3</td><td>6.0</td><td>49</td><td>33</td><td>33</td><td>39</td><td>3 burn damage per 0.5 s at base settings, refreshed while standing in fire.</td></tr>
+</tbody></table>
+<h2>Wave progression</h2>
+<table><thead><tr><th>Map</th><th>Area 1 enemies per wave</th><th>Area 2 enemies per wave</th><th>Regular waves, before → after</th><th>Area 3</th></tr></thead><tbody>
+<tr><td>1</td><td>3</td><td>4, 3</td><td>3 → 3</td><td>General</td></tr>
+<tr><td>2</td><td>6, 6</td><td>6, 6, 5</td><td>3 → 5</td><td>Bishop</td></tr>
+<tr><td>3</td><td>8, 8, 8</td><td>8, 8, 8, 7</td><td>3 → 7</td><td>King and Queen story encounters</td></tr>
+</tbody></table>
+<p>Room resources retain their enemy types, staggered spawn positions and clear gates. Map 2 repeats increased from 2, 2, 4 to 3, 3, 5. Map 3 repeats increased from 3, 3, 4 to 4, 4, 7. The boss waves are unique.</p>
+<h2>Balance change sheet</h2>
+<table><thead><tr><th>Owner / field</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Knight attack1_damage</td><td>10</td><td>18</td><td>Pay for melee exposure without making the basic attack eclipse the Archer.</td></tr>
+<tr><td>Knight slash fallback / assigned hit</td><td>500 / projectile default</td><td>25 / attack2_damage × War Cry</td><td>Cast now owns the damage and the projectile fallback matches.</td></tr>
+<tr><td>Knight slash_cooldown</td><td>Animation only</td><td>5 s</td><td>Give a piercing 25 + 18 burn wave a different cadence from melee.</td></tr>
+<tr><td>Archer max_health / Mage max_health / Healer max_health</td><td>80 / 70 / 100 script</td><td>100 / 100 / 120</td><td>Match the HP already used by their playable scenes.</td></tr>
+<tr><td>Archer basic / heavy; arrow fallback basic / heavy</td><td>15 / 25; 20 / 40</td><td>28 / 46; 28 / 46</td><td>Highest steady ranged single-target damage.</td></tr>
+<tr><td>Mage basic and fireball fallback</td><td>20</td><td>16</td><td>Reserve most area output for ice and meteor.</td></tr>
+<tr><td>Healer bonk and area fallback</td><td>10</td><td>12</td><td>Raise support’s damage floor between summons.</td></tr>
+<tr><td>Healer attack3_damage / Paladin damage</td><td>18 / 18</td><td>15 / 15</td><td>Compensate for stronger bonk; summoned DPS remains conditional.</td></tr>
+<tr><td>Healer heal_cooldown</td><td>Animation only</td><td>5 s</td><td>Limit sustained healing to about 6 HP/s.</td></tr>
+<tr><td>Mage summon damage default</td><td>12</td><td>20</td><td>Match its standalone scene. The current Mage loadout casts meteor.</td></tr>
+<tr><td>Regular level_health_step</td><td>0.25</td><td>0.40</td><td>Move later regular kills toward their target time windows.</td></tr>
+<tr><td>Orc HP / speed / heavy damage</td><td>100 / 80 / 20</td><td>124 / 68 / 24</td><td>Slow front-line enemy with a heavier punish.</td></tr>
+<tr><td>Skeleton speed / basic / cooldown</td><td>80 / 15 / 1.5</td><td>99 / 11 / 1.18</td><td>Faster pressure with smaller individual hits.</td></tr>
+<tr><td>Skeleton archer HP / warebear HP</td><td>45 / 100</td><td>90 / 132</td><td>Keep a ranged threat fragile and give the bear a longer engagement.</td></tr>
+<tr><td>Boss max HP, General / Bishop / King / Queen</td><td>500 / 600 / 900 / 700</td><td>2510 / 3760 / 3820 / 3860</td><td>Budget active damage time across phases and avoid a four-seat damage race.</td></tr>
+<tr><td>boss_health_per_extra_player</td><td>0</td><td>0.90</td><td>Two seats receive 1.90× HP and four seats 3.70×.</td></tr>
+<tr><td>King phase_two_health</td><td>420</td><td>1200</td><td>Allocate a second bar within the 5,020 HP solo fight.</td></tr>
+<tr><td>King wide slash / God Descent</td><td>32 / 55</td><td>28 / 48</td><td>Full-health casters survive three wide slashes or two ultimate hits.</td></tr>
+<tr><td>Bishop orb / green fire / green fire poison</td><td>10 / 20 / 5</td><td>16 / 22 / 3</td><td>Raise direct-hit pressure and lower lingering fire poison; close contact with green fire totals 34 HP.</td></tr>
+<tr><td>Queen fireball / Last Stand timer</td><td>16 / 10 s scene override</td><td>20 / 90 s</td><td>Increase Map 3 direct pressure and restore the survival timer.</td></tr>
+<tr><td>Queen Last Stand meteor</td><td>40 + 24 burn</td><td>36 + 24 burn</td><td>Limit the telegraphed hit plus its full burn to 60% of a 100 HP caster who leaves the ground effect.</td></tr>
+<tr><td>King phase-two starting timers</td><td>0.6 / 1.5 / 4 s literals</td><td>Same, exported</td><td>Tune availability of wide slash, dash and flurry on revival.</td></tr>
+<tr><td>Knight slash spawn offset</td><td>35 px literal</td><td>35 px exported</td><td>Expose the wave origin independently of melee reach.</td></tr>
+<tr><td>Input action seat limit</td><td>2</td><td>4</td><td>Unrestricted encounters can register P3 and P4 on separate gamepads. The authored campaign intentionally retains two seats.</td></tr>
+<tr><td>Queen phase-two starting timers</td><td>2 / 4 / 3 / 5 s literals</td><td>Same, exported</td><td>Tune the first fireball, skill, teleport and flame burst independently.</td></tr>
+<tr><td>Paladin and Mage summon reach tolerance</td><td>1.5× literal</td><td>1.5× exported</td><td>Preserve hit distance at contact while exposing it for tuning.</td></tr>
+<tr><td>Encounter wave repeats and counts</td><td>See wave table</td><td>See wave table</td><td>Increase both wave size and count across the two combat rooms.</td></tr>
+</tbody></table>
+<h2>Bug list and source locations</h2>
+<table><thead><tr><th>File and line</th><th>Observed problem and correction</th></tr></thead><tbody>
+<tr><td>Scripts/UI/story_switch_hint.gd:11</td><td>Standalone hint scene tried to connect a signal on a null parent. It hides itself until placed under its required switcher.</td></tr>
+<tr><td>Scripts/Players/knight.gd:473</td><td>Wave damage inherited a 500 HP projectile fallback. Both normal and buffed attacks now read the Knight’s exported value.</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn:937</td><td>The production scene shortened the survival timer to 10 s. Restored the specified 90 s.</td></tr>
+<tr><td>Scripts/Bosses/king.gd:1731</td><td>The second health bar could discard co-op scaling. It uses the same encounter multiplier as phase one.</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:3463</td><td>Meteor direct damage passed through the boss damage multiplier twice for non-default Inspector values. The shared hit handler now applies it once.</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1230</td><td>Spiral projectiles ignored the Last Stand damage scale. They now use it with their fireball fraction.</td></tr>
+<tr><td>Scripts/VFX/ice.gd:141</td><td>The selected target was hit at up to 90 px even with a smaller or zero Inspector radius. It now follows the same reach rule as other targets.</td></tr>
+<tr><td>Scripts/VFX/StatusEffect.gd:116</td><td>Poison and burn discarded leftover time and could skip ticks on long frames. Both accumulate elapsed active time and process complete intervals.</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:350</td><td>Switching could reset War Cry and the added ability cooldowns. Class snapshots now preserve them. The Map 2 and 3 retry snapshots use the same fields.</td></tr>
+<tr><td>Scripts/UI/HUD/player_hud.gd:89</td><td>Skill HUD read a PartyShield node and duration for War Cry. It now displays the real ability and cooldown.</td></tr>
+<tr><td>Scripts/UI/skill_key_hint.gd:183</td><td>The alternate controls display also labeled War Cry as Party Shield and omitted its cooldown. Both HUDs now display wave and healing cooldowns.</td></tr>
+</tbody></table>
+<h2>Scoring and encounter context</h2>
+<p>The story leaderboard continues to score P1 and P2. Stage and boss credit cap at nine and four. A full clear caps at 10,000 points, with grade boundaries of 5,500 (C), 7,000 (B), 8,500 (A) and 9,500 (S). The time component awards full credit through 1,800 active seconds and reaches zero at 5,400. The model estimates 907.6 seconds for all four bosses with Knight and Archer, leaving about 892 seconds for regular rooms and travel inside the full-credit window. The model does not predict a final score or account for wipes.</p>
+<h2>Combat tuning and Inspector inventory</h2>
+<p>The table below includes project script numeric exports, boolean switches and vector settings, followed by saved Inspector overrides attached to gameplay nodes and encounter resources. Script defaults are inherited unless a scene row overrides them. Scene sections name the node or subresource to select in the Inspector. Animation timing rows give the weighted frame duration divided by SpriteFrames FPS. Use your browser’s Find command for a move or file.</p>
+<details><summary>Show 1144 script settings, scene overrides and animation timings</summary>
+<table><thead><tr><th>Source</th><th>Inspector owner</th><th>Property</th><th>Value</th></tr></thead><tbody>
+<tr><td>Scripts/Bosses/bishop.gd:38</td><td>Script default</td><td>cooldown_multiplier</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:43</td><td>Script default</td><td>action_cooldown</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:46</td><td>Script default</td><td>cast_range</td><td>300.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:48</td><td>Script default</td><td>keep_distance</td><td>110.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:50</td><td>Script default</td><td>retreat_speed_multiplier</td><td>0.7</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:54</td><td>Script default</td><td>teleport_trigger_distance</td><td>80.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:56</td><td>Script default</td><td>teleport_cooldown</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:58</td><td>Script default</td><td>teleport_retry_time</td><td>0.8</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:60</td><td>Script default</td><td>teleport_min_jump</td><td>140.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:62</td><td>Script default</td><td>teleport_max_jump</td><td>260.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:64</td><td>Script default</td><td>teleport_safe_distance</td><td>160.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:66</td><td>Script default</td><td>teleport_ideal_distance</td><td>220.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:68</td><td>Script default</td><td>teleport_candidates</td><td>16</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:70</td><td>Script default</td><td>teleport_fade_time</td><td>0.15</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:72</td><td>Script default</td><td>teleport_after_delay</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:76</td><td>Script default</td><td>enraged_teleports_anywhere</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:79</td><td>Script default</td><td>teleport_bounds</td><td>Rect2()</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:83</td><td>Script default</td><td>fire_effect_hit_frame</td><td>6</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:84</td><td>Script default</td><td>fire_effect_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:86</td><td>Script default</td><td>fire_radius</td><td>60.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:88</td><td>Script default</td><td>fire_cooldown</td><td>8.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:90</td><td>Script default</td><td>fire_poison_damage</td><td>2</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:92</td><td>Script default</td><td>fire_poison_interval</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:94</td><td>Script default</td><td>fire_poison_duration</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:100</td><td>Script default</td><td>summon_effect_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:103</td><td>Script default</td><td>summon_effect_at_spawn_points</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:105</td><td>Script default</td><td>summon_effect_at_caster</td><td>false</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:107</td><td>Script default</td><td>summon_effect_spawn_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:111</td><td>Script default</td><td>chant_time</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:113</td><td>Script default</td><td>chant_cooldown</td><td>28.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:115</td><td>Script default</td><td>skeletons_per_cast</td><td>4</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:117</td><td>Script default</td><td>max_skeletons</td><td>4</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:119</td><td>Script default</td><td>skeleton_spawn_radius</td><td>90.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:121</td><td>Script default</td><td>skeletons_die_with_bishop</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:124</td><td>Script default</td><td>skeleton_health_multiplier</td><td>0.7</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:126</td><td>Script default</td><td>skeleton_damage_multiplier</td><td>0.7</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:129</td><td>Script default</td><td>enraged_skeleton_health_multiplier</td><td>1.3</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:131</td><td>Script default</td><td>enraged_skeleton_damage_multiplier</td><td>1.3</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:133</td><td>Script default</td><td>enraged_skeleton_scale</td><td>1.4</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:136</td><td>Script default</td><td>ultimate_health_ratio</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:138</td><td>Script default</td><td>ultimate_cooldown</td><td>30.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:141</td><td>Script default</td><td>swirl_arms</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:142</td><td>Script default</td><td>orb_spin_speed</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:143</td><td>Script default</td><td>swirl_orb_speed</td><td>80.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:144</td><td>Script default</td><td>swirl_density</td><td>0.1</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:145</td><td>Script default</td><td>swirl_windup</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:146</td><td>Script default</td><td>swirl_duration</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:148</td><td>Script default</td><td>swirl_start_radius</td><td>40.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:149</td><td>Script default</td><td>swirl_max_radius</td><td>300.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:151</td><td>Script default</td><td>orb_size</td><td>10.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:153</td><td>Script default</td><td>orb_damage</td><td>16</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:155</td><td>Script default</td><td>orb_hit_interval</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:157</td><td>Script default</td><td>orb_poison_damage</td><td>2</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:159</td><td>Script default</td><td>orb_poison_duration</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:160</td><td>Script default</td><td>orb_center_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:162</td><td>Script default</td><td>ultimate_recovery_time</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:170</td><td>Script default</td><td>music_volume_db</td><td>-6.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:173</td><td>Script default</td><td>music_fade_in</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:175</td><td>Script default</td><td>music_fade_out</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:177</td><td>Script default</td><td>music_loop_crossfade</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:182</td><td>Script default</td><td>music_second_part_start</td><td>0.0</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:184</td><td>Script default</td><td>music_second_part_fade</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/bishop.gd:186</td><td>Script default</td><td>music_start_on_ready</td><td>false</td></tr>
+<tr><td>Scripts/Bosses/general.gd:32</td><td>Script default</td><td>is_boss</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/general.gd:33</td><td>Script default</td><td>freeze_immune</td><td>false</td></tr>
+<tr><td>Scripts/Bosses/general.gd:36</td><td>Script default</td><td>slash_range</td><td>70.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:38</td><td>Script default</td><td>slash_behind</td><td>10.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:40</td><td>Script default</td><td>slash_cooldown</td><td>2.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:43</td><td>Script default</td><td>lance_trigger_range</td><td>160.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:45</td><td>Script default</td><td>lance_lunge_distance</td><td>80.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:47</td><td>Script default</td><td>lance_lunge_speed</td><td>380.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:49</td><td>Script default</td><td>lance_length</td><td>110.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:51</td><td>Script default</td><td>lance_half_width</td><td>28.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:53</td><td>Script default</td><td>lance_cooldown</td><td>3.5</td></tr>
+<tr><td>Scripts/Bosses/general.gd:56</td><td>Script default</td><td>dash_distance</td><td>220.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:58</td><td>Script default</td><td>dash_speed</td><td>520.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:60</td><td>Script default</td><td>dash_cooldown</td><td>7.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:61</td><td>Script default</td><td>dash_trigger_distance</td><td>200.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:62</td><td>Script default</td><td>dash_stop_distance</td><td>55.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:64</td><td>Script default</td><td>dash_hit_reach</td><td>55.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:66</td><td>Script default</td><td>dash_hit_half_width</td><td>35.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:67</td><td>Script default</td><td>dash_damage</td><td>0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:69</td><td>Script default</td><td>dash_animation_speed</td><td>2.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:71</td><td>Script default</td><td>evade_chance</td><td>0.3</td></tr>
+<tr><td>Scripts/Bosses/general.gd:74</td><td>Script default</td><td>ultimate_health_ratio</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/general.gd:75</td><td>Script default</td><td>ultimate_cooldown</td><td>60.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:78</td><td>Script default</td><td>attack3_hit_frame</td><td>4</td></tr>
+<tr><td>Scripts/Bosses/general.gd:80</td><td>Script default</td><td>bash_radius</td><td>110.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:82</td><td>Script default</td><td>bash_damage</td><td>15</td></tr>
+<tr><td>Scripts/Bosses/general.gd:84</td><td>Script default</td><td>shield_duration</td><td>20.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:86</td><td>Script default</td><td>shield_radius</td><td>75.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:88</td><td>Script default</td><td>shield_damage</td><td>8</td></tr>
+<tr><td>Scripts/Bosses/general.gd:89</td><td>Script default</td><td>shield_tick_time</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/general.gd:90</td><td>Script default</td><td>shield_center_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Bosses/general.gd:93</td><td>Script default</td><td>ultimate_dashes</td><td>10</td></tr>
+<tr><td>Scripts/Bosses/general.gd:95</td><td>Script default</td><td>ultimate_dash_damage</td><td>12</td></tr>
+<tr><td>Scripts/Bosses/general.gd:99</td><td>Script default</td><td>ultimate_dash_max_distance</td><td>300.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:101</td><td>Script default</td><td>ultimate_dash_speed</td><td>620.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:103</td><td>Script default</td><td>ultimate_dash_pause</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/general.gd:107</td><td>Script default</td><td>target_hit_slack</td><td>16.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:110</td><td>Script default</td><td>death_fade_time</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:118</td><td>Script default</td><td>music_volume_db</td><td>-6.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:121</td><td>Script default</td><td>music_fade_in</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/general.gd:123</td><td>Script default</td><td>music_fade_out</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/general.gd:125</td><td>Script default</td><td>music_loop_crossfade</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:130</td><td>Script default</td><td>music_second_part_start</td><td>0.0</td></tr>
+<tr><td>Scripts/Bosses/general.gd:132</td><td>Script default</td><td>music_second_part_fade</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/general.gd:134</td><td>Script default</td><td>music_start_on_ready</td><td>false</td></tr>
+<tr><td>Scripts/Bosses/king.gd:79</td><td>Script default</td><td>arena_bounds</td><td>Rect2()</td></tr>
+<tr><td>Scripts/Bosses/king.gd:81</td><td>Script default</td><td>action_cooldown</td><td>1.4</td></tr>
+<tr><td>Scripts/Bosses/king.gd:83</td><td>Script default</td><td>cooldown_multiplier</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:85</td><td>Script default</td><td>footstep_dust_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/king.gd:93</td><td>Script default</td><td>wide_slash_release_frame</td><td>6</td></tr>
+<tr><td>Scripts/Bosses/king.gd:95</td><td>Script default</td><td>wide_slash_damage</td><td>28</td></tr>
+<tr><td>Scripts/Bosses/king.gd:97</td><td>Script default</td><td>wide_slash_range</td><td>150.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:99</td><td>Script default</td><td>wide_slash_angle</td><td>130.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:101</td><td>Script default</td><td>wide_slash_cooldown</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:103</td><td>Script default</td><td>wide_slash_effect_offset</td><td>Vector2(46.0, -14.0)</td></tr>
+<tr><td>Scripts/Bosses/king.gd:104</td><td>Script default</td><td>wide_slash_stagger</td><td>false</td></tr>
+<tr><td>Scripts/Bosses/king.gd:112</td><td>Script default</td><td>ground_slam_contact_frame</td><td>7</td></tr>
+<tr><td>Scripts/Bosses/king.gd:114</td><td>Script default</td><td>ground_slam_damage</td><td>20</td></tr>
+<tr><td>Scripts/Bosses/king.gd:116</td><td>Script default</td><td>ground_slam_radius</td><td>150.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:118</td><td>Script default</td><td>ground_slam_trigger_range</td><td>230.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:119</td><td>Script default</td><td>ground_slam_stagger</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/king.gd:121</td><td>Script default</td><td>ground_slam_effect_scale</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:123</td><td>Script default</td><td>skill_cooldown</td><td>20.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:126</td><td>Script default</td><td>debris_count</td><td>14</td></tr>
+<tr><td>Scripts/Bosses/king.gd:128</td><td>Script default</td><td>debris_duration</td><td>2.4</td></tr>
+<tr><td>Scripts/Bosses/king.gd:130</td><td>Script default</td><td>debris_warning_time</td><td>0.8</td></tr>
+<tr><td>Scripts/Bosses/king.gd:132</td><td>Script default</td><td>debris_fall_time</td><td>0.3</td></tr>
+<tr><td>Scripts/Bosses/king.gd:134</td><td>Script default</td><td>debris_fall_height</td><td>260.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:136</td><td>Script default</td><td>debris_radius</td><td>42.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:138</td><td>Script default</td><td>debris_damage</td><td>12</td></tr>
+<tr><td>Scripts/Bosses/king.gd:140</td><td>Script default</td><td>debris_aimed_share</td><td>0.55</td></tr>
+<tr><td>Scripts/Bosses/king.gd:142</td><td>Script default</td><td>debris_aim_spread</td><td>110.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:151</td><td>Script default</td><td>ultimate_health_ratio</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:153</td><td>Script default</td><td>god_descent_launch_frame</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/king.gd:155</td><td>Script default</td><td>god_descent_land_frame</td><td>8</td></tr>
+<tr><td>Scripts/Bosses/king.gd:157</td><td>Script default</td><td>god_descent_airborne_frame</td><td>5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:159</td><td>Script default</td><td>god_descent_airborne_time</td><td>2.2</td></tr>
+<tr><td>Scripts/Bosses/king.gd:161</td><td>Script default</td><td>god_descent_lock_time</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/king.gd:163</td><td>Script default</td><td>god_descent_fall_height</td><td>320.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:165</td><td>Script default</td><td>god_descent_damage</td><td>48</td></tr>
+<tr><td>Scripts/Bosses/king.gd:167</td><td>Script default</td><td>god_descent_radius</td><td>200.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:168</td><td>Script default</td><td>god_descent_stagger</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/king.gd:170</td><td>Script default</td><td>god_descent_effect_scale</td><td>1.3</td></tr>
+<tr><td>Scripts/Bosses/king.gd:172</td><td>Script default</td><td>phase_two_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/king.gd:175</td><td>Script default</td><td>phase_two_health</td><td>1200</td></tr>
+<tr><td>Scripts/Bosses/king.gd:177</td><td>Script default</td><td>phase_two_initial_wide_slash_delay</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/king.gd:179</td><td>Script default</td><td>phase_two_initial_dash_delay</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:181</td><td>Script default</td><td>phase_two_initial_flurry_delay</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:183</td><td>Script default</td><td>phase_two_move_speed</td><td>175.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:185</td><td>Script default</td><td>phase_two_animation_speed</td><td>1.7</td></tr>
+<tr><td>Scripts/Bosses/king.gd:187</td><td>Script default</td><td>phase_two_damage_multiplier</td><td>0.8</td></tr>
+<tr><td>Scripts/Bosses/king.gd:189</td><td>Script default</td><td>flash_action_cooldown</td><td>0.8</td></tr>
+<tr><td>Scripts/Bosses/king.gd:193</td><td>Script default</td><td>afterimage_interval</td><td>0.045</td></tr>
+<tr><td>Scripts/Bosses/king.gd:201</td><td>Script default</td><td>armor_plate_count</td><td>18</td></tr>
+<tr><td>Scripts/Bosses/king.gd:205</td><td>Script default</td><td>flash_slash_damage</td><td>20</td></tr>
+<tr><td>Scripts/Bosses/king.gd:207</td><td>Script default</td><td>flash_slash_range</td><td>125.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:209</td><td>Script default</td><td>flash_slash_angle</td><td>120.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:211</td><td>Script default</td><td>flash_slash_combo</td><td>2</td></tr>
+<tr><td>Scripts/Bosses/king.gd:213</td><td>Script default</td><td>flash_lunge_distance</td><td>70.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:215</td><td>Script default</td><td>flash_slash_cooldown</td><td>1.6</td></tr>
+<tr><td>Scripts/Bosses/king.gd:219</td><td>Script default</td><td>dash_damage</td><td>26</td></tr>
+<tr><td>Scripts/Bosses/king.gd:221</td><td>Script default</td><td>dash_length</td><td>360.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:223</td><td>Script default</td><td>dash_width</td><td>46.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:225</td><td>Script default</td><td>dash_telegraph_time</td><td>0.55</td></tr>
+<tr><td>Scripts/Bosses/king.gd:227</td><td>Script default</td><td>dash_time</td><td>0.14</td></tr>
+<tr><td>Scripts/Bosses/king.gd:229</td><td>Script default</td><td>dash_lead_time</td><td>0.18</td></tr>
+<tr><td>Scripts/Bosses/king.gd:231</td><td>Script default</td><td>dash_min_distance</td><td>150.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:233</td><td>Script default</td><td>dash_cooldown</td><td>3.2</td></tr>
+<tr><td>Scripts/Bosses/king.gd:238</td><td>Script default</td><td>flurry_count</td><td>4</td></tr>
+<tr><td>Scripts/Bosses/king.gd:240</td><td>Script default</td><td>flurry_radius</td><td>62.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:242</td><td>Script default</td><td>flurry_damage</td><td>20</td></tr>
+<tr><td>Scripts/Bosses/king.gd:244</td><td>Script default</td><td>flurry_first_tell</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/king.gd:246</td><td>Script default</td><td>flurry_tell_decay</td><td>0.08</td></tr>
+<tr><td>Scripts/Bosses/king.gd:248</td><td>Script default</td><td>flurry_min_tell</td><td>0.32</td></tr>
+<tr><td>Scripts/Bosses/king.gd:250</td><td>Script default</td><td>flurry_cooldown</td><td>9.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:252</td><td>Script default</td><td>winded_time</td><td>2.4</td></tr>
+<tr><td>Scripts/Bosses/king.gd:254</td><td>Script default</td><td>winded_damage_multiplier</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:258</td><td>Script default</td><td>cinematic_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/king.gd:260</td><td>Script default</td><td>pause_game_during_cinematic</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/king.gd:262</td><td>Script default</td><td>slow_motion_speed</td><td>0.2</td></tr>
+<tr><td>Scripts/Bosses/king.gd:264</td><td>Script default</td><td>cinematic_zoom_factor</td><td>1.82</td></tr>
+<tr><td>Scripts/Bosses/king.gd:274</td><td>Script default</td><td>music_phase_two_start</td><td>105.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:276</td><td>Script default</td><td>music_phase_two_loop_end</td><td>0.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:278</td><td>Script default</td><td>music_volume_db</td><td>-6.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:281</td><td>Script default</td><td>music_fade_in</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:283</td><td>Script default</td><td>music_fade_out</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/king.gd:285</td><td>Script default</td><td>music_loop_crossfade</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:287</td><td>Script default</td><td>music_switch_fade</td><td>1.4</td></tr>
+<tr><td>Scripts/Bosses/king.gd:289</td><td>Script default</td><td>music_cinematic_duck_db</td><td>-22.0</td></tr>
+<tr><td>Scripts/Bosses/king.gd:291</td><td>Script default</td><td>music_start_on_ready</td><td>false</td></tr>
+<tr><td>Scripts/Bosses/king.gd:292</td><td>Script default</td><td>music_loop_phase_one</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:81</td><td>Script default</td><td>arena_bounds</td><td>Rect2()</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:83</td><td>Script default</td><td>action_cooldown</td><td>1.2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:85</td><td>Script default</td><td>cooldown_multiplier</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:89</td><td>Script default</td><td>warning_squash</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:97</td><td>Script default</td><td>fireball_hit_frame</td><td>5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:99</td><td>Script default</td><td>fireball_damage</td><td>20</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:101</td><td>Script default</td><td>fireball_speed</td><td>230.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:103</td><td>Script default</td><td>fireball_hit_radius</td><td>14.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:105</td><td>Script default</td><td>fireball_max_range</td><td>650.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:107</td><td>Script default</td><td>fireball_muzzle</td><td>Vector2(16.0, -26.0)</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:109</td><td>Script default</td><td>fireball_cooldown</td><td>3.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:111</td><td>Script default</td><td>cast_range</td><td>500.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:113</td><td>Script default</td><td>fireball_burn_damage</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:115</td><td>Script default</td><td>fireball_burn_interval</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:117</td><td>Script default</td><td>fireball_burn_duration</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:125</td><td>Script default</td><td>how_cold_hit_frame</td><td>5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:127</td><td>Script default</td><td>how_cold_damage</td><td>6</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:129</td><td>Script default</td><td>freeze_duration</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:131</td><td>Script default</td><td>slow_multiplier</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:133</td><td>Script default</td><td>slow_duration</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:135</td><td>Script default</td><td>how_cold_range</td><td>800.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:137</td><td>Script default</td><td>frost_wave_scale</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:141</td><td>Script default</td><td>bats_per_cast</td><td>2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:143</td><td>Script default</td><td>max_bats</td><td>2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:145</td><td>Script default</td><td>bat_spawn_distance</td><td>60.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:146</td><td>Script default</td><td>bats_die_with_queen</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:148</td><td>Script default</td><td>skill_cooldown</td><td>14.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:156</td><td>Script default</td><td>ultimate_health_ratio</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:158</td><td>Script default</td><td>meteor_start_frame</td><td>5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:160</td><td>Script default</td><td>meteor_count</td><td>9</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:162</td><td>Script default</td><td>meteor_interval</td><td>0.35</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:164</td><td>Script default</td><td>meteor_warning_time</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:166</td><td>Script default</td><td>meteor_fall_time</td><td>0.45</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:168</td><td>Script default</td><td>meteor_fall_offset</td><td>Vector2(-200.0, -200.0)</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:170</td><td>Script default</td><td>meteor_radius</td><td>70.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:172</td><td>Script default</td><td>meteor_damage</td><td>28</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:174</td><td>Script default</td><td>meteor_burn_damage</td><td>4</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:176</td><td>Script default</td><td>meteor_burn_interval</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:178</td><td>Script default</td><td>meteor_burn_duration</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:180</td><td>Script default</td><td>meteor_aimed_share</td><td>0.7</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:182</td><td>Script default</td><td>meteor_aim_spread</td><td>90.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:184</td><td>Script default</td><td>burning_ground_duration</td><td>5.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:186</td><td>Script default</td><td>burning_ground_radius</td><td>55.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:188</td><td>Script default</td><td>burning_ground_tick</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:190</td><td>Script default</td><td>burning_ground_damage</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:192</td><td>Script default</td><td>burning_ground_burn_duration</td><td>2.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1874</td><td>Script default</td><td>teleport_trigger_distance</td><td>90.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1876</td><td>Script default</td><td>teleport_cooldown</td><td>7.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1878</td><td>Script default</td><td>teleport_periodically</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1880</td><td>Script default</td><td>teleport_retry_time</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1882</td><td>Script default</td><td>teleport_min_jump</td><td>140.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1884</td><td>Script default</td><td>teleport_max_jump</td><td>340.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1886</td><td>Script default</td><td>teleport_candidates</td><td>16</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1888</td><td>Script default</td><td>teleport_safe_distance</td><td>110.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1890</td><td>Script default</td><td>teleport_ideal_distance</td><td>260.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1892</td><td>Script default</td><td>teleport_vanish_frame</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1894</td><td>Script default</td><td>teleport_move_frame</td><td>4</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1896</td><td>Script default</td><td>teleport_return_frame</td><td>6</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1899</td><td>Script default</td><td>camp_time</td><td>1.4</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1901</td><td>Script default</td><td>moving_speed</td><td>55.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1903</td><td>Script default</td><td>still_speed</td><td>18.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1906</td><td>Script default</td><td>fireball_lead_strength</td><td>0.75</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1908</td><td>Script default</td><td>meteor_lead_strength</td><td>0.35</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1910</td><td>Script default</td><td>fan_count</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1912</td><td>Script default</td><td>fan_angle</td><td>20.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1914</td><td>Script default</td><td>volley_count</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1916</td><td>Script default</td><td>volley_gap</td><td>0.28</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1918</td><td>Script default</td><td>far_distance</td><td>320.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1921</td><td>Script default</td><td>ring_meteor_count</td><td>7</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1923</td><td>Script default</td><td>ring_radius</td><td>150.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1925</td><td>Script default</td><td>sweep_count</td><td>7</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1927</td><td>Script default</td><td>sweep_spacing</td><td>85.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1929</td><td>Script default</td><td>sweep_step_delay</td><td>0.12</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1932</td><td>Script default</td><td>flame_burst_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1934</td><td>Script default</td><td>flame_burst_radius</td><td>110.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1936</td><td>Script default</td><td>flame_burst_damage</td><td>18</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1938</td><td>Script default</td><td>flame_burst_burn_damage</td><td>3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1940</td><td>Script default</td><td>flame_burst_cooldown</td><td>8.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1942</td><td>Script default</td><td>flame_burst_cast_speed</td><td>0.8</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1946</td><td>Script default</td><td>exposed_damage_multiplier</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1948</td><td>Script default</td><td>exposed_after_meteor</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1950</td><td>Script default</td><td>exposed_after_bats</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1952</td><td>Script default</td><td>bat_reward_window</td><td>9.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1955</td><td>Script default</td><td>phase_two_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1957</td><td>Script default</td><td>phase_two_health_ratio</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1961</td><td>Script default</td><td>phase_two_intro_window</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1963</td><td>Script default</td><td>phase_two_initial_fireball_delay</td><td>2.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1965</td><td>Script default</td><td>phase_two_initial_skill_delay</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1967</td><td>Script default</td><td>phase_two_initial_teleport_delay</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1969</td><td>Script default</td><td>phase_two_initial_flame_burst_delay</td><td>5.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1971</td><td>Script default</td><td>phase_two_skill_cooldown</td><td>10.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1973</td><td>Script default</td><td>phase_two_exposed_after_meteor</td><td>3.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1975</td><td>Script default</td><td>phase_two_exposed_after_bats</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1977</td><td>Script default</td><td>phase_two_exposed_after_burst</td><td>2.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1986</td><td>Script default</td><td>final_stand_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1988</td><td>Script default</td><td>final_stand_duration</td><td>90.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1990</td><td>Script default</td><td>final_stand_intensity</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1992</td><td>Script default</td><td>final_stand_damage_scale</td><td>1.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1994</td><td>Script default</td><td>final_stand_rest_start</td><td>2.2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1996</td><td>Script default</td><td>final_stand_rest_end</td><td>0.8</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:1999</td><td>Script default</td><td>final_stand_desperation_speedup</td><td>1.3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2004</td><td>Script default</td><td>final_stand_end_health_ratio</td><td>0.2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2006</td><td>Script default</td><td>final_stand_finish_window</td><td>8.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2020</td><td>Script default</td><td>final_stand_walk_distance</td><td>230.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2022</td><td>Script default</td><td>final_stand_walk_time</td><td>3.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2025</td><td>Script default</td><td>final_stand_meteor_radius</td><td>190.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2027</td><td>Script default</td><td>final_stand_meteor_damage</td><td>36</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2029</td><td>Script default</td><td>final_stand_meteor_warning</td><td>2.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2031</td><td>Script default</td><td>final_stand_meteor_fall</td><td>0.7</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2033</td><td>Script default</td><td>final_stand_meteor_gap</td><td>0.9</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2035</td><td>Script default</td><td>final_stand_meteor_impact_scale</td><td>1.8</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2037</td><td>Script default</td><td>final_stand_big_fire_time</td><td>4.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2039</td><td>Script default</td><td>final_stand_nova_damage</td><td>20</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2041</td><td>Script default</td><td>final_stand_nova_speed</td><td>175.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2043</td><td>Script default</td><td>final_stand_nova_warning</td><td>1.3</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2045</td><td>Script default</td><td>final_stand_nova_gap_degrees</td><td>64.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2047</td><td>Script default</td><td>final_stand_spiral_speed</td><td>0.62</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2049</td><td>Script default</td><td>final_stand_spiral_damage</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2051</td><td>Script default</td><td>final_stand_rain_count</td><td>12</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2053</td><td>Script default</td><td>final_stand_wail_slow</td><td>0.6</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2055</td><td>Script default</td><td>final_stand_wail_slow_time</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2058</td><td>Script default</td><td>guaranteed_window_every</td><td>20.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2060</td><td>Script default</td><td>guaranteed_window_time</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2065</td><td>Script default</td><td>cinematic_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2067</td><td>Script default</td><td>pause_game_during_cinematic</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2069</td><td>Script default</td><td>slow_motion_speed</td><td>0.2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2071</td><td>Script default</td><td>cinematic_zoom_factor</td><td>1.72</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2080</td><td>Script default</td><td>death_words_seconds_per_char</td><td>0.038</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2082</td><td>Script default</td><td>death_slow_motion_speed</td><td>0.2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2084</td><td>Script default</td><td>death_slow_motion_time</td><td>1.1</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2086</td><td>Script default</td><td>death_blossoms</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2088</td><td>Script default</td><td>death_dissolve</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2097</td><td>Script default</td><td>music_volume_db</td><td>-6.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2100</td><td>Script default</td><td>music_fade_in</td><td>1.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2102</td><td>Script default</td><td>music_fade_out</td><td>2.5</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2104</td><td>Script default</td><td>music_loop_crossfade</td><td>0.8</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2106</td><td>Script default</td><td>music_switch_fade</td><td>1.2</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2108</td><td>Script default</td><td>music_cinematic_duck_db</td><td>-22.0</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2110</td><td>Script default</td><td>music_start_on_ready</td><td>false</td></tr>
+<tr><td>Scripts/Bosses/queen.gd:2112</td><td>Script default</td><td>music_loop_phase_one</td><td>true</td></tr>
+<tr><td>Scripts/Bosses/queen_bat.gd:8</td><td>Script default</td><td>slow_multiplier</td><td>0.5</td></tr>
+<tr><td>Scripts/Bosses/queen_bat.gd:10</td><td>Script default</td><td>slow_duration</td><td>3.0</td></tr>
+<tr><td>Scripts/Enemies/arrow.gd:11</td><td>Script default</td><td>stick_fade_time</td><td>0.3</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:14</td><td>Script default</td><td>max_health</td><td>100</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:17</td><td>Script default</td><td>move_speed</td><td>80.0</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:19</td><td>Script default</td><td>aggro_range</td><td>0.0</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:23</td><td>Script default</td><td>avoid_obstacles</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:25</td><td>Script default</td><td>avoid_probe_distance</td><td>28.0</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:27</td><td>Script default</td><td>detour_commit_time</td><td>0.45</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:30</td><td>Script default</td><td>stuck_check_time</td><td>0.5</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:32</td><td>Script default</td><td>stuck_distance</td><td>5.0</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:35</td><td>Script default</td><td>use_navigation</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:37</td><td>Script default</td><td>nav_repath_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:40</td><td>Script default</td><td>attack_damage</td><td>10</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:42</td><td>Script default</td><td>attack2_damage</td><td>20</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:44</td><td>Script default</td><td>heavy_attack_every</td><td>3</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:46</td><td>Script default</td><td>attack1_hit_frame</td><td>4</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:48</td><td>Script default</td><td>attack2_hit_frame</td><td>4</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:50</td><td>Script default</td><td>attack_range</td><td>70.0</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:52</td><td>Script default</td><td>attack_cooldown</td><td>1.5</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:58</td><td>Script default</td><td>scale_with_level</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:60</td><td>Script default</td><td>level_health_step</td><td>0.4</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:62</td><td>Script default</td><td>level_damage_step</td><td>0.20</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:70</td><td>Script default</td><td>corpse_lifetime</td><td>0.0</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:74</td><td>Script default</td><td>stagger_immune</td><td>false</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:76</td><td>Script default</td><td>stagger_fallback_time</td><td>0.35</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:78</td><td>Script default</td><td>sprite_faces_right</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:95</td><td>Script default</td><td>hit_flash_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Enemies/Enemy.gd:219</td><td>Script default</td><td>boss_health_per_extra_player</td><td>0.9</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:21</td><td>Script default</td><td>arrow_speed</td><td>300.0</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:23</td><td>Script default</td><td>arrow_lifetime</td><td>2.5</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:25</td><td>Script default</td><td>arrow_scale</td><td>2.0</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:27</td><td>Script default</td><td>muzzle_offset</td><td>Vector2(18.0, -2.0)</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:29</td><td>Script default</td><td>inaccuracy_degrees</td><td>2.0</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:32</td><td>Script default</td><td>lead_strength</td><td>0.35</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:36</td><td>Script default</td><td>volley_every</td><td>3</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:38</td><td>Script default</td><td>volley_arrows</td><td>3</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:40</td><td>Script default</td><td>volley_spread_degrees</td><td>36.0</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:44</td><td>Script default</td><td>shoot_range</td><td>360.0</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:46</td><td>Script default</td><td>retreat_distance</td><td>140.0</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:48</td><td>Script default</td><td>retreat_speed_scale</td><td>0.9</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:50</td><td>Script default</td><td>strafe</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:52</td><td>Script default</td><td>strafe_speed_scale</td><td>0.45</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:54</td><td>Script default</td><td>need_line_of_sight</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:56</td><td>Script default</td><td>cornered_time</td><td>0.35</td></tr>
+<tr><td>Scripts/Enemies/skeleton_archer.gd:60</td><td>Script default</td><td>spawn_in</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:23</td><td>Script default</td><td>dash_start_frame</td><td>4</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:25</td><td>Script default</td><td>dash_lock_frame</td><td>2</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:27</td><td>Script default</td><td>dash_max_distance</td><td>340.0</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:29</td><td>Script default</td><td>dash_min_distance</td><td>130.0</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:31</td><td>Script default</td><td>dash_trigger_range</td><td>320.0</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:33</td><td>Script default</td><td>dash_cooldown</td><td>4.5</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:35</td><td>Script default</td><td>dash_from_distance</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:37</td><td>Script default</td><td>dash_needs_clear_path</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:41</td><td>Script default</td><td>slash_radius</td><td>90.0</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:43</td><td>Script default</td><td>slash_forward</td><td>30.0</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:45</td><td>Script default</td><td>slash_staggers</td><td>true</td></tr>
+<tr><td>Scripts/Enemies/warewolf.gd:50</td><td>Script default</td><td>telegraph_width</td><td>34.0</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:28</td><td>Script default</td><td>room_size</td><td>Vector2(640.0, 360.0):</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:43</td><td>Script default</td><td>start_on_ready</td><td>false</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:45</td><td>Script default</td><td>start_delay</td><td>1.0</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:47</td><td>Script default</td><td>between_waves_delay</td><td>1.5</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:49</td><td>Script default</td><td>telegraph_time</td><td>0.7</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:52</td><td>Script default</td><td>min_distance_from_players</td><td>120.0</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:54</td><td>Script default</td><td>spawn_margin</td><td>48.0</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:56</td><td>Script default</td><td>random_spawn_spots</td><td>10</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:66</td><td>Script default</td><td>lock_room</td><td>true</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:68</td><td>Script default</td><td>require_all_players</td><td>true</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:70</td><td>Script default</td><td>start_margin</td><td>24.0</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:72</td><td>Script default</td><td>wall_thickness</td><td>32.0</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:74</td><td>Script default</td><td>wall_layer</td><td>16</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:89</td><td>Script default</td><td>outline_width</td><td>2.0</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:91</td><td>Script default</td><td>fill_alpha</td><td>0.08</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:92</td><td>Script default</td><td>show_outline_in_editor</td><td>true</td></tr>
+<tr><td>Scripts/Levels/battle_room.gd:94</td><td>Script default</td><td>show_outline_in_game</td><td>false</td></tr>
+<tr><td>Scripts/Levels/encounter_wave.gd:15</td><td>Script default</td><td>repeat</td><td>1</td></tr>
+<tr><td>Scripts/Levels/encounter_wave.gd:17</td><td>Script default</td><td>stagger_time</td><td>0.3</td></tr>
+<tr><td>Scripts/Levels/encounter_wave.gd:20</td><td>Script default</td><td>next_wave_when_alive_at_most</td><td>0</td></tr>
+<tr><td>Scripts/Levels/Map_1/dialogue_stage.gd:17</td><td>Script default</td><td>exit_gate_source_id</td><td>6</td></tr>
+<tr><td>Scripts/Levels/Map_1/dialogue_stage.gd:19</td><td>Script default</td><td>exit_gate_search_distance</td><td>240.0</td></tr>
+<tr><td>Scripts/Levels/Map_1/dialogue_stage.gd:21</td><td>Script default</td><td>exit_gate_approach_distance</td><td>96.0</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:11</td><td>Script default</td><td>sanctis_dialogue_offset</td><td>Vector2(216, -90)</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:12</td><td>Script default</td><td>sanctis_spawn_offset</td><td>Vector2(0, -90)</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:13</td><td>Script default</td><td>sanctis_p1_dialogue_offset</td><td>Vector2(-240, -110)</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:14</td><td>Script default</td><td>sanctis_p2_dialogue_offset</td><td>Vector2(-240, -35)</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:16</td><td>Script default</td><td>sanctis_gate_distance</td><td>112.0</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:17</td><td>Script default</td><td>sanctis_camera_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:19</td><td>Script default</td><td>sanctis_text_speed</td><td>35.0</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:21</td><td>Script default</td><td>sanctis_transition_duration</td><td>0.35</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:28</td><td>Script default</td><td>opening_dialogue_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:29</td><td>Script default</td><td>aurelian_faces_left</td><td>false</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:30</td><td>Script default</td><td>vaelis_faces_left</td><td>true</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:31</td><td>Script default</td><td>elarith_faces_left</td><td>false</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:32</td><td>Script default</td><td>sera_faces_left</td><td>true</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:34</td><td>Script default</td><td>cutscene_camera_zoom</td><td>1.5</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:36</td><td>Script default</td><td>horizontal_character_spacing</td><td>112.0</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:38</td><td>Script default</td><td>vertical_character_spacing</td><td>90.0</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:39</td><td>Script default</td><td>formation_position_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:40</td><td>Script default</td><td>cutscene_camera_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:41</td><td>Script default</td><td>speaker_indicator_offset</td><td>Vector2(0, -42)</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:43</td><td>Script default</td><td>dialogue_text_speed</td><td>35.0</td></tr>
+<tr><td>Scripts/Levels/Map_2/recruitment_stage.gd:45</td><td>Script default</td><td>fade_duration</td><td>0.3</td></tr>
+<tr><td>Scripts/Levels/Map_2/stage3_exit_wall.gd:14</td><td>Script default</td><td>wall_segment_count</td><td>25:</td></tr>
+<tr><td>Scripts/Levels/Map_2/stage3_exit_wall.gd:21</td><td>Script default</td><td>door_start_row</td><td>12:</td></tr>
+<tr><td>Scripts/Levels/Map_2/stage3_exit_wall.gd:27</td><td>Script default</td><td>exit_trigger_height</td><td>144.0</td></tr>
+<tr><td>Scripts/Levels/Map_3/avarion_boss_room.gd:8</td><td>Script default</td><td>avarion_dialogue_offset</td><td>Vector2(214, -65)</td></tr>
+<tr><td>Scripts/Levels/Map_3/avarion_boss_room.gd:9</td><td>Script default</td><td>avarion_spawn_offset</td><td>Vector2(0, -64)</td></tr>
+<tr><td>Scripts/Levels/Map_3/avarion_boss_room.gd:10</td><td>Script default</td><td>avarion_p1_dialogue_offset</td><td>Vector2(-104, -110)</td></tr>
+<tr><td>Scripts/Levels/Map_3/avarion_boss_room.gd:11</td><td>Script default</td><td>avarion_p2_dialogue_offset</td><td>Vector2(-104, -35)</td></tr>
+<tr><td>Scripts/Levels/Map_3/avarion_boss_room.gd:12</td><td>Script default</td><td>avarion_camera_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Levels/Map_3/avarion_boss_room.gd:14</td><td>Script default</td><td>avarion_text_speed</td><td>35.0</td></tr>
+<tr><td>Scripts/Levels/Map_3/avarion_boss_room.gd:16</td><td>Script default</td><td>avarion_transition_duration</td><td>0.35</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:14</td><td>Script default</td><td>opening_dialogue_enabled</td><td>true</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:15</td><td>Script default</td><td>formation_position_offset</td><td>Vector2(60, -33)</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:17</td><td>Script default</td><td>horizontal_character_spacing</td><td>112.0</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:19</td><td>Script default</td><td>vertical_character_spacing</td><td>48.0</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:20</td><td>Script default</td><td>aurelian_faces_left</td><td>false</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:21</td><td>Script default</td><td>vaelis_faces_left</td><td>false</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:22</td><td>Script default</td><td>elarith_faces_left</td><td>false</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:23</td><td>Script default</td><td>sera_faces_left</td><td>false</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:24</td><td>Script default</td><td>cutscene_camera_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:26</td><td>Script default</td><td>cutscene_camera_zoom</td><td>1.6</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:27</td><td>Script default</td><td>speaker_indicator_offset</td><td>Vector2(0, -42)</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:29</td><td>Script default</td><td>dialogue_text_speed</td><td>35.0</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:31</td><td>Script default</td><td>fade_duration</td><td>0.3</td></tr>
+<tr><td>Scripts/Levels/Map_3/opening_stage.gd:40</td><td>Script default</td><td>direct_test_recruitment</td><td>0</td></tr>
+<tr><td>Scripts/Levels/player_spawn.gd:11</td><td>Script default</td><td>spacing</td><td>Vector2(32.0, 0.0):</td></tr>
+<tr><td>Scripts/Levels/player_spawn.gd:15</td><td>Script default</td><td>place_on_ready</td><td>true</td></tr>
+<tr><td>Scripts/Levels/player_spawn.gd:17</td><td>Script default</td><td>wait_frames</td><td>2</td></tr>
+<tr><td>Scripts/Levels/player_spawn.gd:22</td><td>Script default</td><td>show_in_game</td><td>false</td></tr>
+<tr><td>Scripts/Levels/room_encounter.gd:38</td><td>Script default</td><td>auto_start</td><td>false</td></tr>
+<tr><td>Scripts/Levels/room_encounter.gd:44</td><td>Script default</td><td>players_needed_to_start</td><td>1</td></tr>
+<tr><td>Scripts/Levels/room_encounter.gd:46</td><td>Script default</td><td>start_delay</td><td>1.0</td></tr>
+<tr><td>Scripts/Levels/room_encounter.gd:48</td><td>Script default</td><td>between_waves_delay</td><td>1.5</td></tr>
+<tr><td>Scripts/Levels/room_encounter.gd:51</td><td>Script default</td><td>min_distance_from_players</td><td>120.0</td></tr>
+<tr><td>Scripts/Levels/room_encounter.gd:53</td><td>Script default</td><td>telegraph_time</td><td>0.7</td></tr>
+<tr><td>Scripts/Levels/stage_functions.gd:8</td><td>Script default</td><td>enforce_environment_collision</td><td>true</td></tr>
+<tr><td>Scripts/Levels/stage_functions.gd:10</td><td>Script default</td><td>environment_collision_layers</td><td>1</td></tr>
+<tr><td>Scripts/Levels/stage_functions.gd:19</td><td>Script default</td><td>transition_delay</td><td>1.5</td></tr>
+<tr><td>Scripts/Players/archer.gd:10</td><td>Script default</td><td>speed</td><td>180.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:13</td><td>Script default</td><td>dash_speed</td><td>600.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:15</td><td>Script default</td><td>dash_duration</td><td>0.15</td></tr>
+<tr><td>Scripts/Players/archer.gd:17</td><td>Script default</td><td>dash_cooldown</td><td>4.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:18</td><td>Script default</td><td>dash_immunity_time</td><td>0.4</td></tr>
+<tr><td>Scripts/Players/archer.gd:20</td><td>Script default</td><td>dash_anim_speed</td><td>2.5</td></tr>
+<tr><td>Scripts/Players/archer.gd:23</td><td>Script default</td><td>afterimage_interval</td><td>0.03</td></tr>
+<tr><td>Scripts/Players/archer.gd:25</td><td>Script default</td><td>afterimage_fade_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Players/archer.gd:28</td><td>Script default</td><td>max_health</td><td>100</td></tr>
+<tr><td>Scripts/Players/archer.gd:30</td><td>Script default</td><td>respawn_time</td><td>3.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:35</td><td>Script default</td><td>hit_flash_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Players/archer.gd:41</td><td>Script default</td><td>stagger_immune</td><td>false</td></tr>
+<tr><td>Scripts/Players/archer.gd:45</td><td>Script default</td><td>players_ignore_each_other</td><td>true</td></tr>
+<tr><td>Scripts/Players/archer.gd:48</td><td>Script default</td><td>attack1_damage</td><td>28</td></tr>
+<tr><td>Scripts/Players/archer.gd:50</td><td>Script default</td><td>attack2_damage</td><td>46</td></tr>
+<tr><td>Scripts/Players/archer.gd:51</td><td>Script default</td><td>attack1_release_frame</td><td>6</td></tr>
+<tr><td>Scripts/Players/archer.gd:52</td><td>Script default</td><td>attack2_release_frame</td><td>11</td></tr>
+<tr><td>Scripts/Players/archer.gd:54</td><td>Script default</td><td>attack1_cooldown</td><td>0.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:56</td><td>Script default</td><td>attack2_cooldown</td><td>10.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:61</td><td>Script default</td><td>arrow_spawn_offset</td><td>40.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:62</td><td>Script default</td><td>arrow2_spawn_offset</td><td>70.0</td></tr>
+<tr><td>Scripts/Players/archer.gd:63</td><td>Script default</td><td>arrow_spawn_height</td><td>0.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:14</td><td>Script default</td><td>speed</td><td>180.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:16</td><td>Script default</td><td>max_health</td><td>120</td></tr>
+<tr><td>Scripts/Players/healer.gd:18</td><td>Script default</td><td>respawn_time</td><td>3.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:25</td><td>Script default</td><td>attack1_damage</td><td>12</td></tr>
+<tr><td>Scripts/Players/healer.gd:28</td><td>Script default</td><td>attack1_radius</td><td>90.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:30</td><td>Script default</td><td>attack1_size_multiplier</td><td>1.4</td></tr>
+<tr><td>Scripts/Players/healer.gd:31</td><td>Script default</td><td>attack1_stagger</td><td>true</td></tr>
+<tr><td>Scripts/Players/healer.gd:33</td><td>Script default</td><td>attack1_target_range</td><td>400.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:35</td><td>Script default</td><td>attack1_cast_frame</td><td>2</td></tr>
+<tr><td>Scripts/Players/healer.gd:37</td><td>Script default</td><td>attack1_active_start_frame</td><td>2</td></tr>
+<tr><td>Scripts/Players/healer.gd:39</td><td>Script default</td><td>attack1_active_end_frame</td><td>5</td></tr>
+<tr><td>Scripts/Players/healer.gd:46</td><td>Script default</td><td>attack2_damage</td><td>15</td></tr>
+<tr><td>Scripts/Players/healer.gd:48</td><td>Script default</td><td>heal_cooldown</td><td>5.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:51</td><td>Script default</td><td>heal_amount</td><td>30</td></tr>
+<tr><td>Scripts/Players/healer.gd:54</td><td>Script default</td><td>heal_cast_frame</td><td>2</td></tr>
+<tr><td>Scripts/Players/healer.gd:61</td><td>Script default</td><td>attack3_damage</td><td>15</td></tr>
+<tr><td>Scripts/Players/healer.gd:64</td><td>Script default</td><td>paladin_cast_frame</td><td>3</td></tr>
+<tr><td>Scripts/Players/healer.gd:66</td><td>Script default</td><td>paladin_lifetime</td><td>15.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:68</td><td>Script default</td><td>paladin_spawn_offset</td><td>50.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:70</td><td>Script default</td><td>paladin_cooldown</td><td>20.0</td></tr>
+<tr><td>Scripts/Players/healer.gd:72</td><td>Script default</td><td>max_paladins</td><td>1</td></tr>
+<tr><td>Scripts/Players/healer.gd:92</td><td>Script default</td><td>hit_flash_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Players/healer.gd:98</td><td>Script default</td><td>stagger_immune</td><td>false</td></tr>
+<tr><td>Scripts/Players/healer.gd:102</td><td>Script default</td><td>players_ignore_each_other</td><td>true</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:11</td><td>Script default</td><td>max_health</td><td>120</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:13</td><td>Script default</td><td>damage</td><td>15</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:15</td><td>Script default</td><td>lifetime</td><td>15.0</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:17</td><td>Script default</td><td>move_speed</td><td>160.0</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:20</td><td>Script default</td><td>detect_range</td><td>400.0</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:22</td><td>Script default</td><td>attack_range</td><td>55.0</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:24</td><td>Script default</td><td>hit_reach_multiplier</td><td>1.5</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:26</td><td>Script default</td><td>attack_interval</td><td>1.2</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:28</td><td>Script default</td><td>attack_hit_frame</td><td>3</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:31</td><td>Script default</td><td>follow_distance</td><td>75.0</td></tr>
+<tr><td>Scripts/Players/healer_paladin.gd:33</td><td>Script default</td><td>retarget_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Players/knight.gd:11</td><td>Script default</td><td>speed</td><td>180.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:14</td><td>Script default</td><td>max_health</td><td>150</td></tr>
+<tr><td>Scripts/Players/knight.gd:16</td><td>Script default</td><td>respawn_time</td><td>3.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:19</td><td>Script default</td><td>attack1_damage</td><td>18</td></tr>
+<tr><td>Scripts/Players/knight.gd:21</td><td>Script default</td><td>attack1_hit_frame</td><td>2</td></tr>
+<tr><td>Scripts/Players/knight.gd:23</td><td>Script default</td><td>attack1_hit_window</td><td>0.2</td></tr>
+<tr><td>Scripts/Players/knight.gd:25</td><td>Script default</td><td>attack1_reach</td><td>70.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:27</td><td>Script default</td><td>attack1_height</td><td>70.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:29</td><td>Script default</td><td>attack1_behind</td><td>10.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:31</td><td>Script default</td><td>slash_cooldown</td><td>5.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:34</td><td>Script default</td><td>slash_spawn_offset</td><td>35.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:36</td><td>Script default</td><td>attack2_damage</td><td>25</td></tr>
+<tr><td>Scripts/Players/knight.gd:41</td><td>Script default</td><td>slash_release_frame</td><td>8</td></tr>
+<tr><td>Scripts/Players/knight.gd:47</td><td>Script default</td><td>buff_cast_frame</td><td>2</td></tr>
+<tr><td>Scripts/Players/knight.gd:49</td><td>Script default</td><td>buff_duration</td><td>8.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:51</td><td>Script default</td><td>buff_cooldown</td><td>20.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:53</td><td>Script default</td><td>buff_damage_multiplier</td><td>1.5</td></tr>
+<tr><td>Scripts/Players/knight.gd:55</td><td>Script default</td><td>buff_speed_multiplier</td><td>1.3</td></tr>
+<tr><td>Scripts/Players/knight.gd:57</td><td>Script default</td><td>buff_animation_speed</td><td>1.25</td></tr>
+<tr><td>Scripts/Players/knight.gd:59</td><td>Script default</td><td>buff_damage_reduction</td><td>0.25</td></tr>
+<tr><td>Scripts/Players/knight.gd:61</td><td>Script default</td><td>buff_stagger_immune</td><td>true</td></tr>
+<tr><td>Scripts/Players/knight.gd:67</td><td>Script default</td><td>aura_radius</td><td>34.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:69</td><td>Script default</td><td>aura_height</td><td>18.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:72</td><td>Script default</td><td>attack_area_distance</td><td>35.0</td></tr>
+<tr><td>Scripts/Players/knight.gd:77</td><td>Script default</td><td>hit_flash_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Players/knight.gd:83</td><td>Script default</td><td>stagger_immune</td><td>false</td></tr>
+<tr><td>Scripts/Players/knight.gd:87</td><td>Script default</td><td>players_ignore_each_other</td><td>true</td></tr>
+<tr><td>Scripts/Players/mage.gd:14</td><td>Script default</td><td>speed</td><td>180.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:21</td><td>Script default</td><td>max_health</td><td>100</td></tr>
+<tr><td>Scripts/Players/mage.gd:23</td><td>Script default</td><td>respawn_time</td><td>3.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:30</td><td>Script default</td><td>attack1_damage</td><td>16</td></tr>
+<tr><td>Scripts/Players/mage.gd:32</td><td>Script default</td><td>attack2_damage</td><td>30</td></tr>
+<tr><td>Scripts/Players/mage.gd:34</td><td>Script default</td><td>attack3_damage</td><td>60</td></tr>
+<tr><td>Scripts/Players/mage.gd:37</td><td>Script default</td><td>attack1_cooldown</td><td>0.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:39</td><td>Script default</td><td>attack2_cooldown</td><td>3.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:41</td><td>Script default</td><td>attack3_cooldown</td><td>15.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:49</td><td>Script default</td><td>fireball_release_frame</td><td>4</td></tr>
+<tr><td>Scripts/Players/mage.gd:51</td><td>Script default</td><td>fireball_spawn_offset</td><td>35.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:59</td><td>Script default</td><td>ice_release_frame</td><td>1</td></tr>
+<tr><td>Scripts/Players/mage.gd:61</td><td>Script default</td><td>ice_spawn_offset</td><td>40.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:63</td><td>Script default</td><td>ice_target_range</td><td>400.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:64</td><td>Script default</td><td>ice_front_only</td><td>true</td></tr>
+<tr><td>Scripts/Players/mage.gd:65</td><td>Script default</td><td>ice_target_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Players/mage.gd:73</td><td>Script default</td><td>meteor_release_frame</td><td>3</td></tr>
+<tr><td>Scripts/Players/mage.gd:75</td><td>Script default</td><td>meteor_target_range</td><td>450.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:76</td><td>Script default</td><td>meteor_front_only</td><td>true</td></tr>
+<tr><td>Scripts/Players/mage.gd:78</td><td>Script default</td><td>meteor_spawn_offset</td><td>160.0</td></tr>
+<tr><td>Scripts/Players/mage.gd:79</td><td>Script default</td><td>meteor_target_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Players/mage.gd:87</td><td>Script default</td><td>hit_flash_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Players/mage.gd:93</td><td>Script default</td><td>stagger_immune</td><td>false</td></tr>
+<tr><td>Scripts/Players/mage.gd:99</td><td>Script default</td><td>players_ignore_each_other</td><td>true</td></tr>
+<tr><td>Scripts/Players/mage.gd:102</td><td>Script default</td><td>debug_movement</td><td>true</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:12</td><td>Script default</td><td>damage</td><td>20</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:14</td><td>Script default</td><td>lifetime</td><td>12.0</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:16</td><td>Script default</td><td>move_speed</td><td>140.0</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:18</td><td>Script default</td><td>detect_range</td><td>350.0</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:20</td><td>Script default</td><td>attack_range</td><td>45.0</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:22</td><td>Script default</td><td>hit_reach_multiplier</td><td>1.5</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:24</td><td>Script default</td><td>attack_interval</td><td>1.0</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:26</td><td>Script default</td><td>attack_hit_frame</td><td>2</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:28</td><td>Script default</td><td>follow_distance</td><td>70.0</td></tr>
+<tr><td>Scripts/Players/mage_summon.gd:30</td><td>Script default</td><td>retarget_time</td><td>0.25</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:20</td><td>Script default</td><td>zone_size</td><td>Vector2(640.0, 360.0):</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:30</td><td>Script default</td><td>fit_zone_to_screen</td><td>false</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:32</td><td>Script default</td><td>zoom</td><td>1.0</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:34</td><td>Script default</td><td>camera_position_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:36</td><td>Script default</td><td>hud_safe_framing</td><td>false</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:38</td><td>Script default</td><td>framing_room_size</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:39</td><td>Script default</td><td>entity_padding</td><td>Vector2(24.0, 24.0)</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:44</td><td>Script default</td><td>transition_time</td><td>0.6</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:47</td><td>Script default</td><td>follow_speed</td><td>8.0</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:49</td><td>Script default</td><td>snap_on_first_zone</td><td>true</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:51</td><td>Script default</td><td>priority</td><td>0</td></tr>
+<tr><td>Scripts/Systems/camera_zone.gd:55</td><td>Script default</td><td>show_outline_in_game</td><td>false</td></tr>
+<tr><td>Scripts/UI/CharacterSelection/character_selection.gd:12</td><td>Script default</td><td>viewport_fit</td><td>0.90</td></tr>
+<tr><td>Scripts/UI/CharacterSelection/character_selection.gd:14</td><td>Script default</td><td>entrance_duration</td><td>0.22</td></tr>
+<tr><td>Scripts/UI/CharacterSelection/character_selection.gd:16</td><td>Script default</td><td>exit_duration</td><td>0.18</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:13</td><td>Script default</td><td>typing_speed</td><td>35.0</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:15</td><td>Script default</td><td>entrance_duration</td><td>0.35</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:17</td><td>Script default</td><td>exit_duration</td><td>0.25</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:19</td><td>Script default</td><td>entrance_distance</td><td>100.0</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:20</td><td>Script default</td><td>skip_available</td><td>true</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:21</td><td>Script default</td><td>advance_debounce</td><td>0.0</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:22</td><td>Script default</td><td>dialogue_text_size</td><td>40</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:23</td><td>Script default</td><td>speaker_name_size</td><td>40</td></tr>
+<tr><td>Scripts/UI/Dialogue/dialogue_ui.gd:24</td><td>Script default</td><td>interface_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:58</td><td>Script default</td><td>font_size</td><td>8</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:62</td><td>Script default</td><td>anchor_offset</td><td>Vector2.ZERO</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:63</td><td>Script default</td><td>world_scale</td><td>0.75</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:66</td><td>Script default</td><td>separate_close_players</td><td>true</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:69</td><td>Script default</td><td>enable_feedback</td><td>true</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:71</td><td>Script default</td><td>damage_delay</td><td>0.20</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:73</td><td>Script default</td><td>damage_duration</td><td>0.35</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:75</td><td>Script default</td><td>healing_duration</td><td>0.25</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:77</td><td>Script default</td><td>hit_flash_duration</td><td>0.10</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:78</td><td>Script default</td><td>critical_warning</td><td>true</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:79</td><td>Script default</td><td>critical_threshold</td><td>0.25</td></tr>
+<tr><td>Scripts/UI/healthbar.gd:82</td><td>Script default</td><td>health_poll_interval</td><td>0.10</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:8</td><td>Script default</td><td>hud_scale</td><td>1.0</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:9</td><td>Script default</td><td>profile_size</td><td>98.0</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:10</td><td>Script default</td><td>skill_icon_size</td><td>76.0</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:11</td><td>Script default</td><td>panel_spacing</td><td>24.0</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:12</td><td>Script default</td><td>bottom_margin</td><td>20.0</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:13</td><td>Script default</td><td>font_size</td><td>24</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:14</td><td>Script default</td><td>stage_plaque_position</td><td>Vector2(0, 12)</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:15</td><td>Script default</td><td>settings_button_position</td><td>Vector2(16, 14)</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:18</td><td>Script default</td><td>enable_hud_animations</td><td>true</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:20</td><td>Script default</td><td>hud_entrance_duration</td><td>0.45</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:22</td><td>Script default</td><td>hud_exit_duration</td><td>0.30</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:23</td><td>Script default</td><td>border_entrance_scale</td><td>1.08</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:25</td><td>Script default</td><td>bottom_slide_distance</td><td>80.0</td></tr>
+<tr><td>Scripts/UI/HUD/gameplay_hud.gd:27</td><td>Script default</td><td>stage_slide_distance</td><td>60.0</td></tr>
+<tr><td>Scripts/UI/HUD/player_hud.gd:15</td><td>Script default</td><td>player_id</td><td>1</td></tr>
+<tr><td>Scripts/UI/HUD/player_hud.gd:16</td><td>Script default</td><td>slot_capacity</td><td>3</td></tr>
+<tr><td>Scripts/UI/HUD/respawn_roster.gd:17</td><td>Script default</td><td>portrait_size</td><td>56.0</td></tr>
+<tr><td>Scripts/UI/HUD/respawn_roster.gd:18</td><td>Script default</td><td>head_size</td><td>32.0</td></tr>
+<tr><td>Scripts/UI/HUD/respawn_roster.gd:19</td><td>Script default</td><td>portrait_spacing</td><td>4</td></tr>
+<tr><td>Scripts/UI/HUD/respawn_roster.gd:20</td><td>Script default</td><td>roster_offset</td><td>Vector2(0, 4)</td></tr>
+<tr><td>Scripts/UI/HUD/respawn_roster.gd:21</td><td>Script default</td><td>countdown_font_size</td><td>16</td></tr>
+<tr><td>Scripts/UI/HUD/respawn_roster.gd:23</td><td>Script default</td><td>portrait_dim_intensity</td><td>0.85</td></tr>
+<tr><td>Scripts/UI/HUD/respawn_roster.gd:25</td><td>Script default</td><td>ready_animation_duration</td><td>0.2</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:9</td><td>Script default</td><td>knight_scale</td><td>4.0</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:10</td><td>Script default</td><td>knight_fps</td><td>10.0</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:11</td><td>Script default</td><td>loading_font_size</td><td>32</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:12</td><td>Script default</td><td>label_center</td><td>Vector2(576, 364)</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:13</td><td>Script default</td><td>diamond_size</td><td>24</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:14</td><td>Script default</td><td>diamond_spacing</td><td>8</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:16</td><td>Script default</td><td>entrance_duration</td><td>0.30</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:18</td><td>Script default</td><td>exit_duration</td><td>0.35</td></tr>
+<tr><td>Scripts/UI/loading_screen.gd:19</td><td>Script default</td><td>progress_mode</td><td>0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:15</td><td>Script default</td><td>show_options_button</td><td>false</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:18</td><td>Script default</td><td>parallax_enabled</td><td>true</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:19</td><td>Script default</td><td>global_parallax_intensity</td><td>24.0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:20</td><td>Script default</td><td>parallax_smoothing_speed</td><td>6.0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:22</td><td>Script default</td><td>sky_intensity</td><td>0.08</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:23</td><td>Script default</td><td>moon_intensity</td><td>0.15</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:24</td><td>Script default</td><td>forest_intensity</td><td>0.32</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:25</td><td>Script default</td><td>castle_intensity</td><td>0.52</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:26</td><td>Script default</td><td>fog_intensity</td><td>0.44</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:27</td><td>Script default</td><td>foreground_intensity</td><td>1.0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:28</td><td>Script default</td><td>platform_intensity</td><td>0.7</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:31</td><td>Script default</td><td>fog_movement_speed</td><td>0.16</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:33</td><td>Script default</td><td>fog_drift_distance</td><td>12.0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:34</td><td>Script default</td><td>fog_opacity</td><td>0.5</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:35</td><td>Script default</td><td>banner_animation_intensity</td><td>1.8</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:37</td><td>Script default</td><td>banner_cycle_duration</td><td>5.5</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:38</td><td>Script default</td><td>ambient_particles_enabled</td><td>true</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:41</td><td>Script default</td><td>button_hover_scale</td><td>1.045</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:42</td><td>Script default</td><td>button_pressed_scale</td><td>0.975</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:44</td><td>Script default</td><td>hover_animation_duration</td><td>0.15</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:46</td><td>Script default</td><td>pressed_animation_duration</td><td>0.08</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:48</td><td>Script default</td><td>intro_animation_duration</td><td>0.45</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:52</td><td>Script default</td><td>intro_parallax_influence</td><td>1.0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:56</td><td>Script default</td><td>team_input_font_size</td><td>32</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:57</td><td>Script default</td><td>maximum_team_name_length</td><td>20</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:58</td><td>Script default</td><td>popup_open_scale</td><td>0.75</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:60</td><td>Script default</td><td>popup_open_duration</td><td>0.35</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:62</td><td>Script default</td><td>popup_close_duration</td><td>0.20</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:63</td><td>Script default</td><td>popup_shade_opacity</td><td>0.55</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:64</td><td>Script default</td><td>popup_parallax_intensity</td><td>0.0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:70</td><td>Script default</td><td>loop_menu_music</td><td>true</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:71</td><td>Script default</td><td>music_volume_db</td><td>-12.0</td></tr>
+<tr><td>Scripts/UI/Main_Menu/main_menu.gd:72</td><td>Script default</td><td>sfx_volume_db</td><td>-6.0</td></tr>
+<tr><td>Scripts/UI/Results/final_results.gd:24</td><td>Script default</td><td>animate_entrance</td><td>true</td></tr>
+<tr><td>Scripts/UI/skill_key_hint.gd:17</td><td>Script default</td><td>label_size</td><td>16</td></tr>
+<tr><td>Scripts/UI/skill_key_hint.gd:18</td><td>Script default</td><td>key_size</td><td>24</td></tr>
+<tr><td>Scripts/UI/skill_key_hint.gd:19</td><td>Script default</td><td>show_movement_guide</td><td>true</td></tr>
+<tr><td>Scripts/UI/skill_key_hint.gd:20</td><td>Script default</td><td>show_cooldowns</td><td>true</td></tr>
+<tr><td>Scripts/UI/skill_key_hint.gd:22</td><td>Script default</td><td>refresh_interval</td><td>0.1</td></tr>
+<tr><td>Scripts/UI/stage_retry_popup.gd:6</td><td>Script default</td><td>entrance_duration</td><td>0.25</td></tr>
+<tr><td>Scripts/UI/stage_retry_popup.gd:8</td><td>Script default</td><td>exit_duration</td><td>0.18</td></tr>
+<tr><td>Scripts/VFX/arrow_1.gd:4</td><td>Script default</td><td>speed</td><td>550</td></tr>
+<tr><td>Scripts/VFX/arrow_1.gd:6</td><td>Script default</td><td>damage</td><td>28</td></tr>
+<tr><td>Scripts/VFX/arrow_1.gd:8</td><td>Script default</td><td>max_distance</td><td>500.0</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:4</td><td>Script default</td><td>speed</td><td>450</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:6</td><td>Script default</td><td>damage</td><td>46</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:8</td><td>Script default</td><td>max_distance</td><td>600.0</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:10</td><td>Script default</td><td>size_multiplier</td><td>2.0</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:12</td><td>Script default</td><td>pierce</td><td>true</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:14</td><td>Script default</td><td>max_pierce_hits</td><td>0</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:17</td><td>Script default</td><td>wind_effect</td><td>true</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:19</td><td>Script default</td><td>wind_interval</td><td>0.035</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:21</td><td>Script default</td><td>wind_fade_time</td><td>0.25</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:23</td><td>Script default</td><td>wind_scale</td><td>1.0</td></tr>
+<tr><td>Scripts/VFX/arrow_2.gd:25</td><td>Script default</td><td>wind_alpha</td><td>0.35</td></tr>
+<tr><td>Scripts/VFX/boss.gd:9</td><td>Script default</td><td>is_boss</td><td>true</td></tr>
+<tr><td>Scripts/VFX/boss.gd:11</td><td>Script default</td><td>freeze_immune</td><td>false</td></tr>
+<tr><td>Scripts/VFX/boss.gd:13</td><td>Script default</td><td>damage_multiplier</td><td>1.0</td></tr>
+<tr><td>Scripts/VFX/boss.gd:15</td><td>Script default</td><td>target_hit_slack</td><td>16.0</td></tr>
+<tr><td>Scripts/VFX/boss.gd:17</td><td>Script default</td><td>death_fade_time</td><td>1.0</td></tr>
+<tr><td>Scripts/VFX/boss.gd:23</td><td>Script default</td><td>enrage_enabled</td><td>true</td></tr>
+<tr><td>Scripts/VFX/boss.gd:25</td><td>Script default</td><td>enrage_health_ratio</td><td>0.1</td></tr>
+<tr><td>Scripts/VFX/boss.gd:27</td><td>Script default</td><td>enrage_cooldown_multiplier</td><td>0.5</td></tr>
+<tr><td>Scripts/VFX/boss.gd:32</td><td>Script default</td><td>enrage_aura_radius</td><td>34.0</td></tr>
+<tr><td>Scripts/VFX/boss.gd:34</td><td>Script default</td><td>enrage_aura_offset</td><td>Vector2(0.0, 10.0)</td></tr>
+<tr><td>Scripts/VFX/boss.gd:35</td><td>Script default</td><td>enrage_text_offset</td><td>Vector2(-45.0, -90.0)</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:21</td><td>Script default</td><td>story_map</td><td>0</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:33</td><td>Script default</td><td>max_players</td><td>2</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:35</td><td>Script default</td><td>switch_cooldown</td><td>0.4</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:38</td><td>Script default</td><td>switch_effect_enabled</td><td>true</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:40</td><td>Script default</td><td>switch_effect_duration</td><td>0.8</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:42</td><td>Script default</td><td>switch_effect_width</td><td>100.0</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:43</td><td>Script default</td><td>switch_effect_feet_offset</td><td>Vector2(0, 8)</td></tr>
+<tr><td>Scripts/VFX/character_switcher.gd:48</td><td>Script default</td><td>keep_health_percent</td><td>true</td></tr>
+<tr><td>Scripts/VFX/fireball.gd:4</td><td>Script default</td><td>speed</td><td>400.0</td></tr>
+<tr><td>Scripts/VFX/fireball.gd:6</td><td>Script default</td><td>damage</td><td>16</td></tr>
+<tr><td>Scripts/VFX/fireball.gd:8</td><td>Script default</td><td>max_distance</td><td>500.0</td></tr>
+<tr><td>Scripts/VFX/fireball.gd:10</td><td>Script default</td><td>explosion_start_frame</td><td>4</td></tr>
+<tr><td>Scripts/VFX/fireball.gd:12</td><td>Script default</td><td>size_multiplier</td><td>1.4</td></tr>
+<tr><td>Scripts/VFX/fireball.gd:13</td><td>Script default</td><td>faces_right</td><td>true</td></tr>
+<tr><td>Scripts/VFX/heal.gd:4</td><td>Script default</td><td>heal_amount</td><td>30</td></tr>
+<tr><td>Scripts/VFX/heal.gd:7</td><td>Script default</td><td>heal_frame</td><td>1</td></tr>
+<tr><td>Scripts/VFX/healer_ao_e.gd:4</td><td>Script default</td><td>damage</td><td>12</td></tr>
+<tr><td>Scripts/VFX/healer_ao_e.gd:6</td><td>Script default</td><td>radius</td><td>90.0</td></tr>
+<tr><td>Scripts/VFX/healer_ao_e.gd:10</td><td>Script default</td><td>active_start_frame</td><td>2</td></tr>
+<tr><td>Scripts/VFX/healer_ao_e.gd:12</td><td>Script default</td><td>active_end_frame</td><td>5</td></tr>
+<tr><td>Scripts/VFX/healer_ao_e.gd:15</td><td>Script default</td><td>stagger</td><td>false</td></tr>
+<tr><td>Scripts/VFX/ice.gd:4</td><td>Script default</td><td>damage</td><td>30</td></tr>
+<tr><td>Scripts/VFX/ice.gd:6</td><td>Script default</td><td>active_start_frame</td><td>2</td></tr>
+<tr><td>Scripts/VFX/ice.gd:8</td><td>Script default</td><td>active_end_frame</td><td>6</td></tr>
+<tr><td>Scripts/VFX/ice.gd:10</td><td>Script default</td><td>size_multiplier</td><td>1.3</td></tr>
+<tr><td>Scripts/VFX/ice.gd:12</td><td>Script default</td><td>freeze_duration</td><td>2.0</td></tr>
+<tr><td>Scripts/VFX/ice.gd:13</td><td>Script default</td><td>faces_right</td><td>true</td></tr>
+<tr><td>Scripts/VFX/ice.gd:18</td><td>Script default</td><td>max_targets</td><td>0</td></tr>
+<tr><td>Scripts/VFX/ice.gd:21</td><td>Script default</td><td>hit_radius</td><td>90.0</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:4</td><td>Script default</td><td>speed</td><td>450.0</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:6</td><td>Script default</td><td>damage</td><td>25</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:8</td><td>Script default</td><td>max_distance</td><td>350.0</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:12</td><td>Script default</td><td>pierce</td><td>true</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:14</td><td>Script default</td><td>max_pierce_hits</td><td>0</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:17</td><td>Script default</td><td>burn_enabled</td><td>true</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:19</td><td>Script default</td><td>burn_damage</td><td>3</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:20</td><td>Script default</td><td>burn_interval</td><td>0.5</td></tr>
+<tr><td>Scripts/VFX/knight_slash.gd:21</td><td>Script default</td><td>burn_duration</td><td>3.0</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:16</td><td>Script default</td><td>damage</td><td>60</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:18</td><td>Script default</td><td>visual_scale</td><td>4.0</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:20</td><td>Script default</td><td>warning_time</td><td>0.8</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:22</td><td>Script default</td><td>fall_time</td><td>0.5</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:24</td><td>Script default</td><td>fall_offset</td><td>Vector2(-320.0, -320.0)</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:28</td><td>Script default</td><td>impact_radius</td><td>150.0</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:30</td><td>Script default</td><td>enemy_slack</td><td>16.0</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:32</td><td>Script default</td><td>burn_damage</td><td>6</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:34</td><td>Script default</td><td>burn_interval</td><td>0.5</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:36</td><td>Script default</td><td>burn_duration</td><td>3.0</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:39</td><td>Script default</td><td>leave_burning_ground</td><td>true</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:41</td><td>Script default</td><td>burning_ground_radius</td><td>110.0</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:43</td><td>Script default</td><td>burning_ground_duration</td><td>4.0</td></tr>
+<tr><td>Scripts/VFX/mage_meteor.gd:45</td><td>Script default</td><td>burning_ground_tick</td><td>0.5</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn:583</td><td>Bishop</td><td>attack2_damage</td><td>22</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn:584</td><td>Bishop</td><td>fire_effect_hit_frame</td><td>5</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn:585</td><td>Bishop</td><td>fire_poison_damage</td><td>3</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn:588</td><td>Bishop</td><td>freeze_immune</td><td>true</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn:589</td><td>Bishop</td><td>death_fade_time</td><td>3.0</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn:590</td><td>Bishop</td><td>max_health</td><td>3760</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn:607</td><td>./Healthbar</td><td>world_scale</td><td>1.0</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>9 / 8.0 = 1.125 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>7 / 8.0 = 0.875 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • attack2_effect</td><td>weighted frames / FPS</td><td>10 / 8.0 = 1.250 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>11 / 8.0 = 1.375 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>7 / 8.0 = 0.875 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>7 / 8.0 = 0.875 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • summon</td><td>weighted frames / FPS</td><td>7 / 8.0 = 0.875 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • summon_effect</td><td>weighted frames / FPS</td><td>7 / 8.0 = 0.875 s</td></tr>
+<tr><td>Scenes/Bosses/bishop.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 6.0 = 1.333 s</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:341</td><td>CircleShape2D_8upip</td><td>radius</td><td>8.0</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:349</td><td>General</td><td>freeze_immune</td><td>true</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:350</td><td>General</td><td>dash_cooldown</td><td>10.0</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:351</td><td>General</td><td>dash_damage</td><td>10</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:352</td><td>General</td><td>shield_radius</td><td>30.0</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:353</td><td>General</td><td>ultimate_dashes</td><td>3</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:354</td><td>General</td><td>max_health</td><td>2510</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:355</td><td>General</td><td>move_speed</td><td>60.0</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:356</td><td>General</td><td>attack_damage</td><td>12</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:357</td><td>General</td><td>stagger_immune</td><td>true</td></tr>
+<tr><td>Scenes/Bosses/general.tscn:373</td><td>./Healthbar</td><td>world_scale</td><td>1.0</td></tr>
+<tr><td>Scenes/Bosses/general.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>7 / 8.0 = 0.875 s</td></tr>
+<tr><td>Scenes/Bosses/general.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>8 / 8.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Bosses/general.tscn</td><td>SpriteFrames • attack3</td><td>weighted frames / FPS</td><td>9 / 8.0 = 1.125 s</td></tr>
+<tr><td>Scenes/Bosses/general.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/general.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 5.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Bosses/general.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 5.0 = 1.600 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn:1643</td><td>King</td><td>freeze_immune</td><td>true</td></tr>
+<tr><td>Scenes/Bosses/king.tscn:1644</td><td>King</td><td>max_health</td><td>3820</td></tr>
+<tr><td>Scenes/Bosses/king.tscn:1645</td><td>King</td><td>move_speed</td><td>32.0</td></tr>
+<tr><td>Scenes/Bosses/king.tscn:1646</td><td>King</td><td>stagger_immune</td><td>true</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • debris_impact</td><td>weighted frames / FPS</td><td>5 / 10.0 = 0.500 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_airborne_aura</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_crater</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_dust</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_falling_silhouette</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_landing</td><td>weighted frames / FPS</td><td>10 / 10.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_launch</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_shockwave</td><td>weighted frames / FPS</td><td>10 / 10.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • descent_target_indicator</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • enraged_aura</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • falling_debris</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • footstep_dust</td><td>weighted frames / FPS</td><td>5 / 10.0 = 0.500 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • god_descent</td><td>weighted frames / FPS</td><td>12 / 10.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • ground_slam</td><td>weighted frames / FPS</td><td>11 / 10.0 = 1.100 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 10.0 = 0.400 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • invulnerability_aura</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • slam_cracks</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • slam_dust</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • slam_impact</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • slam_shockwave</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • slash_impact</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • sword_trail</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • wide_slash</td><td>weighted frames / FPS</td><td>11 / 10.0 = 1.100 s</td></tr>
+<tr><td>Scenes/Bosses/king.tscn</td><td>SpriteFrames • wide_slash_effect</td><td>weighted frames / FPS</td><td>7 / 10.0 = 0.700 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn:937</td><td>Queen</td><td>final_stand_duration</td><td>90.0</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn:942</td><td>Queen</td><td>freeze_immune</td><td>true</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn:943</td><td>Queen</td><td>max_health</td><td>3860</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn:944</td><td>Queen</td><td>stagger_immune</td><td>true</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • burning_ground</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 10.0 = 0.400 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • enraged_aura</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • fireball</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • fireball_impact</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • fireball_projectile</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • frost_impact</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • frost_wave</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • how_cold</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 10.0 = 0.400 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • meteor_impact</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • meteor_projectile</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • meteor_shower</td><td>weighted frames / FPS</td><td>12 / 10.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • teleport</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Bosses/queen.tscn</td><td>SpriteFrames • teleport_particles</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn:286</td><td>CircleShape2D_ny6sd</td><td>radius</td><td>13.038404</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn:292</td><td>orc</td><td>attack2_damage</td><td>24</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn:293</td><td>orc</td><td>move_speed</td><td>68.0</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn:294</td><td>orc</td><td>max_health</td><td>124</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn:296</td><td>orc</td><td>attack_damage</td><td>15</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn:314</td><td>./Healthbar</td><td>world_scale</td><td>0.65</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>6 / 5.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>6 / 5.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 5.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Enemies/orc.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 5.0 = 1.600 s</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:188</td><td>CircleShape2D_opp0k</td><td>radius</td><td>6.0</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:196</td><td>QueenBat</td><td>max_health</td><td>25</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:197</td><td>QueenBat</td><td>move_speed</td><td>120.0</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:198</td><td>QueenBat</td><td>use_navigation</td><td>false</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:199</td><td>QueenBat</td><td>attack_damage</td><td>5</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:200</td><td>QueenBat</td><td>heavy_attack_every</td><td>0</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:201</td><td>QueenBat</td><td>attack1_hit_frame</td><td>3</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:202</td><td>QueenBat</td><td>attack_range</td><td>28.0</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn:203</td><td>QueenBat</td><td>attack_cooldown</td><td>1.0</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn</td><td>SpriteFrames • attack</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 10.0 = 0.400 s</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn</td><td>SpriteFrames • fly</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Enemies/queen_bat.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn:334</td><td>CircleShape2D_8upip</td><td>radius</td><td>9.0</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn:341</td><td>skeleton</td><td>attack_cooldown</td><td>1.18</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn:342</td><td>skeleton</td><td>move_speed</td><td>99.0</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn:344</td><td>skeleton</td><td>attack_damage</td><td>11</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn:362</td><td>./Healthbar</td><td>world_scale</td><td>0.65</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>6 / 8.0 = 0.750 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>7 / 8.0 = 0.875 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 8.0 = 0.750 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn</td><td>SpriteFrames • summon</td><td>weighted frames / FPS</td><td>5 / 5.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 8.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:298</td><td>CircleShape2D_h2s4k</td><td>radius</td><td>9.0</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:307</td><td>SkeletonArcher</td><td>max_health</td><td>90</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:308</td><td>SkeletonArcher</td><td>move_speed</td><td>70.0</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:309</td><td>SkeletonArcher</td><td>attack_damage</td><td>12</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:310</td><td>SkeletonArcher</td><td>heavy_attack_every</td><td>0</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:311</td><td>SkeletonArcher</td><td>attack1_hit_frame</td><td>6</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:312</td><td>SkeletonArcher</td><td>attack_range</td><td>40.0</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn:313</td><td>SkeletonArcher</td><td>attack_cooldown</td><td>1.6</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 8.0 = 0.500 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 12.0 = 0.333 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 8.0 = 0.750 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn</td><td>SpriteFrames • summon</td><td>weighted frames / FPS</td><td>5 / 8.0 = 0.625 s</td></tr>
+<tr><td>Scenes/Enemies/skeleton_archer.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn:314</td><td>CircleShape2D_2x0db</td><td>radius</td><td>6.5</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn:322</td><td>slime</td><td>attack2_damage</td><td>15</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn:323</td><td>slime</td><td>heavy_attack_every</td><td>2</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn:324</td><td>slime</td><td>attack_cooldown</td><td>1.0</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn:341</td><td>./Healthbar</td><td>world_scale</td><td>0.65</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>6 / 6.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>12 / 8.0 = 1.500 s</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 5.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Enemies/slime.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>6 / 6.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn:426</td><td>Warebear</td><td>max_health</td><td>132</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>9 / 8.0 = 1.125 s</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>13 / 8.0 = 1.625 s</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn</td><td>SpriteFrames • attack3</td><td>weighted frames / FPS</td><td>9 / 8.0 = 1.125 s</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 4.0 = 1.500 s</td></tr>
+<tr><td>Scenes/Enemies/warebear.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 8.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn:354</td><td>CircleShape2D_nrf24</td><td>radius</td><td>8.0</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn:362</td><td>Warewolf</td><td>attack1_hit_frame</td><td>5</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>9 / 8.0 = 1.125 s</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>13 / 8.0 = 1.625 s</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 5.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Enemies/warewolf.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 8.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7627</td><td>Resource_area1_wave</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;22_orc&quot;)])</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7628</td><td>Resource_area1_wave</td><td>repeat</td><td>3</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7634</td><td>Resource_area2_wave1</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;22_orc&quot;), ExtResource(&quot;28_slime&quot;)])</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7635</td><td>Resource_area2_wave1</td><td>repeat</td><td>2</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7641</td><td>Resource_area2_wave2</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;22_orc&quot;)])</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7642</td><td>Resource_area2_wave2</td><td>repeat</td><td>3</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7648</td><td>Resource_area3_boss</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;29_general&quot;)])</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:7649</td><td>Resource_area3_boss</td><td>stagger_time</td><td>0.0</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8405</td><td>Functions/Camera2D</td><td>zoom</td><td>Vector2(1.0625, 1.0625)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8423</td><td>Functions/CharacterSwitcher</td><td>story_map</td><td>1</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8432</td><td>Functions/Room1</td><td>room_size</td><td>Vector2(840, 540)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8433</td><td>Functions/Room1</td><td>waves</td><td>Array[ExtResource(&quot;21_wave&quot;)]([SubResource(&quot;Resource_area1_wave&quot;)])</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8434</td><td>Functions/Room1</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8437</td><td>Functions/Room1</td><td>show_outline_in_game</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8442</td><td>Functions/CameraZone1</td><td>zone_size</td><td>Vector2(1800, 900)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8445</td><td>Functions/CameraZone1</td><td>zoom</td><td>1.0625</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8446</td><td>Functions/CameraZone1</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8451</td><td>Functions/Room2</td><td>room_size</td><td>Vector2(840, 400)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8452</td><td>Functions/Room2</td><td>waves</td><td>Array[ExtResource(&quot;21_wave&quot;)]([SubResource(&quot;Resource_area2_wave1&quot;), SubResource(&quot;Resource_area2_wave2&quot;)])</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8453</td><td>Functions/Room2</td><td>spawn_margin</td><td>64.0</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8454</td><td>Functions/Room2</td><td>random_spawn_spots</td><td>14</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8455</td><td>Functions/Room2</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8458</td><td>Functions/Room2</td><td>show_outline_in_game</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8463</td><td>Functions/CameraZone2</td><td>zone_size</td><td>Vector2(3135, 900)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8466</td><td>Functions/CameraZone2</td><td>zoom</td><td>1.0625</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8467</td><td>Functions/CameraZone2</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8472</td><td>Functions/Room3</td><td>room_size</td><td>Vector2(1088, 420)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8473</td><td>Functions/Room3</td><td>waves</td><td>Array[ExtResource(&quot;21_wave&quot;)]([SubResource(&quot;Resource_area3_boss&quot;)])</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8474</td><td>Functions/Room3</td><td>start_delay</td><td>1.5</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8475</td><td>Functions/Room3</td><td>telegraph_time</td><td>1.0</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8476</td><td>Functions/Room3</td><td>spawn_margin</td><td>100.0</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8477</td><td>Functions/Room3</td><td>random_spawn_spots</td><td>12</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8478</td><td>Functions/Room3</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8479</td><td>Functions/Room3</td><td>show_outline_in_game</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8484</td><td>Functions/CameraZone3</td><td>zone_size</td><td>Vector2(1152, 540)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8486</td><td>Functions/CameraZone3</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8487</td><td>Functions/CameraZone3</td><td>zoom</td><td>0.85</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8488</td><td>Functions/CameraZone3</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8489</td><td>Functions/CameraZone3</td><td>framing_room_size</td><td>Vector2(1088, 420)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8530</td><td>Functions/ArenaCamera1</td><td>zone_size</td><td>Vector2(904, 604)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8532</td><td>Functions/ArenaCamera1</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8533</td><td>Functions/ArenaCamera1</td><td>zoom</td><td>0.911921</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8534</td><td>Functions/ArenaCamera1</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8535</td><td>Functions/ArenaCamera1</td><td>framing_room_size</td><td>Vector2(840, 540)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8536</td><td>Functions/ArenaCamera1</td><td>priority</td><td>10</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8541</td><td>Functions/ArenaCamera2</td><td>zone_size</td><td>Vector2(904, 464)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8543</td><td>Functions/ArenaCamera2</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8544</td><td>Functions/ArenaCamera2</td><td>zoom</td><td>1.083186</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8545</td><td>Functions/ArenaCamera2</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8546</td><td>Functions/ArenaCamera2</td><td>framing_room_size</td><td>Vector2(840, 400)</td></tr>
+<tr><td>Scenes/Map_1/Map_1.tscn:8547</td><td>Functions/ArenaCamera2</td><td>priority</td><td>10</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:11227</td><td>FK_Room1_Wave1</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;15_s21u4&quot;), ExtResource(&quot;16_mvjwf&quot;)])</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:11228</td><td>FK_Room1_Wave1</td><td>repeat</td><td>3</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:11235</td><td>FK_Room2_Wave1</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;15_s21u4&quot;), ExtResource(&quot;16_mvjwf&quot;)])</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:11236</td><td>FK_Room2_Wave1</td><td>repeat</td><td>3</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:11243</td><td>FK_Room2_Wave2</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;15_s21u4&quot;)])</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:11244</td><td>FK_Room2_Wave2</td><td>repeat</td><td>5</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:11251</td><td>FK_Room3_Wave1</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;17_iroxp&quot;)])</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14770</td><td>./DialogueUI</td><td>advance_debounce</td><td>0.15</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14781</td><td>Functions/Camera2D</td><td>zoom</td><td>Vector2(1.0625, 1.0625)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14819</td><td>Functions/CharacterSwitcher</td><td>story_map</td><td>2</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14828</td><td>Functions/Room1</td><td>room_size</td><td>Vector2(1320, 336)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14829</td><td>Functions/Room1</td><td>waves</td><td>Array[ExtResource(&quot;fk_wave&quot;)]([SubResource(&quot;FK_Room1_Wave1&quot;), SubResource(&quot;FK_Room1_Wave1&quot;)])</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14831</td><td>Functions/Room1</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14861</td><td>Functions/CameraZone1</td><td>zone_size</td><td>Vector2(1680, 720)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14864</td><td>Functions/CameraZone1</td><td>zoom</td><td>1.0625</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14865</td><td>Functions/CameraZone1</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14870</td><td>Functions/Room2</td><td>room_size</td><td>Vector2(1120, 336)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14871</td><td>Functions/Room2</td><td>waves</td><td>Array[ExtResource(&quot;fk_wave&quot;)]([SubResource(&quot;FK_Room2_Wave1&quot;), SubResource(&quot;FK_Room2_Wave1&quot;), SubResource(&quot;FK_Room2_Wave2&quot;)])</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14873</td><td>Functions/Room2</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14903</td><td>Functions/CameraZone2</td><td>zone_size</td><td>Vector2(2064, 720)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14906</td><td>Functions/CameraZone2</td><td>zoom</td><td>1.0625</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14907</td><td>Functions/CameraZone2</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14912</td><td>Functions/Room3</td><td>room_size</td><td>Vector2(1360, 336)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14913</td><td>Functions/Room3</td><td>waves</td><td>Array[ExtResource(&quot;fk_wave&quot;)]([SubResource(&quot;FK_Room3_Wave1&quot;)])</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14914</td><td>Functions/Room3</td><td>start_delay</td><td>1.5</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14915</td><td>Functions/Room3</td><td>telegraph_time</td><td>1.0</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14917</td><td>Functions/Room3</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14930</td><td>Functions/CameraZone3</td><td>zone_size</td><td>Vector2(1488, 540)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14932</td><td>Functions/CameraZone3</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14933</td><td>Functions/CameraZone3</td><td>zoom</td><td>0.658065</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14934</td><td>Functions/CameraZone3</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14935</td><td>Functions/CameraZone3</td><td>framing_room_size</td><td>Vector2(1680, 624)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:14936</td><td>Functions/CameraZone3</td><td>priority</td><td>1</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15059</td><td>Functions/ArenaCamera1</td><td>zone_size</td><td>Vector2(1384, 400)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15061</td><td>Functions/ArenaCamera1</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15062</td><td>Functions/ArenaCamera1</td><td>zoom</td><td>0.707514</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15063</td><td>Functions/ArenaCamera1</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15064</td><td>Functions/ArenaCamera1</td><td>framing_room_size</td><td>Vector2(1320, 336)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15065</td><td>Functions/ArenaCamera1</td><td>priority</td><td>10</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15070</td><td>Functions/ArenaCamera2</td><td>zone_size</td><td>Vector2(1184, 400)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15072</td><td>Functions/ArenaCamera2</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15073</td><td>Functions/ArenaCamera2</td><td>zoom</td><td>0.827027</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15074</td><td>Functions/ArenaCamera2</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15075</td><td>Functions/ArenaCamera2</td><td>framing_room_size</td><td>Vector2(1120, 336)</td></tr>
+<tr><td>Scenes/Map_2/map_2.tscn:15076</td><td>Functions/ArenaCamera2</td><td>priority</td><td>10</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:13135</td><td>FK_Room1_Wave1</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;9_v5hj4&quot;), ExtResource(&quot;10_vplvn&quot;)])</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:13136</td><td>FK_Room1_Wave1</td><td>repeat</td><td>4</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:13143</td><td>FK_Room2_Wave1</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;9_v5hj4&quot;), ExtResource(&quot;10_vplvn&quot;)])</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:13144</td><td>FK_Room2_Wave1</td><td>repeat</td><td>4</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:13151</td><td>FK_Room2_Wave2</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;9_v5hj4&quot;)])</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:13152</td><td>FK_Room2_Wave2</td><td>repeat</td><td>7</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:13159</td><td>FK_Room3_Wave1</td><td>enemy_scenes</td><td>Array[PackedScene]([ExtResource(&quot;11_hjp72&quot;)])</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:14961</td><td>Functions/Camera2D</td><td>zoom</td><td>Vector2(1.0625, 1.0625)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:14980</td><td>Functions/CharacterSwitcher</td><td>story_map</td><td>3</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:14989</td><td>Functions/Room1</td><td>room_size</td><td>Vector2(800, 440)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:14990</td><td>Functions/Room1</td><td>waves</td><td>Array[ExtResource(&quot;fk_wave&quot;)]([SubResource(&quot;FK_Room1_Wave1&quot;), SubResource(&quot;FK_Room1_Wave1&quot;), SubResource(&quot;FK_Room1_Wave1&quot;)])</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:14992</td><td>Functions/Room1</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15019</td><td>Functions/CameraZone1</td><td>zone_size</td><td>Vector2(1548, 768)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15022</td><td>Functions/CameraZone1</td><td>zoom</td><td>1.0625</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15023</td><td>Functions/CameraZone1</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15028</td><td>Functions/Room2</td><td>room_size</td><td>Vector2(864, 440)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15029</td><td>Functions/Room2</td><td>waves</td><td>Array[ExtResource(&quot;fk_wave&quot;)]([SubResource(&quot;FK_Room2_Wave1&quot;), SubResource(&quot;FK_Room2_Wave1&quot;), SubResource(&quot;FK_Room2_Wave1&quot;), SubResource(&quot;FK_Room2_Wave2&quot;)])</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15031</td><td>Functions/Room2</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15061</td><td>Functions/CameraZone2</td><td>zone_size</td><td>Vector2(2992, 768)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15064</td><td>Functions/CameraZone2</td><td>zoom</td><td>1.0625</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15065</td><td>Functions/CameraZone2</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15070</td><td>Functions/Room3</td><td>room_size</td><td>Vector2(864, 440)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15071</td><td>Functions/Room3</td><td>waves</td><td>Array[ExtResource(&quot;fk_wave&quot;)]([SubResource(&quot;FK_Room3_Wave1&quot;)])</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15072</td><td>Functions/Room3</td><td>start_delay</td><td>1.5</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15073</td><td>Functions/Room3</td><td>telegraph_time</td><td>1.0</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15075</td><td>Functions/Room3</td><td>wall_layer</td><td>17</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15088</td><td>Functions/CameraZone3</td><td>zone_size</td><td>Vector2(960, 768)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15090</td><td>Functions/CameraZone3</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15091</td><td>Functions/CameraZone3</td><td>zoom</td><td>0.717187</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15092</td><td>Functions/CameraZone3</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15093</td><td>Functions/CameraZone3</td><td>framing_room_size</td><td>Vector2(864, 440)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15094</td><td>Functions/CameraZone3</td><td>priority</td><td>1</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15217</td><td>Functions/ArenaCamera1</td><td>zone_size</td><td>Vector2(864, 504)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15219</td><td>Functions/ArenaCamera1</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15220</td><td>Functions/ArenaCamera1</td><td>zoom</td><td>1.092857</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15221</td><td>Functions/ArenaCamera1</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15222</td><td>Functions/ArenaCamera1</td><td>framing_room_size</td><td>Vector2(800, 440)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15223</td><td>Functions/ArenaCamera1</td><td>priority</td><td>10</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15228</td><td>Functions/ArenaCamera2</td><td>zone_size</td><td>Vector2(928, 504)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15230</td><td>Functions/ArenaCamera2</td><td>fit_zone_to_screen</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15231</td><td>Functions/ArenaCamera2</td><td>zoom</td><td>1.055172</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15232</td><td>Functions/ArenaCamera2</td><td>hud_safe_framing</td><td>true</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15233</td><td>Functions/ArenaCamera2</td><td>framing_room_size</td><td>Vector2(864, 440)</td></tr>
+<tr><td>Scenes/Map_3/Map_3.tscn:15234</td><td>Functions/ArenaCamera2</td><td>priority</td><td>10</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn:350</td><td>CircleShape2D_raoxb</td><td>radius</td><td>9.0</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn:355</td><td>archer</td><td>max_health</td><td>100</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn:374</td><td>./Healthbar</td><td>world_scale</td><td>0.75</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>12 / 10.0 = 1.200 s</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Archer/archer.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Healer/heal.tscn</td><td>SpriteFrames • default</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn:376</td><td>CircleShape2D_i6bpt</td><td>radius</td><td>9.0</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn:381</td><td>healer</td><td>max_health</td><td>120</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn</td><td>SpriteFrames • attack3</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_ao_e.tscn</td><td>SpriteFrames • default</td><td>weighted frames / FPS</td><td>5 / 6.0 = 0.833 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn:438</td><td>./Healthbar</td><td>world_scale</td><td>0.65</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>7 / 10.0 = 0.700 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>8 / 8.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • attack3</td><td>weighted frames / FPS</td><td>11 / 8.0 = 1.375 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • block</td><td>weighted frames / FPS</td><td>4 / 8.0 = 0.500 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 8.0 = 0.750 s</td></tr>
+<tr><td>Scenes/Players/Healer/healer_paladin.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 8.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn:383</td><td>CircleShape2D_r6yax</td><td>radius</td><td>9.513149</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>10 / 10.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>11 / 10.0 = 1.100 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • attack3</td><td>weighted frames / FPS</td><td>4 / 10.0 = 0.400 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight.tscn</td><td>SpriteFrames • barrier</td><td>weighted frames / FPS</td><td>1 / 5.0 = 0.200 s</td></tr>
+<tr><td>Scenes/Players/Knight/knight_slash.tscn</td><td>SpriteFrames • default</td><td>weighted frames / FPS</td><td>5 / 5.0 = 1.000 s</td></tr>
+<tr><td>Scenes/Players/Mage/fireball.tscn:64</td><td>CircleShape2D_eavvy</td><td>radius</td><td>7.0</td></tr>
+<tr><td>Scenes/Players/Mage/fireball.tscn</td><td>SpriteFrames • Fireball</td><td>weighted frames / FPS</td><td>7 / 5.0 = 1.400 s</td></tr>
+<tr><td>Scenes/Players/Mage/ice.tscn:85</td><td>CircleShape2D_ssmcx</td><td>radius</td><td>11.0</td></tr>
+<tr><td>Scenes/Players/Mage/ice.tscn</td><td>SpriteFrames • ice</td><td>weighted frames / FPS</td><td>10 / 5.0 = 2.000 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn:355</td><td>CircleShape2D_hp4ji</td><td>radius</td><td>9.0</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn:360</td><td>Mage</td><td>max_health</td><td>100</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn</td><td>SpriteFrames • attack3</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage.tscn</td><td>SpriteFrames • walk</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_meteor.tscn</td><td>SpriteFrames • ground</td><td>weighted frames / FPS</td><td>8 / 10.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_meteor.tscn</td><td>SpriteFrames • impact</td><td>weighted frames / FPS</td><td>9 / 10.0 = 0.900 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_meteor.tscn</td><td>SpriteFrames • meteor</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_summon.tscn:229</td><td>MageSummon</td><td>damage</td><td>20</td></tr>
+<tr><td>Scenes/Players/Mage/mage_summon.tscn</td><td>SpriteFrames • attack1</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_summon.tscn</td><td>SpriteFrames • attack2</td><td>weighted frames / FPS</td><td>7 / 10.0 = 0.700 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_summon.tscn</td><td>SpriteFrames • death</td><td>weighted frames / FPS</td><td>4 / 5.0 = 0.800 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_summon.tscn</td><td>SpriteFrames • hurt</td><td>weighted frames / FPS</td><td>4 / 10.0 = 0.400 s</td></tr>
+<tr><td>Scenes/Players/Mage/mage_summon.tscn</td><td>SpriteFrames • idle</td><td>weighted frames / FPS</td><td>6 / 10.0 = 0.600 s</td></tr>
+<tr><td>Scenes/UI/HUD/PlayerHUD_P2.tscn:11</td><td>PlayerHUD</td><td>player_id</td><td>2</td></tr>
+<tr><td>Scenes/UI/Main_menu.tscn:740</td><td>./AmbientParticles</td><td>lifetime</td><td>7.0</td></tr>
+<tr><td>Scenes/UI/Main_menu.tscn:752</td><td>./AmbientParticlesCPU</td><td>lifetime</td><td>7.0</td></tr>
+</tbody></table>
+</details>
+<p>Verification scope: game scripts were loaded by Godot with the project autoloads; all 53 scenes were instantiated and booted headless individually. Four standalone hero scenes warn when their controller holder is absent. The standalone hint scene was retested after fixing its missing-parent error. Boss joins were checked at one, two, three and four controlled seats; regular enemies were checked at all three map tiers. Direct tests covered normal and buffed slash damage, six burn ticks across two long frames, HUD cooldowns and the King’s second health bar at every party size. These checks do not exercise every AI branch or provide a measured human fight duration.</p></html>

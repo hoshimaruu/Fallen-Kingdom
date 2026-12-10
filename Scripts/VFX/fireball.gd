@@ -1,9 +1,14 @@
 extends Area2D
 
+## Speed in pixels per second.
 @export var speed: float = 400.0
-@export var damage: int = 20
+## Damage in hit points.
+@export var damage: int = 16
+## Max distance in pixels.
 @export var max_distance: float = 500.0
+## Explosion start frame (zero-based animation index).
 @export var explosion_start_frame: int = 4
+## Size multiplier. A value of 1 uses the base value.
 @export var size_multiplier: float = 1.4
 @export var faces_right: bool = true   # untick if your fireball art is drawn facing LEFT
 
@@ -110,6 +115,7 @@ func start_explosion() -> void:
 	if exploding:
 		return
 
+	Sfx.play(Sfx.FIRE_BURST)
 	exploding = true
 	direction = Vector2.ZERO
 

@@ -10,33 +10,44 @@ signal died(character)
 # MOVEMENT
 # =========================================================
 
+## Speed in pixels per second.
 @export var speed: float = 180.0
 
 # =========================================================
 # HEALTH
 # =========================================================
 
-@export var max_health: int = 70
+## Max health in hit points.
+@export var max_health: int = 150
+## Respawn time in seconds.
 @export var respawn_time: float = 3.0
 
 # =========================================================
 # ATTACKS
 # =========================================================
 
-@export var attack1_damage: int = 20
-@export var attack2_damage: int = 30
-@export var attack3_damage: int = 60
+## Attack1 damage in hit points.
+@export var attack1_damage: int = 27
+## Attack2 damage in hit points.
+@export var attack2_damage: int = 48
+## Attack3 damage in hit points.
+@export var attack3_damage: int = 100
 
+## Attack1 cooldown in seconds.
 @export var attack1_cooldown: float = 0.0
-@export var attack2_cooldown: float = 3.0
-@export var attack3_cooldown: float = 15.0
+## Attack2 cooldown in seconds.
+@export var attack2_cooldown: float = 2.5
+## Attack3 cooldown in seconds.
+@export var attack3_cooldown: float = 11.0
 
 # =========================================================
 # FIREBALL
 # =========================================================
 
 @export var fireball_scene: PackedScene
+## Fireball release frame (zero-based animation index).
 @export var fireball_release_frame: int = 4
+## Fireball spawn offset in pixels.
 @export var fireball_spawn_offset: float = 35.0
 
 # =========================================================
@@ -44,8 +55,11 @@ signal died(character)
 # =========================================================
 
 @export var ice_scene: PackedScene
+## Ice release frame (zero-based animation index).
 @export var ice_release_frame: int = 1
+## Ice spawn offset in pixels.
 @export var ice_spawn_offset: float = 40.0
+## Ice target range in pixels.
 @export var ice_target_range: float = 400.0
 @export var ice_front_only: bool = true
 @export var ice_target_offset: Vector2 = Vector2.ZERO
@@ -55,6 +69,7 @@ signal died(character)
 # =========================================================
 
 @export var meteor_scene: PackedScene
+## Meteor release frame (zero-based animation index).
 @export var meteor_release_frame: int = 3
 # Lands on the nearest enemy within this range.
 @export var meteor_target_range: float = 450.0
@@ -68,6 +83,7 @@ signal died(character)
 # =========================================================
 
 @export var hit_flash_color: Color = Color(1.0, 0.25, 0.25, 1.0)
+## Hit flash time in seconds.
 @export var hit_flash_time: float = 0.25
 
 # --- Stagger ---
@@ -145,6 +161,7 @@ var act_attack3: String
 # =========================================================
 
 func _ready() -> void:
+	Sfx.connect_footsteps(animated_sprite, &"walk")
 	add_to_group("players")
 
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -563,6 +580,7 @@ func fire_fireball() -> void:
 	GameStats.tag_source(fireball, player_id)
 
 	_spawn_container().add_child(fireball)
+	Sfx.play(Sfx.FIRE)
 
 	fireball.global_position = global_position + Vector2(
 		facing * fireball_spawn_offset,
@@ -671,6 +689,7 @@ func fire_ice() -> void:
 	GameStats.tag_source(ice, player_id)
 
 	_spawn_container().add_child(ice)
+	Sfx.play(Sfx.ICE)
 
 	ice.global_position = spawn_position
 
@@ -749,6 +768,7 @@ func cast_meteor() -> void:
 		meteor.damage = attack3_damage
 
 	_spawn_container().add_child(meteor)
+	Sfx.play(Sfx.METEOR_FALL)
 	meteor.global_position = landing
 
 	if meteor.has_method("set_target"):
@@ -794,6 +814,8 @@ func take_damage(damage: int, do_stagger: bool = false) -> void:
 
 	health = max(health - damage, 0)
 	GameStats.record_received(player_id, stats_hp_before - health)
+	if health > 0:
+		Sfx.play(Sfx.HIT)
 
 	_log(
 		"TOOK %d DAMAGE | HP: %d/%d" %
@@ -851,6 +873,7 @@ func die() -> void:
 
 	dead = true
 	GameStats.record_death(player_id)
+	Sfx.play(Sfx.DOWN)
 	hurt = false
 	hurt_id += 1
 
@@ -889,6 +912,7 @@ func respawn() -> void:
 	hurt_id += 1
 
 	dead = false
+	Sfx.play(Sfx.HEAL, 0.85)
 	hurt = false
 
 	_cancel_attack()

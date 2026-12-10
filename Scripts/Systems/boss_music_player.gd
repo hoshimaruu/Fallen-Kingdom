@@ -47,6 +47,26 @@ var _last_ms: int = 0
 var _loop_cooldown: float = 0.0
 
 
+static func start_intro(room: Node, song: AudioStream) -> BossMusicPlayer:
+	var music := BossMusicPlayer.new()
+	room.add_child(music)
+	music.setup(song, &"Master", -6.0, 0.0)
+	music.start()
+	return music
+
+
+# Keep the active channel and playhead while transferring room music to the boss.
+func continue_into_combat(bus: StringName, volume: float, crossfade: float, split: float, loop_intro: bool) -> void:
+	reparent(get_tree().root)
+	volume_db = volume
+	loop_crossfade = crossfade
+	phase_two_start = split
+	_segment_end = split
+	loop_phase_one = loop_intro
+	for channel in _players:
+		channel.bus = bus
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_last_ms = Time.get_ticks_msec()

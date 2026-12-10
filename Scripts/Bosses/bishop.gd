@@ -44,20 +44,25 @@ signal skeletons_summoned(count: int)
 # He walks closer until this far from the nearest player. If a player is nearer
 # than keep_distance and he cannot teleport yet, he walks backwards.
 @export var cast_range: float = 300.0
+## Keep distance in pixels.
 @export var keep_distance: float = 110.0
+## Retreat speed multiplier. A value of 1 uses the base value.
 @export_range(0.1, 1.0) var retreat_speed_multiplier: float = 0.7
 
 # --- Teleport (replaces the melee slash) ---
 # A player closer than this makes him teleport away.
 @export var teleport_trigger_distance: float = 80.0
+## Teleport cooldown in seconds.
 @export var teleport_cooldown: float = 4.0
 # If no safe spot was found, try again after this many seconds.
 @export var teleport_retry_time: float = 0.8
 # How far from his current spot he can land.
 @export var teleport_min_jump: float = 140.0
+## Teleport max jump in pixels.
 @export var teleport_max_jump: float = 260.0
 # He never lands closer than this to a player, and prefers this distance.
 @export var teleport_safe_distance: float = 160.0
+## Teleport ideal distance in pixels.
 @export var teleport_ideal_distance: float = 220.0
 # How many spots he considers around himself.
 @export var teleport_candidates: int = 16
@@ -77,10 +82,15 @@ signal skeletons_summoned(count: int)
 @export var fire_effect_animation: StringName = &"attack2_effect"
 @export var fire_effect_hit_frame: int = 6       # frame of the effect where it explodes
 @export var fire_effect_offset: Vector2 = Vector2.ZERO
+## Fire radius in pixels.
 @export var fire_radius: float = 60.0
+## Fire cooldown in seconds.
 @export var fire_cooldown: float = 8.0
+## Fire poison damage in hit points.
 @export var fire_poison_damage: int = 2
+## Fire poison interval in seconds.
 @export var fire_poison_interval: float = 1.0
+## Fire poison duration in seconds.
 @export var fire_poison_duration: float = 4.0
 
 # --- Skeleton Chant (summon) ---
@@ -97,25 +107,34 @@ signal skeletons_summoned(count: int)
 @export var summon_effect_spawn_offset: Vector2 = Vector2.ZERO
 # Drag your skeleton scene in here.
 @export var skeleton_scene: PackedScene
+## Chant time in seconds.
 @export var chant_time: float = 3.0
+## Chant cooldown in seconds.
 @export var chant_cooldown: float = 28.0
+## Skeletons per cast per activation.
 @export var skeletons_per_cast: int = 4
+## Maximum skeletons the Bishop can maintain.
 @export var max_skeletons: int = 4
+## Skeleton spawn radius in pixels.
 @export var skeleton_spawn_radius: float = 90.0
 # The summoned skeletons fall apart when the Bishop dies.
 @export var skeletons_die_with_bishop: bool = true
 # Summoned skeletons are weaker than the same skeleton found in the level.
 # 1.0 = same as the skeleton scene; 0.7 = 30% less.
 @export_range(0.1, 3.0) var skeleton_health_multiplier: float = 0.7
+## Skeleton damage multiplier. A value of 1 uses the base value.
 @export_range(0.1, 3.0) var skeleton_damage_multiplier: float = 0.7
 # While the Bishop is enraged: stronger and bigger (same scale of 1.0 = the
 # skeleton scene). Skeletons already out there grow when the rage starts.
 @export_range(0.1, 3.0) var enraged_skeleton_health_multiplier: float = 1.3
+## Enraged skeleton damage multiplier. A value of 1 uses the base value.
 @export_range(0.1, 3.0) var enraged_skeleton_damage_multiplier: float = 1.3
+## Enraged skeleton scale relative to the base size or rate.
 @export_range(1.0, 3.0) var enraged_skeleton_scale: float = 1.4
 
 # --- Dance of the Shadow (ultimate) ---
 @export var ultimate_health_ratio: float = 0.5
+## Ultimate cooldown in seconds.
 @export var ultimate_cooldown: float = 30.0
 # The swirl: a spinning emitter in the middle sends orbs outward, so they form
 # curved arms. Fewer arms, slower orbs and a slower spin are all easier.
@@ -125,12 +144,18 @@ signal skeletons_summoned(count: int)
 @export var swirl_density: float = 0.1            # seconds between orbs on an arm (bigger = sparser)
 @export var swirl_windup: float = 1.0             # warm-up before the first orb, with a warning ring
 @export var swirl_duration: float = 1.5           # how long new orbs keep coming
+## Swirl start radius in pixels.
 @export var swirl_start_radius: float = 40.0
 @export var swirl_max_radius: float = 300.0       # reach of the swirl (the warning ring)
+## Orb size in pixels.
 @export var orb_size: float = 10.0
-@export var orb_damage: int = 10
+## Orb damage in hit points.
+@export var orb_damage: int = 16
+## Orb hit interval in seconds.
 @export var orb_hit_interval: float = 1.0
+## Orb poison damage in hit points.
 @export var orb_poison_damage: int = 2
+## Orb poison duration in seconds.
 @export var orb_poison_duration: float = 4.0
 @export var orb_center_offset: Vector2 = Vector2.ZERO
 # He stands still after the swirl so players can hit back.
@@ -141,9 +166,12 @@ signal skeletons_summoned(count: int)
 # loops with a crossfade (no click or gap), and fades out when he dies.
 @export_group("Music")
 @export var boss_music: AudioStream
+## Music volume db in decibels.
 @export_range(-40.0, 6.0) var music_volume_db: float = -6.0
 @export var music_bus: StringName = &"Master"
+## Music fade in in seconds.
 @export var music_fade_in: float = 1.5
+## Music fade out in seconds.
 @export var music_fade_out: float = 2.5
 # Every loop point crossfades over this many seconds.
 @export var music_loop_crossfade: float = 1.0
@@ -152,6 +180,7 @@ signal skeletons_summoned(count: int)
 # (seconds, for example 130 = 2:10) and loops from there to the end.
 # 0 = off: the whole song just loops.
 @export var music_second_part_start: float = 0.0
+## Music second part fade for this encounter.
 @export var music_second_part_fade: float = 1.5
 # Off: the music starts when he first sees a player. On: as soon as he exists.
 @export var music_start_on_ready: bool = false
@@ -328,7 +357,10 @@ func _cd(seconds: float) -> float:
 
 
 # Cooldowns already running are shortened too, so the rage is felt right away.
+const PhaseFrame = preload("res://Scripts/Systems/boss_phase_frame.gd")
+
 func _on_enrage() -> void:
+	PhaseFrame.accent_move(self, global_position, enrage_aura_color)
 	fire_cd_left *= enrage_cooldown_multiplier
 	chant_cd_left *= enrage_cooldown_multiplier
 	ultimate_cd_left *= enrage_cooldown_multiplier
@@ -448,8 +480,16 @@ func _update_music() -> void:
 			_music.go_phase_two(music_second_part_fade)
 
 
-func _start_music() -> void:
+func _start_music(intro: BossMusicPlayer = null) -> void:
+	if _music_started:
+		return
 	_music_started = true
+	if is_instance_valid(intro) and intro.stream == boss_music:
+		intro.continue_into_combat(music_bus, music_volume_db, music_loop_crossfade, music_second_part_start, true)
+		_music = intro
+		return
+	if is_instance_valid(intro):
+		intro.stop(0.2)
 
 	var player := BossMusicPlayer.new()
 	player.name = "BishopMusic"
@@ -505,6 +545,7 @@ func _do_teleport(target) -> void:
 		_restore_after_teleport()
 		return
 
+	Sfx.play(Sfx.BLINK)
 	global_position = destination
 
 	if _is_valid_target(target):
@@ -625,6 +666,7 @@ func _do_fire(target) -> void:
 
 
 func _launch_fire(world_pos: Vector2) -> void:
+	Sfx.play(Sfx.FIRE)
 	var fx: AnimatedSprite2D = _spawn_effect(fire_effect_animation, world_pos)
 
 	if fx == null:
@@ -650,6 +692,7 @@ func _watch_fire(fx: AnimatedSprite2D, blast_center: Vector2) -> void:
 
 
 func _explode_fire(center: Vector2) -> void:
+	Sfx.play(Sfx.FIRE_BURST)
 	for victim in _hit_circle(center, fire_radius, attack2_damage):
 		StatusEffects.apply_poison(victim, _scaled(fire_poison_damage), fire_poison_interval, fire_poison_duration)
 
@@ -670,6 +713,7 @@ func _do_chant(target) -> void:
 	chant_start_angle = 0.0 if use_plus_pattern else PI * 0.25
 	use_plus_pattern = not use_plus_pattern
 
+	Sfx.play(Sfx.CHANT)
 	_spawn_chant_effects()
 
 	await get_tree().create_timer(chant_time).timeout
@@ -882,6 +926,7 @@ func _do_ultimate(target) -> void:
 	ultimate_cd_left = _cd(ultimate_cooldown)
 
 	_log("DANCE OF THE SHADOW")
+	Sfx.play(Sfx.SHADOW_ORBS)
 	ultimate_cast.emit()
 
 	_free_chant_fx()

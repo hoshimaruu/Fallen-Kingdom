@@ -34,6 +34,7 @@ var hud
 var switcher
 var camera: Camera2D
 var retry_popup
+var _intro_music: BossMusicPlayer
 var boss: King
 var hostiles: Node2D
 var speaker_indicator: Polygon2D
@@ -166,7 +167,7 @@ func _check_wipe() -> void:
 			# Record only the same class + owner. On the deferred defeat
 			# path retire the old instance and its outstanding death timer.
 			var saved: Dictionary = {}
-			for key in ["cooldowns", "attack_cooldowns", "paladin_cooldown_remaining"]:
+			for key in ["cooldowns", "attack_cooldowns", "paladin_cooldown_remaining", "slash_cd_left", "heal_cd_left", "buff_cd_left"]:
 				var value: Variant = player.get(key)
 				if value != null:
 					saved[key] = value.duplicate(true) if value is Dictionary else value
@@ -555,13 +556,14 @@ func _play_dialogue(id: String) -> void:
 func _intro() -> void:
 	if state != State.INTRO_SETUP:
 		return
+	# One real boss, one initial placement. No visual stand-in or post-dialogue
+	# relocation; the same inactive instance becomes the combat boss.
+	_intro_music = BossMusicPlayer.start_intro(self, preload("res://Assets/Audio/King_Theme.mp3"))
 	_clear_player_projectiles()
 	if hud != null:
 		await hud.hide_gameplay_hud()
 	if not is_inside_tree():
 		return
-	# One real boss, one initial placement. No visual stand-in or post-dialogue
-	# relocation; the same inactive instance becomes the combat boss.
 	await _lock_camera()
 	if not is_inside_tree():
 		return
@@ -624,6 +626,8 @@ func _spawn_boss(at: Vector2) -> void:
 	boss.add_child(healthbar)
 	boss.position = hostiles.to_local(at)
 	hostiles.add_child(boss)
+	boss._start_music(_intro_music)
+	_intro_music = null
 	var active := _active_players()
 	if active.has(1) and is_instance_valid(active[1]):
 		boss._face(active[1].global_position.x)

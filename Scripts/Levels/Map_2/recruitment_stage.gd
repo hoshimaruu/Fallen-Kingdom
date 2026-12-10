@@ -12,9 +12,12 @@ const SanctisEncounter = preload("res://Scripts/Levels/Map_2/sanctis_encounter.g
 @export var sanctis_spawn_offset := Vector2(0, -90)
 @export var sanctis_p1_dialogue_offset := Vector2(-240, -110)
 @export var sanctis_p2_dialogue_offset := Vector2(-240, -35)
+## Sanctis gate distance in pixels.
 @export_range(64.0, 240.0, 8.0) var sanctis_gate_distance: float = 112.0
 @export var sanctis_camera_offset := Vector2.ZERO
+## Sanctis text speed for the dialogue typewriter.
 @export_range(1.0, 120.0, 1.0) var sanctis_text_speed: float = 35.0
+## Sanctis transition duration in seconds.
 @export_range(0.0, 2.0, 0.05) var sanctis_transition_duration: float = 0.35
 var _sanctis_encounter
 
@@ -27,14 +30,18 @@ enum OpeningState { MAP_2_ENTERED, CUTSCENE_SETUP, DIALOGUE_ACTIVE,
 @export var vaelis_faces_left: bool = true
 @export var elarith_faces_left: bool = false
 @export var sera_faces_left: bool = true
+## Cutscene camera zoom relative to the base size or rate.
 @export_range(0.5, 3.0, 0.05) var cutscene_camera_zoom: float = 1.5
 # Defaults match the authored Marker2D formation; offsets are additive.
 @export_range(1.0, 400.0, 1.0) var horizontal_character_spacing: float = 112.0
+## Vertical character spacing in pixels.
 @export_range(1.0, 400.0, 1.0) var vertical_character_spacing: float = 90.0
 @export var formation_position_offset := Vector2.ZERO
 @export var cutscene_camera_offset := Vector2.ZERO
 @export var speaker_indicator_offset := Vector2(0, -42)
+## Dialogue text speed for the dialogue typewriter.
 @export_range(1.0, 120.0, 1.0) var dialogue_text_speed: float = 35.0
+## Fade duration in seconds.
 @export_range(0.05, 2.0, 0.05) var fade_duration: float = 0.3
 
 @onready var dialogue = $"../DialogueUI"
