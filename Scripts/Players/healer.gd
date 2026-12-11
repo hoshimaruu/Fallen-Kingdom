@@ -605,7 +605,7 @@ func _spawn_aoe_on_nearest_enemy() -> void:
 
 
 # =========================================================
-# ATTACK 2: HEAL TEAMMATE
+# ATTACK 2: HEAL PARTY
 # =========================================================
 
 func start_heal() -> void:
@@ -623,59 +623,50 @@ func start_heal() -> void:
 
 
 func heal_other_player() -> void:
-	var target: Node = _find_heal_target()
+	var targets: Array = _find_heal_targets()
 
-	if target == null:
-		print("[HEALER] No living teammate to heal.")
+	if targets.is_empty():
+		print("[HEALER] Nobody to heal.")
 		return
-
-	print(
-		"[HEALER] Heal target: ", target.name,
-		" | HP: ", target.get("health"), "/", target.get("max_health")
-	)
 
 	heal_cd_left = heal_cooldown
 	Sfx.play(Sfx.HEAL)
-	_spawn_heal_effect(target)
 
-
-# Heals the living teammate with the LOWEST health percentage
-# (ties go to the closest one). Never targets the Healer itself.
-func _find_heal_target() -> Node:
-	var best: Node = null
-	var best_ratio: float = INF
-	var best_distance: float = INF
-
-	for player in get_tree().get_nodes_in_group("players"):
-		if player == self or not is_instance_valid(player):
-			continue
-
-		if not player is Node2D or player.get("dead") == true:
-			continue
-
-		var player_health: Variant = player.get("health")
-		var player_max: Variant = player.get("max_health")
-
-		if player_health == null or player_max == null or int(player_max) <= 0:
-			continue
-
-		var ratio: float = float(int(player_health)) / float(int(player_max))
-		var distance: float = global_position.distance_to(
-			(player as Node2D).global_position
+	for target in targets:
+		print(
+			"[HEALER] Heal target: ", target.name,
+			" | HP: ", target.get("health"), "/", target.get("max_health")
 		)
+		_spawn_heal_effect(target)
 
-		var lower_health: bool = ratio < best_ratio - 0.001
-		var same_health_but_closer: bool = (
-			absf(ratio - best_ratio) <= 0.001
-			and distance < best_distance
-		)
 
-		if lower_health or same_health_but_closer:
-			best = player
-			best_ratio = ratio
-			best_distance = distance
+# Everyone in the party who is alive: the Healer, her teammates and any
+# summon that has health (such as the Paladin).
+func _find_heal_targets() -> Array:
+	var targets: Array = [self]
+	var party: Array = get_tree().get_nodes_in_group("players")
+	party.append_array(get_tree().get_nodes_in_group("summons"))
 
-	return best
+	for member in party:
+		if not is_instance_valid(member) or targets.has(member):
+			continue
+
+		if not member is Node2D or member.get("dead") == true:
+			continue
+
+		# A Paladin that is already leaving cannot be healed.
+		if member.get("disappearing") == true:
+			continue
+
+		var member_health: Variant = member.get("health")
+		var member_max: Variant = member.get("max_health")
+
+		if member_health == null or member_max == null or int(member_max) <= 0:
+			continue
+
+		targets.append(member)
+
+	return targets
 
 
 func _spawn_heal_effect(target: Node) -> void:
@@ -683,7 +674,7 @@ func _spawn_heal_effect(target: Node) -> void:
 	if heal_effect_scene == null:
 		var stats_hp_before := int(target.get("health"))
 		if target.has_method("heal"):
-			print("[HEALER] Healed teammate by ", target.call("heal", heal_amount))
+			print("[HEALER] Healed by ", target.call("heal", heal_amount))
 		else:
 			target.set("health", mini(int(target.get("health")) + heal_amount, int(target.get("max_health"))))
 		GameStats.record_heal(player_id, int(target.get("health")) - stats_hp_before)
@@ -698,7 +689,7 @@ func _spawn_heal_effect(target: Node) -> void:
 	elif effect.get("heal_amount") != null:
 		effect.set("heal_amount", heal_amount)
 
-	# Parented to the teammate so the effect follows them.
+	# Parented to the target so the effect follows them.
 	target.add_child(effect)
 
 	if effect is Node2D:

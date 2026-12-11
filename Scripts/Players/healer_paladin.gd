@@ -292,6 +292,16 @@ func _apply_attack_damage() -> void:
 # DAMAGE / HURT
 # =========================================================
 
+func heal(amount: int) -> int:
+	if disappearing or health <= 0 or amount <= 0:
+		return 0
+
+	var old_health: int = health
+	health = mini(health + amount, max_health)
+
+	return health - old_health
+
+
 func take_damage(amount: int) -> void:
 	if disappearing or amount <= 0:
 		return

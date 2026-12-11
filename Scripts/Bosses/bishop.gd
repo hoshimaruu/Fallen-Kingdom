@@ -112,23 +112,23 @@ signal skeletons_summoned(count: int)
 ## Chant cooldown in seconds.
 @export var chant_cooldown: float = 28.0
 ## Skeletons per cast per activation.
-@export var skeletons_per_cast: int = 4
+@export var skeletons_per_cast: int = 3
 ## Maximum skeletons the Bishop can maintain.
-@export var max_skeletons: int = 4
+@export var max_skeletons: int = 3
 ## Skeleton spawn radius in pixels.
 @export var skeleton_spawn_radius: float = 90.0
 # The summoned skeletons fall apart when the Bishop dies.
 @export var skeletons_die_with_bishop: bool = true
 # Summoned skeletons are weaker than the same skeleton found in the level.
 # 1.0 = same as the skeleton scene; 0.7 = 30% less.
-@export_range(0.1, 3.0) var skeleton_health_multiplier: float = 0.7
+@export_range(0.1, 3.0) var skeleton_health_multiplier: float = 0.6
 ## Skeleton damage multiplier. A value of 1 uses the base value.
-@export_range(0.1, 3.0) var skeleton_damage_multiplier: float = 0.7
+@export_range(0.1, 3.0) var skeleton_damage_multiplier: float = 0.55
 # While the Bishop is enraged: stronger and bigger (same scale of 1.0 = the
 # skeleton scene). Skeletons already out there grow when the rage starts.
-@export_range(0.1, 3.0) var enraged_skeleton_health_multiplier: float = 1.3
+@export_range(0.1, 3.0) var enraged_skeleton_health_multiplier: float = 1.0
 ## Enraged skeleton damage multiplier. A value of 1 uses the base value.
-@export_range(0.1, 3.0) var enraged_skeleton_damage_multiplier: float = 1.3
+@export_range(0.1, 3.0) var enraged_skeleton_damage_multiplier: float = 0.9
 ## Enraged skeleton scale relative to the base size or rate.
 @export_range(1.0, 3.0) var enraged_skeleton_scale: float = 1.4
 
@@ -150,11 +150,11 @@ signal skeletons_summoned(count: int)
 ## Orb size in pixels.
 @export var orb_size: float = 10.0
 ## Orb damage in hit points.
-@export var orb_damage: int = 16
+@export var orb_damage: int = 12
 ## Orb hit interval in seconds.
 @export var orb_hit_interval: float = 1.0
 ## Orb poison damage in hit points.
-@export var orb_poison_damage: int = 2
+@export var orb_poison_damage: int = 1
 ## Orb poison duration in seconds.
 @export var orb_poison_duration: float = 4.0
 @export var orb_center_offset: Vector2 = Vector2.ZERO
@@ -312,8 +312,16 @@ class ShadowOrbs extends Node2D:
 # HOOKS
 # =========================================================
 
+# Balance: multiplies the Inspector values when the boss spawns.
+@export_range(0.1, 2.0) var boss_hp_scale: float = 0.8
+@export_range(0.1, 2.0) var boss_damage_scale: float = 0.8
+
+
 func _on_ready() -> void:
 	super._on_ready()
+	max_health = maxi(1, roundi(float(max_health) * boss_hp_scale))
+	health = max_health
+	attack2_damage = maxi(1, roundi(float(attack2_damage) * boss_damage_scale))
 
 	# The effect animations live in this same SpriteFrames: the circle repeats
 	# for as long as he chants, the fire plays once.

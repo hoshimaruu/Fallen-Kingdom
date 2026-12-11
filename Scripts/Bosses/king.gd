@@ -92,7 +92,7 @@ signal phase_two_started
 ## Wide slash release frame (zero-based animation index).
 @export var wide_slash_release_frame: int = 6
 ## Wide slash damage in hit points.
-@export var wide_slash_damage: int = 28
+@export var wide_slash_damage: int = 22
 # How far the cone reaches.
 @export var wide_slash_range: float = 150.0
 # Full width of the cone in degrees.
@@ -111,7 +111,7 @@ signal phase_two_started
 ## Ground slam contact frame (zero-based animation index).
 @export var ground_slam_contact_frame: int = 7
 ## Ground slam damage in hit points.
-@export var ground_slam_damage: int = 20
+@export var ground_slam_damage: int = 16
 ## Ground slam radius in pixels.
 @export var ground_slam_radius: float = 150.0
 # He slams when a player is closer than this.
@@ -135,7 +135,7 @@ signal phase_two_started
 ## Debris radius in pixels.
 @export var debris_radius: float = 42.0
 ## Debris damage in hit points.
-@export var debris_damage: int = 12
+@export var debris_damage: int = 9
 # Share of debris that lands on or beside a player (the rest lands anywhere).
 @export_range(0.0, 1.0) var debris_aimed_share: float = 0.55
 ## Debris aim spread in pixels.
@@ -162,7 +162,7 @@ signal phase_two_started
 ## God descent fall height in pixels.
 @export var god_descent_fall_height: float = 320.0
 ## God descent damage in hit points.
-@export var god_descent_damage: int = 48
+@export var god_descent_damage: int = 36
 ## God descent radius in pixels.
 @export var god_descent_radius: float = 200.0
 @export var god_descent_stagger: bool = true
@@ -172,7 +172,7 @@ signal phase_two_started
 @export var phase_two_enabled: bool = true
 # His health in phase two. It REPLACES his maximum health (the bar refills,
 # but it is a much shorter bar).
-@export var phase_two_health: int = 1200
+@export var phase_two_health: int = 900
 ## Delay in seconds before the first phase-two wide slash.
 @export var phase_two_initial_wide_slash_delay: float = 0.6
 ## Delay in seconds before the first phase-two dash.
@@ -202,7 +202,7 @@ signal phase_two_started
 
 @export_subgroup("Flash Slash")
 ## Flash slash damage in hit points.
-@export var flash_slash_damage: int = 20
+@export var flash_slash_damage: int = 17
 ## Flash slash range in pixels.
 @export var flash_slash_range: float = 125.0
 ## Flash slash angle in degrees.
@@ -216,7 +216,7 @@ signal phase_two_started
 
 @export_subgroup("Dash Strike")
 ## Dash damage in hit points.
-@export var dash_damage: int = 26
+@export var dash_damage: int = 21
 ## Dash length in pixels.
 @export var dash_length: float = 360.0
 ## Dash width in pixels.
@@ -239,7 +239,7 @@ signal phase_two_started
 # Radius of every strike (the ring on the floor).
 @export var flurry_radius: float = 62.0
 ## Flurry damage in hit points.
-@export var flurry_damage: int = 20
+@export var flurry_damage: int = 15
 # Seconds the first ring shows before it hits; each next one is quicker.
 @export var flurry_first_tell: float = 0.6
 ## Factor applied to the windup between successive flurry hits.
@@ -583,8 +583,14 @@ class Debris extends Node2D:
 # HOOKS
 # =========================================================
 
+# Balance: multiplies the Inspector values when the boss spawns.
+@export_range(0.1, 2.0) var boss_hp_scale: float = 0.8
+
+
 func _on_ready() -> void:
 	super._on_ready()
+	max_health = maxi(1, roundi(float(max_health) * boss_hp_scale))
+	health = max_health
 
 	var frames: SpriteFrames = animated_sprite.sprite_frames
 

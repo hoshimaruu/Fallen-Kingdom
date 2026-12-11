@@ -96,7 +96,7 @@ signal curse_release_peak
 ## Fireball hit frame (zero-based animation index).
 @export var fireball_hit_frame: int = 5
 ## Fireball damage in hit points.
-@export var fireball_damage: int = 20
+@export var fireball_damage: int = 16
 ## Fireball speed in pixels per second.
 @export var fireball_speed: float = 230.0
 ## Fireball hit radius in pixels.
@@ -110,7 +110,7 @@ signal curse_release_peak
 # She only casts when a player is closer than this.
 @export var cast_range: float = 500.0
 ## Fireball burn damage in hit points.
-@export var fireball_burn_damage: int = 3
+@export var fireball_burn_damage: int = 2
 ## Fireball burn interval in seconds.
 @export var fireball_burn_interval: float = 0.5
 ## Fireball burn duration in seconds.
@@ -169,9 +169,9 @@ signal curse_release_peak
 ## Meteor radius in pixels.
 @export var meteor_radius: float = 70.0
 ## Meteor damage in hit points.
-@export var meteor_damage: int = 28
+@export var meteor_damage: int = 22
 ## Meteor burn damage in hit points.
-@export var meteor_burn_damage: int = 4
+@export var meteor_burn_damage: int = 3
 ## Meteor burn interval in seconds.
 @export var meteor_burn_interval: float = 0.5
 ## Meteor burn duration in seconds.
@@ -187,7 +187,7 @@ signal curse_release_peak
 ## Burning ground tick in seconds.
 @export var burning_ground_tick: float = 0.5
 ## Burning ground damage in hit points.
-@export var burning_ground_damage: int = 3
+@export var burning_ground_damage: int = 2
 ## Burning ground burn duration in seconds.
 @export var burning_ground_burn_duration: float = 2.0
 
@@ -1933,9 +1933,9 @@ func _exit_tree() -> void:
 ## Flame burst radius in pixels.
 @export var flame_burst_radius: float = 110.0
 ## Flame burst damage in hit points.
-@export var flame_burst_damage: int = 18
+@export var flame_burst_damage: int = 14
 ## Flame burst burn damage in hit points.
-@export var flame_burst_burn_damage: int = 3
+@export var flame_burst_burn_damage: int = 2
 ## Flame burst cooldown in seconds.
 @export var flame_burst_cooldown: float = 8.0
 # 0.8 = she charges it a bit slower than a normal cast, so it can be dodged.
@@ -1954,7 +1954,7 @@ func _exit_tree() -> void:
 @export_group("Phase Two")
 @export var phase_two_enabled: bool = true
 # Health she comes back with, as a share of her maximum.
-@export_range(0.1, 1.0) var phase_two_health_ratio: float = 0.6
+@export_range(0.1, 1.0) var phase_two_health_ratio: float = 0.5
 # Colour of her sprite in phase two.
 @export var phase_two_tint: Color = Color(0.85, 0.7, 1.0, 1.0)
 # How long she is exposed right after rising, so everyone learns the rule.
@@ -1985,11 +1985,11 @@ func _exit_tree() -> void:
 # Turn it off and her last blow simply kills her.
 @export var final_stand_enabled: bool = true
 # Seconds the players must survive. 90 = 1:30.
-@export_range(10.0, 600.0, 1.0) var final_stand_duration: float = 90.0
+@export_range(10.0, 600.0, 1.0) var final_stand_duration: float = 60.0
 # 1.0 = as designed. Lower = longer rests between moves (easier), higher = shorter (harder).
 @export_range(0.4, 2.5) var final_stand_intensity: float = 1.0
 # Multiplies the damage of every Last Stand move (not her old attacks).
-@export_range(0.1, 3.0) var final_stand_damage_scale: float = 1.0
+@export_range(0.1, 3.0) var final_stand_damage_scale: float = 0.75
 # Pause between moves: at the start of the timer, and at the very end of it.
 @export var final_stand_rest_start: float = 2.2
 ## Final stand rest end in seconds.
@@ -2001,7 +2001,7 @@ func _exit_tree() -> void:
 # Shouted when she reaches stage 2, 3 and 4 (at 25%, 50% and 75% of the timer).
 @export var final_stand_stage_lines: Array[String] = ["SHE GROWS DESPERATE...", "SHE IS LOSING CONTROL!", "FINAL DESPERATION!"]
 # Her health after the timer ends (share of max). The players then finish her.
-@export_range(0.02, 1.0) var final_stand_end_health_ratio: float = 0.2
+@export_range(0.02, 1.0) var final_stand_end_health_ratio: float = 0.12
 # How long she is EXPOSED (extra damage, indicator) once the timer ends.
 @export var final_stand_finish_window: float = 8.0
 @export var final_stand_tint: Color = Color(1.0, 0.62, 0.55, 1.0)
@@ -2055,7 +2055,7 @@ func _exit_tree() -> void:
 @export var final_stand_wail_slow_time: float = 2.5
 @export_subgroup("")
 # If she has not been exposed for this long, she tires and opens up by herself.
-@export var guaranteed_window_every: float = 20.0
+@export var guaranteed_window_every: float = 12.0
 ## Guaranteed window time in seconds.
 @export var guaranteed_window_time: float = 2.5
 @export var shield_color: Color = Color(0.6, 0.4, 1.0, 1.0)
@@ -2593,8 +2593,14 @@ class BurningGround extends Node2D:
 # HOOKS
 # =========================================================
 
+# Balance: multiplies the Inspector values when the boss spawns.
+@export_range(0.1, 2.0) var boss_hp_scale: float = 0.8
+
+
 func _on_ready() -> void:
 	super._on_ready()
+	max_health = maxi(1, roundi(float(max_health) * boss_hp_scale))
+	health = max_health
 
 	# She never walks.
 	move_speed = 0.0

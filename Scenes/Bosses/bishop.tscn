@@ -580,14 +580,14 @@ scale = Vector2(2, 2)
 collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_krc6s")
-attack2_damage = 22
 fire_effect_hit_frame = 5
 fire_poison_damage = 3
 skeleton_scene = ExtResource("2_blke0")
 boss_music = ExtResource("99_btheme")
 freeze_immune = true
 death_fade_time = 3.0
-max_health = 3760
+max_health = 1200
+attack2_damage = 22
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1190151238]
 position = Vector2(-1, -13)

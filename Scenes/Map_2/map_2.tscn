@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://dpogqj67h2fyw" path="res://Scenes/Enemies/slime.tscn" id="16_mvjwf"]
 [ext_resource type="Texture2D" uid="uid://bvgfkyqokbthq" path="res://Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tiled/Tiled_map.png" id="16_oopgk"]
 [ext_resource type="PackedScene" uid="uid://y6651mvyca51" path="res://Scenes/Bosses/bishop.tscn" id="17_iroxp"]
+[ext_resource type="PackedScene" uid="uid://de14g3cb2ebtv" path="res://NPC/supporter_npc.tscn" id="79_sxuop"]
 [ext_resource type="PackedScene" uid="uid://c8xh8ccq5nddj" path="res://Scenes/Players/Archer/archer.tscn" id="fk_archer"]
 [ext_resource type="Script" uid="uid://05p0xhfkhxh4" path="res://Scripts/Systems/camera_zone.gd" id="fk_camera"]
 [ext_resource type="PackedScene" uid="uid://bkpsu021qa7ys" path="res://Scenes/Players/Healer/healer.tscn" id="fk_healer"]
@@ -14855,6 +14856,12 @@ position = Vector2(410, 62)
 [node name="Spawn07" type="Marker2D" parent="Functions/Room1/SpawnPoints" unique_id=1243408975]
 position = Vector2(540, -58)
 
+[node name="SupporterNPC" parent="Functions/Room1/SpawnPoints" unique_id=929235526 instance=ExtResource("79_sxuop")]
+position = Vector2(1123, 141)
+supporter_name = "Johnix"
+thank_you_message = "Ballright!!!"
+face_left = true
+
 [node name="CameraZone1" type="Node2D" parent="Functions" unique_id=1716380819 node_paths=PackedStringArray("camera")]
 position = Vector2(-1464, 408)
 script = ExtResource("fk_camera")
@@ -15076,3 +15083,11 @@ framing_room_size = Vector2(1120, 336)
 priority = 10
 
 [node name="GameplayHUD" parent="." unique_id=311364957 instance=ExtResource("fk_skill_keys")]
+
+[node name="SupporterNPC" parent="." unique_id=333298971 instance=ExtResource("79_sxuop")]
+position = Vector2(2778, 613.00006)
+supporter_name = "Mike Pesico"
+thank_you_message = "Follow niyo ako 
+sa ig guys!!
+Mike Yza"
+face_left = true

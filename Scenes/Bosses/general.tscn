@@ -351,6 +351,7 @@ dash_damage = 10
 shield_radius = 30.0
 ultimate_dashes = 3
 boss_music = ExtResource("99_gtheme")
+max_health = 600
 move_speed = 60.0
 attack_damage = 12
 stagger_immune = true

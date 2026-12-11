@@ -17,7 +17,7 @@ extends Enemy
 #   Lance Dash    : fast dash. Closes distance, or evades after an attack.
 #   Spike Shield  : below half health. Bash on the ground, then a spiked shield
 #                   hurts anything touching him for 20 s while he does up to
-#                   10 Lance Dashes. Cooldown 60 s, counted from the cast.
+#                   6 Lance Dashes. Cooldown 60 s, counted from the cast.
 #
 # Suggested Inspector values (Enemy section): max_health 600, move_speed 130,
 # attack_damage 12 (slash), attack2_damage 20 (lance). Cooldowns are set below
@@ -79,20 +79,20 @@ signal shield_ended
 ## Bash radius in pixels.
 @export var bash_radius: float = 110.0
 ## Bash damage in hit points.
-@export var bash_damage: int = 15
+@export var bash_damage: int = 12
 ## Shield duration in seconds.
-@export var shield_duration: float = 20.0
+@export var shield_duration: float = 12.0
 ## Shield radius in pixels.
 @export var shield_radius: float = 75.0
 ## Shield damage in hit points.
-@export var shield_damage: int = 8
+@export var shield_damage: int = 5
 @export var shield_tick_time: float = 0.6          # seconds between hits on the same target
 @export var shield_center_offset: Vector2 = Vector2.ZERO
 @export var shield_color: Color = Color(0.85, 0.9, 1.0, 0.9)
 ## Number of dash attacks in one ultimate sequence.
-@export var ultimate_dashes: int = 10
+@export var ultimate_dashes: int = 6
 ## Ultimate dash damage in hit points.
-@export var ultimate_dash_damage: int = 12
+@export var ultimate_dash_damage: int = 9
 # How far and how fast each ultimate dash is. Each dash lasts about
 # distance / speed seconds (300 / 620 = roughly 0.5 s). Lower the speed or raise
 # the distance to make every dash last longer.
@@ -190,8 +190,17 @@ func _scales_with_level() -> bool:
 	return false
 
 
+# Balance: multiplies the Inspector values when the boss spawns.
+@export_range(0.1, 2.0) var boss_hp_scale: float = 0.8
+@export_range(0.1, 2.0) var boss_damage_scale: float = 0.8
+
+
 func _on_ready() -> void:
 	_scale_boss_health()
+	max_health = maxi(1, roundi(float(max_health) * boss_hp_scale))
+	health = max_health
+	attack_damage = maxi(1, roundi(float(attack_damage) * boss_damage_scale))
+	attack2_damage = maxi(1, roundi(float(attack2_damage) * boss_damage_scale))
 	if _has_animation(attack3_animation):
 		animated_sprite.sprite_frames.set_animation_loop(attack3_animation, false)
 

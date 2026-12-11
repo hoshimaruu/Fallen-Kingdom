@@ -940,7 +940,7 @@ phase_two_music = ExtResource("queen_phase_2")
 final_stand_music = ExtResource("queen_phase_3")
 victory_music = ExtResource("queen_victory")
 freeze_immune = true
-max_health = 3860
+max_health = 2000
 stagger_immune = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1620982170]

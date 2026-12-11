@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://c1ggjlettm1g"]
+[gd_scene format=3 uid="uid://c1ggjlettm1g"]
 
 [ext_resource type="Texture2D" uid="uid://bntkffnjparda" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Wizard/Wizard with shadows/Wizard_Attack01_Effect.png" id="1_ssmcx"]
 [ext_resource type="Script" uid="uid://di0suehnj2jyx" path="res://Scripts/VFX/ice.gd" id="1_u8rvp"]
@@ -76,7 +76,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dqm75")
 }],
-"loop": false,
+"loop": 0,
 "name": &"ice",
 "speed": 5.0
 }]
@@ -84,17 +84,18 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ssmcx"]
 radius = 11.0
 
-[node name="Ice" type="Area2D"]
+[node name="Ice" type="Area2D" unique_id=791123304]
+scale = Vector2(2, 2)
 collision_layer = 4
 collision_mask = 18
 script = ExtResource("1_u8rvp")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2094849089]
 position = Vector2(-3, -1)
 sprite_frames = SubResource("SpriteFrames_pc2np")
 animation = &"ice"
 frame = 9
 frame_progress = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1015962633]
 shape = SubResource("CircleShape2D_ssmcx")

@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://rffyoor04pel" path="res://Assets/Environments/free-2d-top-down-pixel-dungeon-asset-pack/PNG/Objects.png" id="14_t2470"]
 [ext_resource type="Texture2D" uid="uid://bvgfkyqokbthq" path="res://Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tiled/Tiled_map.png" id="15_5gefk"]
 [ext_resource type="Texture2D" uid="uid://djjun0ombsnbt" path="res://Assets/Environments/Free-Medieval-Fortress-Top-Down-Pixel-Minigame-Kit/Tileset/Tiled_Map.png" id="16_6t3r1"]
+[ext_resource type="PackedScene" uid="uid://de14g3cb2ebtv" path="res://NPC/supporter_npc.tscn" id="118_6i2f4"]
 [ext_resource type="PackedScene" uid="uid://c8xh8ccq5nddj" path="res://Scenes/Players/Archer/archer.tscn" id="fk_archer"]
 [ext_resource type="Script" uid="uid://d0js0pop433xn" path="res://Scripts/Levels/Map_3/avarion_boss_room.gd" id="fk_avarion_room"]
 [ext_resource type="Script" uid="uid://05p0xhfkhxh4" path="res://Scripts/Systems/camera_zone.gd" id="fk_camera"]
@@ -15234,3 +15235,14 @@ framing_room_size = Vector2(864, 440)
 priority = 10
 
 [node name="GameplayHUD" parent="." unique_id=1150180677 instance=ExtResource("fk_skill_keys")]
+
+[node name="SupporterNPC" parent="." unique_id=929235526 instance=ExtResource("118_6i2f4")]
+position = Vector2(-1637, 458)
+supporter_name = "Sir Rene Baterbonia"
+thank_you_message = "Mother..."
+face_left = true
+
+[node name="SupporterNPC2" parent="." unique_id=1654665969 instance=ExtResource("118_6i2f4")]
+position = Vector2(923, 445)
+supporter_name = "BSIT 2A"
+face_left = true

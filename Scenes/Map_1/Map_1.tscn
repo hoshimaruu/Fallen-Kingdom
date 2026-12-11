@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://05p0xhfkhxh4" path="res://Scripts/Systems/camera_zone.gd" id="27_camera"]
 [ext_resource type="PackedScene" uid="uid://dpogqj67h2fyw" path="res://Scenes/Enemies/slime.tscn" id="28_slime"]
 [ext_resource type="PackedScene" uid="uid://dm8ffpwqushy" path="res://Scenes/Bosses/general.tscn" id="29_general"]
+[ext_resource type="PackedScene" uid="uid://de14g3cb2ebtv" path="res://NPC/supporter_npc.tscn" id="54_txsaq"]
 [ext_resource type="Script" uid="uid://b3ov0h1yubyry" path="res://Scripts/Levels/Map_1/dialogue_boss_room.gd" id="fk_dialogue_boss_room"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/DialogueUI.tscn" id="fk_dialogue_ui"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/GameplayHUD.tscn" id="fk_skill_keys"]
@@ -8391,6 +8392,11 @@ scale = Vector2(1.25, 1.25)
 texture = ExtResource("m1_env_16")
 centered = false
 
+[node name="SupporterNPC" parent="Assets/Map1EnvironmentalRedesign" unique_id=929235526 instance=ExtResource("54_txsaq")]
+position = Vector2(551, 652)
+supporter_name = "Ryan Bolanos"
+thank_you_message = "Plokina Plek Plek"
+
 [node name="DialogueUI" parent="." unique_id=232746450 instance=ExtResource("fk_dialogue_ui")]
 
 [node name="Functions" type="Node2D" parent="." unique_id=1357961674 node_paths=PackedStringArray("character_switcher", "final_room")]
@@ -8547,6 +8553,11 @@ framing_room_size = Vector2(840, 400)
 priority = 10
 
 [node name="GameplayHUD" parent="." unique_id=1668243847 instance=ExtResource("fk_skill_keys")]
+
+[node name="SupporterNPC" parent="." unique_id=217023922 instance=ExtResource("54_txsaq")]
+position = Vector2(-1871.0001, 659)
+supporter_name = "LeBron James"
+thank_you_message = "wassup?"
 
 [editable path="Assets/Starting_Hallway"]
 [editable path="Assets/Hallway"]
